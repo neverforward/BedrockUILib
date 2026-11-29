@@ -24,7 +24,6 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Components', link: '/components/' },
       { text: 'Architecture', link: '/architecture' },
-      { text: 'Investigation', link: '/investigation-native-ui' },
     ],
 
     sidebar: [
@@ -33,7 +32,6 @@ export default defineConfig({
         items: [
           { text: 'Getting started', link: '/guide/getting-started' },
           { text: 'Architecture', link: '/architecture' },
-          { text: 'Native UI investigation', link: '/investigation-native-ui' },
         ],
       },
       {
@@ -48,8 +46,9 @@ export default defineConfig({
           { text: 'Style', link: '/components/style' },
           { text: 'Stylesheets', link: '/components/stylesheets' },
           { text: 'Spec trees', link: '/components/spec-trees' },
+        { text: 'Button', link: '/components/button' },
           { text: 'Form field', link: '/components/form-field' },
-          { text: 'Text', link: '/components/text' },
+          { text: 'Label', link: '/components/text' },
           { text: 'Input', link: '/components/input' },
           { text: 'Select', link: '/components/select' },
           { text: 'Checkbox', link: '/components/checkbox' },
@@ -74,7 +73,6 @@ export default defineConfig({
           { text: '指南', link: '/zh/guide/getting-started' },
           { text: '组件', link: '/zh/components/' },
           { text: '架构', link: '/zh/architecture' },
-          { text: '调研', link: '/zh/investigation-native-ui' },
         ],
         sidebar: [
           {
@@ -82,7 +80,6 @@ export default defineConfig({
             items: [
               { text: '快速开始', link: '/zh/guide/getting-started' },
               { text: '架构', link: '/zh/architecture' },
-              { text: '原生 UI 调研', link: '/zh/investigation-native-ui' },
             ],
           },
           {
@@ -97,6 +94,7 @@ export default defineConfig({
               { text: '样式', link: '/zh/components/style' },
               { text: '样式表', link: '/zh/components/stylesheets' },
               { text: 'Spec 树', link: '/zh/components/spec-trees' },
+        { text: '按钮', link: '/zh/components/button' },
               { text: '表单字段', link: '/zh/components/form-field' },
               { text: 'Label', link: '/zh/components/text' },
               { text: 'Input', link: '/zh/components/input' },

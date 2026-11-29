@@ -53,8 +53,6 @@ src-demo/                只在 --tests=y 时构建，不随发布
 
 ## 公共 API
 
-消费者现在这样用：
-
 ```cpp
 #include "bul/Modal.h"
 #include "bul/SpecBuilder.h"
@@ -72,7 +70,7 @@ bul::showModal(bul::spec::build([](bul::spec::Builder& ui) {
 }));
 ```
 
-计划中的服务层给界面一个名字，并加上 HUD 注册：
+计划: 服务层给界面一个名字，并加上 HUD 注册
 
 ```cpp
 ui.registerScreen("my_mod.settings", [](bul::Screen& screen) { /* builder */ });
@@ -84,8 +82,6 @@ ui.hudElement("my_mod.hud", [](bul::Hud& hud) { hud.text("..."); });
 
 ## 测试计划
 
-`src-test/common` 有 209 个测试，不需要启动游戏：
-
 - 几何与布局求解：行、列、网格、表格、滚动区间；
 - 文本排版、CJK 字宽、换行与截断；
 - 编辑模型：光标、选区、插入、删除、IME 增量流；
@@ -94,7 +90,7 @@ ui.hudElement("my_mod.hud", [](bul::Hud& hud) { hud.text("..."); });
 - spec 节点与 builder：参数、链式、id、自定义控件；
 - 不依赖弹窗的协议部分：滚轮路由、裁剪调用、指针捕获。
 
-在游戏里手验：
+需要人工验证的部分
 
 - 窗口画在游戏 UI pass 内，跟随 GUI 缩放；
 - 鼠标、滚轮、键盘正常，滚动条可拖动，中文与光标走引擎字体；

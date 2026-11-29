@@ -1,14 +1,27 @@
-# 组件
+# 导航
 
-控件套件在 `src/bul/widget/`，每个组件一对文件。同一棵树因此可以同时跑在游戏里、用录制画布跑的测试里、或者离线预览器里。
+## 通用
 
-```cpp
-#include "bul/Widget.h"   // 总头文件：包含下面所有组件
+| 名称                     | 简介                       | 预览                                 |
+| ------------------------ | -------------------------- | ------------------------------------ |
+| [布局](./layout)         | 进行整体布局               | /                                    |
+| [网格](./grid)           | 网格系统                   | ![网格图片](/components/gird.webp)   |
+| [表格](./table)          | 展示行列数据               | ![表格图片](/components/table.webp)  |
+| [滚动](./scroll)         | 包含滚动条的容器           | ![滚动图片](/components/scroll.webp) |
+| [样式](./style)          | 为控件添加色彩！           | ![样式表](/components/style.webp)    |
+| [样式表](./stylesheets)  | 套件的样式表               | ![样式表](/components/styles.webp)   |
+| [主题](./theming)        | 为组件提供统一的样式       | /                                    |
+| [Spec树](./spec-trees)   | 一次调用描述整棵树         | /                                    |
+| [表单字段](./form-field) | 对表单中的控制元素进行分组 | ![图片](/components/field.webp)      |
 
-auto root = std::make_unique<bul::Stack>(bul::Stack::Direction::Vertical);
-root->gap(8.f);
-root->add(std::make_unique<bul::Label>("Settings"));
-root->add(std::make_unique<bul::Button>("Apply", [] { /* ... */ }));
+## 组件
 
-bul::showModal(std::move(root)); // bul/Modal.h
-```
+| 名称                       | 简介               | 预览                                    |
+| -------------------------- | ------------------ | --------------------------------------- |
+| [按钮](./button)           | 触发一个动作       | ![按钮图片](/components/buttons.webp)   |
+| [文本](./text)             | 最基础的文字       | ![文本](/components/lable.webp)         |
+| [输入框](./input.md)       | 采集数据           | ![输入框](/components/input.webp)       |
+| [下拉框](./select.md)      | 下拉选择器         | ![下拉框](/components/select.webp)      |
+| [复选框](./checkbox.md)    | 收集用户的多项选择 | ![复选框](/components/checkbox.webp)    |
+| [单选框](./radio-group.md) | 选择单个内容       | ![单选框](/components/radio_group.webp) |
+| [开关](./switch.md)        | 切换两种状态       | ![开关](/components/switch.webp)        |

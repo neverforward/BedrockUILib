@@ -2,6 +2,10 @@
 
 所有组件都继承 `Widget`，下面的属性到处都有。
 
+## API
+
+### 成员
+
 | 成员 | 含义 |
 | --- | --- |
 | `margin(all)` / `margin(h, v)` | 父控件测量和布局时给控件外侧留的空隙。 |
@@ -13,4 +17,14 @@
 | `onHover(fn)` | 指针进入或离开控件时调用 `fn(bool entered)`。 |
 | `notifyClick` / `notifyFocus` / `notifyHover` | 宿主侧入口：先跑控件自己的反应，再跑回调。 |
 
+## 其他
+
 组件覆盖 `measureContent(...)`；`measure(...)` 套尺寸约束和 margin，所以所有控件走同一条尺寸路径。
+
+## FAQ
+
+**怎么防止被父控件拉伸？** 用 `fixedSize(w, h)`，或者 `fixedWidth(w)` / `fixedHeight(h)`：测量尺寸被覆盖，即使父控件给的更多，边界也钳制在这个值内。
+
+**怎么让 `Label` 可以点击？** 挂一个 `onClick(fn)`：`Label` 带上点击回调就能交互，虽然它本身没有动作。
+
+**`onClick` 和 `notifyClick` 有什么区别？** `notifyClick` 是宿主侧入口，先跑控件自己的反应，再跑回调。

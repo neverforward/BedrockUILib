@@ -1,6 +1,8 @@
-# 文本
+# Label
 
-`Label` 是文本块，能换行、缩放、对齐、限高，测量和绘制共用同一套布局。
+最基础的文字
+
+## 代码演示
 
 ```cpp
 auto label = std::make_unique<bul::Label>("Long enough to need a second line.");
@@ -27,6 +29,14 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## 图片
+
+![最基础的文字](/components/lable.webp)
+
+## API
+
+### 成员
+
 | 成员 | 含义 |
 | --- | --- |
 | `text(t)` / `text()` | 字符串。显式 `\n` 总是另起一行。 |
@@ -41,4 +51,18 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `elide(b)` / `elide()` | 单行放不下时在末尾截断加 `...`（默认开）。 |
 | `muted()` | 用 `Theme::textMuted` 绘制，即说明文字颜色。 |
 
+## 其他
+
+### 换行
+
 换行是贪心的：每行收码点到下一个收不下为止，再回退到上一个断点。比栏宽还宽的单个字形允许溢出，不消失。文本用 Input 同一张逐码点步进表测量，所以 CJK 断在哪，实际就画在哪。
+
+## FAQ
+
+**长文本怎么换行？** 调 `wrap(true)`：在空格处断行；CJK 没有空格，任意两字之间都可断。
+
+**怎么让长文字不撑开表单？** 设 `maxWidth(w)`。即使父控件给的更多，控件也对外报 `w`
+作为宽度，栏宽保持稳定。
+
+**说明文字怎么画？** 用 `muted()`，它以 `Theme::textMuted` 绘制；设置了显式 `color(c)`
+时以 `color` 为准。

@@ -1,6 +1,8 @@
 # Switch
 
-An on/off switch. The track colour carries the state, like the checkbox.
+Toggles between two states
+
+## Code demo
 
 ```cpp
 auto switchWidget = std::make_unique<bul::Switch>();
@@ -19,6 +21,14 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## Preview
+
+![Toggles between two states](/components/switch.webp)
+
+## API
+
+### Members
+
 | Member | Meaning |
 | --- | --- |
 | `text(t)` | The inline label drawn right of the track. |
@@ -27,8 +37,22 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `readOnly(true)` | Focusable, but the state cannot change. |
 | `disabled(true)` / `required(true)` / `invalid(true)` | The usual control states; the field can impose them too. |
 
+## Other
+
+### Behaviour
+
 The track is 22 x 12 units and the thumb is a 10-unit pixel circle: it sits on
 the left on the raised surface (`Theme::button`) and on the right on
 `Theme::accent` once the switch is on. Space toggles while the switch has focus;
-a click anywhere (track or label) flips it. Invalid tints the off track red
-and paints the on track in `Theme::invalid` itself.
+a click anywhere (track or label) flips it.
+
+## FAQ
+
+**Does setting `checked` fire `onCheckedChange`?** No. A click or Space flips
+the state and fires it; setting the value from code is silent.
+
+**How do I show a switch the user cannot change?** `readOnly(true)` leaves it
+focusable while the state stays put.
+
+**What does `invalid` look like?** It tints the off track red and paints the on
+track in `Theme::invalid` itself.

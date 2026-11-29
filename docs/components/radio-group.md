@@ -1,7 +1,8 @@
 # Radio group
 
-Radio buttons with exactly one choice; every option is `Radio.Root` with its
-label, and the chosen one paints a `Radio.Indicator` dot instead of a tick.
+Chooses one option
+
+## Code demo
 
 ```cpp
 auto group = std::make_unique<bul::RadioGroup>();
@@ -30,6 +31,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## Preview
+
+![Chooses one option](/components/radio_group.webp)
+
+## API
+
+### Members
 
 | Member | Meaning |
 | --- | --- |
@@ -41,7 +49,23 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `readOnly(true)` | Options stay focusable, but the choice cannot change. |
 | `invalid(true)` / `required(true)` | The field can impose both. An invalid group with no choice tints every disc; once something is chosen only that disc is red. |
 
+## Other
+
+### Behaviour
+
 The disc is an 11-unit pixel circle drawn as row spans, the same colour-only
 rule as the checkbox (surface while unchosen, accent when chosen, no border).
 Clicking an option chooses it; Space chooses the focused option; Up/Down and
 Left/Right move the choice, skipping disabled options; Tab walks the options.
+
+## FAQ
+
+**Does setting `value` fire `onValueChange`?** No: `value(v)` is programmatic and
+silent, and choosing the same option again is silent too.
+
+**How do I disable one option instead of the whole group?** Pass `true` as
+`add`'s third argument, as the example does for Team; `disabled(true)` on the
+group dims every option and leaves the focus order.
+
+**Can the options lie in a row?** Yes, `direction(...)` takes `Horizontal`;
+`Vertical` is the default, and `gap(...)` spaces them with the stack's rule.

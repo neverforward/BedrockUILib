@@ -1,16 +1,27 @@
-# Components
+# Navigation
 
-The widget kit lives in `src/bul/widget/`, one file pair per component.
-That is what lets the same tree run in the game, in a test with a recording
-canvas, or in an offline previewer.
+## General
 
-```cpp
-#include "bul/Widget.h"   // umbrella header: every component below
+| Name                     | Summary                              | Preview                                     |
+| ------------------------ | ------------------------------------ | ------------------------------------------- |
+| [Layout](./layout)       | Lays out the whole window            | /                                           |
+| [Grid](./grid)           | A grid of cells                      | ![Grid](/components/gird.webp)              |
+| [Table](./table)         | Rows and columns of data             | ![Table](/components/table.webp)            |
+| [Scroll](./scroll)       | A container with a scrollbar         | ![Scroll](/components/scroll.webp)          |
+| [Style](./style)         | Adds colour to a widget              | ![Style](/components/style.webp)            |
+| [Stylesheets](./stylesheets) | The kit's stylesheet             | ![Stylesheet](/components/styles.webp)      |
+| [Theming](./theming)     | One palette for every component      | /                                           |
+| [Spec trees](./spec-trees) | Describe a whole tree in one call  | /                                           |
+| [Form field](./form-field) | Groups the controls of a form      | ![Field](/components/field.webp)            |
 
-auto root = std::make_unique<bul::Stack>(bul::Stack::Direction::Vertical);
-root->gap(8.f);
-root->add(std::make_unique<bul::Label>("Settings"));
-root->add(std::make_unique<bul::Button>("Apply", [] { /* ... */ }));
+## Components
 
-bul::showModal(std::move(root)); // bul/Modal.h
-```
+| Name                       | Summary               | Preview                                        |
+| -------------------------- | --------------------- | ---------------------------------------------- |
+| [Button](./button)         | Triggers an action    | ![Button](/components/buttons.webp)            |
+| [Text](./text)             | The basic block of text | ![Text](/components/lable.webp)              |
+| [Input](./input.md)        | Collects input        | ![Input](/components/input.webp)               |
+| [Select](./select.md)      | Picks one from a list | ![Select](/components/select.webp)             |
+| [Checkbox](./checkbox.md)  | Collects several choices | ![Checkbox](/components/checkbox.webp)      |
+| [Radio group](./radio-group.md) | Chooses one option | ![Radio group](/components/radio_group.webp)  |
+| [Switch](./switch.md)      | Toggles between two states | ![Switch](/components/switch.webp)        |

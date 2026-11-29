@@ -1,7 +1,8 @@
 # Spec trees
 
-A tree can be described in one call instead of a chain of `make_unique` calls.
-The recommended form is a builder body, the shape the planned `Screen` API uses:
+Describe a whole tree in one call
+
+## Code demo
 
 ```cpp
 #include "bul/SpecBuilder.h"
@@ -19,6 +20,10 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 bul::showModal(std::move(tree));
 ```
 
+## API
+
+### Members
+
 | Member | Appends |
 | --- | --- |
 | `row(body, configure)` / `column(body, configure)` | A `Stack`; the body appends into it. |
@@ -32,6 +37,8 @@ bul::showModal(std::move(tree));
 | `with(common)` | Base properties (`margin`, `style`, `className`, size constraints, handlers) on the next widget. |
 | `id(value)` | Registers the next widget so `find` can return it. |
 
+### Chaining
+
 Every call returns the builder, so additions chain; the common properties chain
 after the widget added last, and build() closes the chain:
 
@@ -43,6 +50,9 @@ auto tree = bul::spec::Builder{}
                 .className("primary")
                 .build();
 ```
+
+### Configure hooks
+
 Every container and leaf also takes a *configure* hook, a lambda over the real
 widget, so anything the typed parameters do not cover is still reachable:
 
@@ -53,10 +63,9 @@ ui.id("name").input("Ada", "", [](bul::Input& input) {
 });
 ```
 
-## Runtime access
+## Other
 
-`id(...)` plus `find<T>(...)` return the built widget, so state can be changed
-after the tree is built:
+### Runtime access
 
 ```cpp
 bul::spec::Builder ui;
@@ -67,13 +76,11 @@ auto* fruit = ui.find<bul::Select>("fruit");
 fruit->value("a");
 ```
 
-Anything the kit does not know joins the same way:
-
 ```cpp
 ui.add(std::make_unique<my_mod::Divider>()); // no spec node needed
 ```
 
-## Declarative structs
+### Declarative structs
 
 The same tree can be written as structs with designated initializers. This is what
 the builder emits, and what `spec::node(...)` wraps, so the two forms mix:
@@ -112,8 +119,7 @@ Every node carries `common`, the `Widget` base properties: `margin`,
 structs (`Label`, `Button`, `Badge`, `Input`, `Field`, `Stack`, `Select`,
 `Checkbox`, `Switch`, `RadioGroup`, `Grid`, `Table`, `ScrollView`, `FieldLabel`,
 `FieldDescription`) are aggregates, so a designated initializer reads like the
-object it describes. Children are wrapped with `spec::node(...)`, and
-`spec::build(...)` returns the finished `Widget` tree.
+object it describes.
 
 Each node is applied by the widget itself: every component has an
 `apply(spec::X const& node)` that sets its parameters, and `spec::buildContent()`
@@ -122,3 +128,15 @@ mapping therefore lives next to the widget, not in one central file.
 
 A widget the kit does not know joins a struct tree through
 `spec::factory([] { return std::make_unique<my_mod::Divider>(); })`.
+
+## FAQ
+
+**How do I reach a widget after the tree is built?** Register it with `id(...)` and
+fetch it with `find<T>(...)`, then set its state as usual.
+
+**Can one row mix fixed children with one that takes the rest?** Yes: give the
+child a stretch factor, either with `add(widget, stretch)` or with
+`spec::weighted(node, 1.f)` in a struct `Stack`.
+
+**Can I add a widget the kit does not know?** Yes: pass it to `add(...)` in a
+builder, or wrap it in `spec::factory(...)` in a struct tree.

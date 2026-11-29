@@ -62,6 +62,9 @@ under `### Changed`.
 - The demo gallery's Style page holds it all: theme presets, inline styles and a
   stylesheet written with the fluent selectors, showing the box, text and state
   properties on real components, with Apply / Clear rules.
+- The demo gallery also has Badge (four variants, a badge inside a field label, a
+  style rule on it) and Field (vertical, horizontal, badge label, required,
+  invalid, disabled and a checkbox control).
 - Text styling through the game's own format codes: `font-weight: bold` draws the
   run as `§l...§r`, `font-style: italic` as `§o...§r`, and the new `obfuscated`
   property as `§k...§r`. A `FormatCanvas` wraps every string a styled widget or

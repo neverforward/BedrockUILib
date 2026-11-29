@@ -1,8 +1,8 @@
 # Scroll
 
-A viewport over a taller content widget. The content is laid out at its measured
-height, shifted by the offset, clipped to the viewport, and a bar on the right
-edge shows where the view is.
+A container with a scrollbar
+
+## Code demo
 
 ```cpp
 auto list = std::make_unique<bul::Stack>(bul::Stack::Direction::Vertical);
@@ -32,6 +32,14 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## Preview
+
+![A container with a scrollbar](/components/scroll.webp)
+
+## API
+
+### Members
+
 | Member | Meaning |
 | --- | --- |
 | `content(child)` | The single content widget, usually a `Stack`. |
@@ -41,9 +49,15 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `contentHeight()` / `scrollable()` | What was measured and whether anything is hidden. |
 | `wheelStep(n)` | Distance one wheel notch scrolls; 24 units by default. |
 
+## Other
+
+### Layout
+
 When the bar is shown the content stops short of it: the lane is 4 units wide and
 the content keeps another 4 units of gutter, so text and controls never sit on the
 bar. Without scrolling there is no lane and the content uses the full width.
+
+### Scrollbar
 
 The bar is solved by `layout::scrollThumb`, so it shrinks with the visible
 fraction and slides with the offset. The content is painted inside
@@ -54,7 +68,19 @@ The bar is interactive: pressing the thumb drags the view, pressing the lane
 jumps to that position and keeps dragging. The press captures the pointer, so the
 content under the bar does not receive the drag.
 
+### Wheel
+
 The wheel is routed by the host: it is offered to the widget under the pointer,
 bubbles through the containers above it, and a `ScrollView` scrolls one
-`wheelStep` per notch. A consumer can still call `scrollTo` or `scrollBy` from its
-own input.
+`wheelStep` per notch.
+
+## FAQ
+
+**Why does a scroll view never scroll?** `viewport(n)` defaults to `0`, which means
+"as tall as the content", so nothing is hidden; give it a real height to scroll.
+
+**How far does one wheel notch move?** One `wheelStep`, 24 units by default;
+`wheelStep(n)` changes it.
+
+**How do I scroll from code?** `scrollTo(value)`, `scrollBy(delta)` and `offset()`;
+the offset is clamped to `content - viewport`.

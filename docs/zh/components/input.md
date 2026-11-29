@@ -1,5 +1,9 @@
 # Input
 
+采集数据
+
+## 代码演示
+
 ```cpp
 auto field = std::make_unique<bul::Field>();
 field->label("Email");
@@ -27,6 +31,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## 图片
+
+![采集数据](/components/input.webp)
+
+## API
+
+### 成员
 
 | 成员 | 含义 |
 | --- | --- |
@@ -43,12 +54,21 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `filePath()` / `filePath(p)` | 选中的路径（完整路径；字段上显示的是文件名）。 |
 | `chooseText(text)` / `emptyFileText(text)` | 文件输入框的两个字符串，留作本地化。 |
 
+## 其他
+
+### 编辑规则
+
 编辑规则在 `bul/TextEdit` 里，不依赖游戏做单元测试：光标是字节偏移，永远落在码点边界上；Shift 从锚点扩展选区；输入或粘贴替换选区；粘贴内容里的换行被丢掉，因为字段是单行的。
+
+### 文本事件
 
 文本事件是**增量流**而不是纯文本：IME 改写组字内容时，每撤回一个字符发一个退格（`0x08`），再发新的组字；`TextEdit::insert` 按增量应用这些编辑，拼音不会堆在已提交的文字前面。
 
+### 尺寸
+
 输入框不随内容变宽：有焦点时内容滚动，没焦点时省略号截断，长字符串顶不动窗口和周围的表单。
 
+### 焦点与剪贴板
 
 焦点、光标、剪贴板归宿主管，不归控件：
 
@@ -60,4 +80,11 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 - 焦点离开字段和窗口关闭时都会释放键盘，游戏自带的文本框（聊天）不受影响；
 - Ctrl+C / Ctrl+X / Ctrl+V 走系统剪贴板，因为 CJK 输入还依赖引擎的文本服务。
 
-文件输入框另当别论：控件自己不开对话框。它上报 `wantsFilePicker()`，宿主调 `bul::platform::openFileDialog`，选完通过 `chooseFile` 把路径交回来。字段上显示文件名，`filePath()` 留完整路径。
+## FAQ
+
+**代码里设 `value()` 会触发 `onChange` 吗？** 不会：设置值是程序行为，只有用户编辑才触发。
+
+**怎么按字符数限制长度？** 用 `maxLength(n)`，它按码点计数、不按字节，所以一个汉字算一个。
+
+**在自己的宿主里打字没反应是为什么？** 文本框有焦点时，宿主必须声明持有平台键盘
+（`tryClaimKeyboardOwnership` + `tryEnableKeyboard`）；不声明的话引擎一个打字事件都不发。

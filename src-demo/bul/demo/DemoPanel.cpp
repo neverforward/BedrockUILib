@@ -55,7 +55,9 @@ enum class Page : std::size_t {
     Style    = 10,
     Grid     = 11,
     Table    = 12,
-    Scroll   = 13
+    Scroll   = 13,
+    Badge    = 14,
+    FormField = 15
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -169,11 +171,13 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
         menu->add(std::move(button));
     };
     entry("Buttons", Page::Buttons);
+    entry("Badge", Page::Badge);
     entry("Input", Page::Input);
+    entry("Field", Page::FormField);
     entry("Select", Page::Select);
     entry("Checkbox", Page::Checkbox);
     entry("Radio", Page::Radio);
-    entry("Text", Page::Text);
+    entry("Label", Page::Text);
     entry("Widget", Page::Widget);
     entry("Switch", Page::Switch);
     entry("Spec", Page::Spec);
@@ -645,12 +649,59 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
         limited->add(std::move(paragraph));
     }
 
+    auto tail = row(10.f);
+    auto elided = column(6.f);
+    elided->add(caption("elide: one line, cut with an ellipsis"));
+    {
+        auto line = std::make_unique<Label>("A single line that is far too long for the column it sits in.");
+        line->maxWidth(150.f);
+        elided->add(std::move(line));
+    }
+    {
+        auto line = std::make_unique<Label>("The same line when elide is off");
+        line->maxWidth(150.f);
+        line->elide(false);
+        line->wrap(true);
+        elided->add(std::move(line));
+    }
+
+    auto spaced = column(6.f);
+    spaced->add(caption("lineSpacing(3): room between wrapped lines"));
+    {
+        auto paragraph = std::make_unique<Label>(
+            "A little extra room between lines, so a paragraph reads as a block instead of a dense wall."
+        );
+        paragraph->wrap(true);
+        paragraph->maxWidth(200.f);
+        paragraph->lineSpacing(3.f);
+        spaced->add(std::move(paragraph));
+    }
+    tail->add(std::move(elided), 1.f);
+    tail->add(std::move(spaced), 1.f);
+
+    auto boxes = row(8.f);
+    auto addValign = [&boxes](char const* text, VAlign value) {
+        auto box = std::make_unique<Stack>(Stack::Direction::Vertical);
+        box->style({.backgroundColor = Rgba::fromRgb(0x1A1D24), .borderRadius = 4.f, .padding = Padding::all(4.f)});
+        box->fixedSize(150.f, 46.f);
+        auto label = std::make_unique<Label>(text, 0.9f);
+        label->verticalAlign(value);
+        box->add(std::move(label));
+        boxes->add(std::move(box));
+    };
+    addValign("top", VAlign::Top);
+    addValign("center", VAlign::Center);
+    addValign("bottom", VAlign::Bottom);
+
     auto body = column(8.f);
     body->add(std::move(grid));
     body->add(std::move(colorBlock));
     body->add(std::move(wrapRow));
     body->add(std::move(limited));
-    return page("Text", "Label: sizes, alignment and word wrap.", std::move(body), back);
+    body->add(std::move(tail));
+    body->add(caption("verticalAlign: the text block inside a taller box"));
+    body->add(std::move(boxes));
+    return page("Label", "A text block: size, align, wrap, elide and line spacing.", std::move(body), back);
 }
 // ------------------------------------------------------------------- widget page
 
@@ -1064,6 +1115,150 @@ void clearStyleRules() { setStyleSheet({}); }
     body->add(caption("The wheel scrolls it; the buttons scroll programmatically."));
     return page("Scroll", "A viewport over a taller list, with a scrollbar.", std::move(body), back);
 }
+// -------------------------------------------------------------------- badge page
+
+/// A pill-shaped badge rule, to show the style layer reaches a decoration too.
+void installBadgeRule() {
+    StyleSheet sheet;
+    sheet.type("Badge").className("pill").set({
+        .backgroundColor = Rgba::fromRgb(0x23324A),
+        .color           = Rgba::fromRgb(0x8CC4FF),
+        .borderColor     = Rgba::fromRgb(0x8CC4FF),
+        .padding         = Padding::symmetric(10.f, 2.f),
+        .borderRadius    = 9.f,
+        .letterSpacing   = 0.5f,
+    });
+    setStyleSheet(std::move(sheet));
+}
+
+[[nodiscard]] std::unique_ptr<Widget> badgePage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    body->add(caption("variants: one shape, four surfaces"));
+    {
+        auto badges = row(6.f);
+        badges->add(std::make_unique<Badge>("New"));
+        badges->add(std::make_unique<Badge>("Beta", Badge::Variant::Secondary));
+        badges->add(std::make_unique<Badge>("Docs", Badge::Variant::Outline));
+        badges->add(std::make_unique<Badge>("Broken", Badge::Variant::Destructive));
+        body->add(std::move(badges));
+    }
+
+    body->add(caption("next to a label: a FieldLabel takes any badge widget"));
+    {
+        auto label = std::make_unique<FieldLabel>("Workspace");
+        label->badge(std::make_unique<Badge>("Recommended", Badge::Variant::Secondary));
+        body->add(std::move(label));
+    }
+
+    body->add(caption("the style layer paints them too: padding, radius, colours"));
+    {
+        auto commands = row(6.f);
+        commands->add(std::make_unique<Button>("Apply badge rule", [] { installBadgeRule(); }));
+        commands->add(std::make_unique<Button>("Clear rules", [] { clearStyleRules(); }));
+        body->add(std::move(commands));
+    }
+    {
+        auto badges = row(6.f);
+        auto first  = std::make_unique<Badge>("tag", Badge::Variant::Secondary);
+        first->className("pill");
+        badges->add(std::move(first));
+        auto second = std::make_unique<Badge>("rounded", Badge::Variant::Outline);
+        second->className("pill");
+        badges->add(std::move(second));
+        body->add(std::move(badges));
+    }
+
+    body->add(caption("decoration only: not focusable, and never swallows a click."));
+    return page("Badge", "A small annotation next to content.", std::move(body), back);
+}
+
+// -------------------------------------------------------------------- field page
+
+[[nodiscard]] std::unique_ptr<Widget> fieldPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    body->add(caption("vertical (the default): label, control, description"));
+    {
+        auto field = std::make_unique<Field>();
+        field->label("Email");
+        auto input = std::make_unique<Input>();
+        input->placeholder("you@example.com");
+        field->control(std::move(input));
+        field->description("Only used for receipts.");
+        body->add(std::move(field));
+    }
+
+    body->add(caption("horizontal: the label moves to the left, the control takes the rest"));
+    {
+        auto field = std::make_unique<Field>();
+        field->orientation(Field::Orientation::Horizontal);
+        field->label("Search");
+        auto input = std::make_unique<Input>();
+        input->placeholder("Find a component");
+        field->control(std::move(input));
+        body->add(std::move(field));
+    }
+
+    body->add(caption("a field label can carry a badge"));
+    {
+        auto field = std::make_unique<Field>();
+        auto label = std::make_unique<FieldLabel>("Plan");
+        label->badge(std::make_unique<Badge>("Beta", Badge::Variant::Secondary));
+        field->label(std::move(label));
+        field->control(std::make_unique<Select>()); // see the Select page for items
+        body->add(std::move(field));
+    }
+
+    body->add(caption("required: the label gets the marker, the control knows too"));
+    {
+        auto field = std::make_unique<Field>();
+        field->required(true);
+        field->label("Display name");
+        auto input = std::make_unique<Input>();
+        input->placeholder("Ada Lovelace");
+        field->control(std::move(input));
+        body->add(std::move(field));
+    }
+
+    body->add(caption("invalid: the control turns red, the marker stays"));
+    {
+        auto field = std::make_unique<Field>();
+        field->invalid(true);
+        field->label("Email");
+        auto input = std::make_unique<Input>();
+        input->value("not-an-email");
+        field->control(std::move(input));
+        field->description("The address is missing the domain.");
+        body->add(std::move(field));
+    }
+
+    body->add(caption("disabled: every part dims and the control stops taking input"));
+    {
+        auto field = std::make_unique<Field>();
+        field->disabled(true);
+        field->label("Seat");
+        auto input = std::make_unique<Input>();
+        input->value("12A");
+        field->control(std::move(input));
+        body->add(std::move(field));
+    }
+
+    body->add(caption("the control is a slot: the same field can hold a checkbox"));
+    {
+        auto field = std::make_unique<Field>();
+        field->gap(4.f);
+        field->label("Notifications");
+        auto box = std::make_unique<Checkbox>();
+        box->text("Email me about releases");
+        box->checked(true);
+        field->control(std::move(box));
+        body->add(std::move(field));
+    }
+
+    return page("Field", "Label, control and description, with the state carried down.", std::move(body), back);
+}
+
 // ------------------------------------------------------------------------- window
 
 [[nodiscard]] std::unique_ptr<Widget> makeDemoWindow() {
@@ -1086,6 +1281,8 @@ void clearStyleRules() { setStyleSheet({}); }
     view->add(gridPage(back));
     view->add(tablePage(back));
     view->add(scrollPage(back));
+    view->add(badgePage(back));
+    view->add(fieldPage(back));
     return router;
 }
 

@@ -1,12 +1,8 @@
 # Getting started
 
-BedrockUILib is a client-only library for [LeviLamina](https://github.com/LiteLDev/LeviLamina).
-Other client mods use it to build screens, panels and HUD elements on the game's
-own UI stack, the same stack the game uses for its info boxes and settings
-panels. It is not an overlay window: everything renders inside the game's UI
-pass, so it follows the interface scale and sorts with the rest of the UI.
+BedrockUILib is [LeviLamina](https://github.com/LiteLDev/LeviLamina\)'s client UI library.
 
-## Requirements
+## Development Requirements
 
 - Windows x64, Minecraft Bedrock GDK client (1.26.60.x) via LeviLauncher.
 - [xmake](https://xmake.io) with clang-cl, C++20.
@@ -29,14 +25,10 @@ xmake build BedrockUILibTests
 xmake run BedrockUILibTests
 ```
 
-Reconfigure back to release (`--tests=n`) before building the mod itself.
 The project rules are in
 [CONTRIBUTING.md](https://github.com/neverforward/BedrockUILib/blob/main/CONTRIBUTING.md).
 
 ## Demo
-
-The demo panel is excluded from release builds: `src-demo/` is only added to the
-mod target when tests are enabled.
 
 ```bash
 xmake f -y -p windows -a x64 -m debug --tests=y --target_type=client
@@ -45,16 +37,9 @@ xmake build BedrockUILib
 
 Copy `bin/BedrockUILib/` into `<instance>/mods/BedrockUILib/`, launch, then:
 
-- **F6** toggles the gallery; **Esc** closes it;
-- the gallery is the documentation: the home page routes to one page per
-  component, and every page is built from the public API only.
+- **F6** Open Demo page
 
-::: tip
-When the game is running it locks `BedrockUILib.dll`. Close the game before
-copying a new build into the instance.
-:::
-
-## Use it from another mod
+## API export
 
 The library is a DLL with an exported C++ API (`bul/Export.h`): a consumer mod
 includes `src/` and `src-client/`, links `BedrockUILib.lib` next to the built
@@ -64,11 +49,10 @@ because the C++ ABI crosses the dll boundary. See
 
 ## Documentation map
 
-| Document | What it answers |
-| --- | --- |
-| [Components](/components/) | The widget kit: layout, fields, every control, the style layers and the declarative spec tree. |
-| [Architecture](/architecture) | The module map, the input/cursor/text constraints and what is unit-tested versus verified in game. |
-| [Native UI investigation](/investigation-native-ui) | How native UI can be built on this client, what the engine offers, and why the implementation route is the one it is. |
+| Document                                            | What it answers                                                                                                       |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [Components](/components/)                          | The widget kit: layout, fields, every control, the style layers and the declarative spec tree.                        |
+| [Architecture](/architecture)                       | The module map, the input/cursor/text constraints and what is unit-tested versus verified in game.                    |
 
 ## License
 

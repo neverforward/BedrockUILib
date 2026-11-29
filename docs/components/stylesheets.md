@@ -1,6 +1,8 @@
 # Stylesheets
 
-`StyleSheet` is the kit's stylesheet: rules select components and declare properties.
+The kit's stylesheet
+
+## Code demo
 
 ```cpp
 using namespace bul::literals;
@@ -13,7 +15,13 @@ sheet.type("Input").pseudo("disabled").set({.color = ...});
 bul::setStyleSheet(std::move(sheet));
 ```
 
-## Selectors
+## Preview
+
+![The kit's stylesheet](/components/styles.webp)
+
+## API
+
+### Selectors
 
 | Written as | Selector | Matches |
 | --- | --- | --- |
@@ -36,7 +44,7 @@ bul::setStyleSheet(std::move(sheet));
 Attribute operators are `Attribute::Match`: `Exists`, `Equals`, `Word`,
 `PrefixDash`, `StartsWith`, `EndsWith`, `Contains`.
 
-## Pseudo classes
+### Pseudo classes
 
 The pseudo-class match is `pseudo(name, argument)`:
 
@@ -61,7 +69,7 @@ not modelled: the kit paints whole widgets, not text runs with generated
 content. `:link` / `:visited` / `:target` / `:lang()` have no equivalent here
 either.
 
-## Multi-Selector
+### Multi-Selector
 
 `rule(...)` takes a comma-separated list, and each part becomes its own rule:
 
@@ -69,7 +77,7 @@ either.
 sheet.rule("Button, Label.note", {.color = ...});
 ```
 
-## Lengths
+### Lengths
 
 The numeric properties (`fontSize`, `gap`, `borderWidth`) take a `Length`: a
 number and a unit. A bare number is a GUI unit, so `4.f` and `4_px` are the
@@ -97,6 +105,21 @@ font height (`Theme::fontSize`, 9 GUI units by default) scaled by `fontScale`,
 because there is no containing block to measure against while a style is
 resolved.
 
-## Resolution
+## Other
+
+### Resolution
 
 Control resolution order: Inherited theme > Matched rules > Inline `style()`.
+
+## FAQ
+
+**How do I style a disabled `Input`?** Use the pseudo-class form:
+`sheet.type("Input").pseudo("disabled").set({...})`, the `:disabled` selector.
+
+**Why is the percent unit spelled `_pct`?** Because `%` is an operator, and a
+literal suffix has to start with an underscore anyway, which is also why pixels
+read `14_px`.
+
+**Can one rule cover several selectors?** Yes: `rule(...)` takes a
+comma-separated list and each part becomes its own rule, as in
+`sheet.rule("Button, Label.note", {.color = ...})`.

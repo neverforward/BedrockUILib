@@ -2,6 +2,10 @@
 
 Every component derives from `Widget`, so the properties below exist everywhere.
 
+## API
+
+### Members
+
 | Member | Meaning |
 | --- | --- |
 | `margin(all)` / `margin(h, v)` | Space kept outside the widget when a parent measures and lays it out. |
@@ -13,5 +17,19 @@ Every component derives from `Widget`, so the properties below exist everywhere.
 | `onHover(fn)` | `fn(bool entered)` when the pointer enters or leaves the widget. |
 | `notifyClick` / `notifyFocus` / `notifyHover` | Host entry points: they run the widget's own reaction first, then the callback. |
 
+## Other
+
 Components override `measureContent(...)`; `measure(...)` applies the size
 constraints and the margin, so every widget is sized through one path.
+
+## FAQ
+
+**How do I stop a parent from stretching a widget?** Give it `fixedSize(w, h)`, or
+`fixedWidth(w)` / `fixedHeight(h)`: the measured size is overridden and the bounds
+stay clamped even when the parent offers more.
+
+**How do I make a `Label` clickable?** Attach `onClick(fn)`: a `Label` with a click
+handler becomes interactive, even though its kind has no action of its own.
+
+**What is the difference between `onClick` and `notifyClick`?** `notifyClick` is the
+host entry point; it runs the widget's own reaction first and the callback after it.

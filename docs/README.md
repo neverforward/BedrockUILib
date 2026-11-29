@@ -20,8 +20,6 @@ npm run preview    # serve the built site
 | `guide/getting-started.md` | Build, test, deploy, use from another mod |
 | `components/` | The widget kit, one page per topic plus the overview |
 | `architecture.md` | Module map and the constraints that shaped it |
-| `investigation-native-ui.md` | How native UI can be built on this client, with evidence |
-| `zh/` | The same pages in Chinese, same paths under `zh/` |
 
 The in-game gallery (**F6**) is the other half of the documentation: it is built
 from the public API only, so it can never drift from the code.

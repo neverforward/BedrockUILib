@@ -1,8 +1,8 @@
 # Table
 
-Cells on fixed and flexible tracks. A track is a `layout::Track`: `{ .value = n }`
-for a fixed size, or `{ .weight = w }` for a share of the space the fixed tracks
-leave over. The layout comes from `layout::table`.
+Rows and columns of data
+
+## Code demo
 
 ```cpp
 auto table = std::make_unique<bul::Table>();
@@ -33,6 +33,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## Preview
+
+![Rows and columns of data](/components/table.webp)
+
+## API
+
+### Members
 
 | Member | Meaning |
 | --- | --- |
@@ -44,7 +51,23 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `border(bool)` / `borderColor(color)` | Draws the outer border and the row/column separators; on by default, `Theme::panelBorder` when no colour is set. |
 | `measureContent` | The sum of the fixed tracks plus the largest cell in each flexible track. |
 
+## Other
+
+### Layout
+
 Every cell stretches to the rectangle its row and column solve to, so a cell
-widget lays itself out inside that rectangle like any other child. A fixed
-Track::value is the *content* size: the cell padding is added around it, so a
-{.value = 9.f} row is nine units of text plus the padding.
+widget lays itself out inside that rectangle like any other child.
+
+## FAQ
+
+**How do I add a column?** `column(track)` with `{.value}` for a fixed width or
+`{.weight}` for a flexible one; `cell` with an index past the declared tracks
+appends a flexible track, so cells alone can build a table.
+
+**Should I use `padding` or `cellPadding` to keep text off the border?**
+`cellPadding`: a non-zero `padding` makes the first and last rows taller than
+the inner ones.
+
+**Is a `{.value}` track the content size or the whole cell?** It is the content
+size; the cell padding is added around it, so a `{.value = 9.f}` row is nine
+units of text plus the padding.

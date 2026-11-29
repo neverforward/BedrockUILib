@@ -1,6 +1,8 @@
 # 表格
 
-格子放在固定和弹性轨道上。轨道就是 `layout::Track`：`{ .value = n }` 是固定尺寸，`{ .weight = w }` 是分摊固定轨道用剩的空间。布局来自 `layout::table`。
+展示行列数据
+
+## 代码演示
 
 ```cpp
 auto table = std::make_unique<bul::Table>();
@@ -31,6 +33,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## 图片
+
+![展示行列数据](/components/table.webp)
+
+## API
+
+### 成员
 
 | 成员 | 含义 |
 | --- | --- |
@@ -42,4 +51,16 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `border(bool)` / `borderColor(color)` | 画外框和行列分隔线；默认开启，未指定颜色时用 `Theme::panelBorder`。 |
 | `measureContent` | 固定轨道之和，加上每条弹性轨道里最大的那个格子。 |
 
-每个格子都会拉伸到它的行、列求解出的矩形，格子里的控件就像普通子控件一样在该矩形里布局。固定的 `Track::value` 是**内容**尺寸，格子内边距会加在它外面：`{.value = 9.f}` 的行就是 9 单位文字加上内边距。
+## 其他
+
+### 布局
+
+每个格子都会拉伸到它的行、列求解出的矩形，格子里的控件就像普通子控件一样在该矩形里布局。
+
+## FAQ
+
+**怎么加一列？** `column(track)`，`{.value}` 固定宽度、`{.weight}` 弹性；`cell` 用超过已声明轨道的索引会自动补一条弹性轨道，所以只写 cell 也能建表。
+
+**让文字离开边框，该用 `padding` 还是 `cellPadding`？** 用 `cellPadding`：非 0 的 `padding` 会让首尾行比中间行高。
+
+**`{.value}` 是内容尺寸还是整个格子？** 是内容尺寸，格子内边距加在它外面：`{.value = 9.f}` 的行就是 9 单位文字加上内边距。

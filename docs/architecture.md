@@ -81,8 +81,6 @@ the game. `src-client` is the only place that touches the SDK.
 
 ## Public API
 
-What a consumer calls today:
-
 ```cpp
 #include "bul/Modal.h"
 #include "bul/SpecBuilder.h"
@@ -100,7 +98,7 @@ bul::showModal(bul::spec::build([](bul::spec::Builder& ui) {
 }));
 ```
 
-The planned service layer adds a name per screen and a HUD registry:
+Plan: service layer adds a name per screen and a HUD registry.
 
 ```cpp
 ui.registerScreen("my_mod.settings", [](bul::Screen& screen) { /* builder */ });
@@ -113,8 +111,6 @@ tree with a per-frame update hook. Shapes may change when those pieces exist.
 
 ## Test plan
 
-`src-test/common` runs 209 tests without the game:
-
 - geometry and layout solving: rows, columns, grid, table, scroll ranges;
 - text layout, CJK advances, wrapping and truncation;
 - the edit model: caret, selection, insert, erase, IME delta streams;
@@ -124,7 +120,7 @@ tree with a per-frame update hook. Shapes may change when those pieces exist.
 - the modal-free protocol pieces: wheel routing, clipping calls, pointer
   capture.
 
-Verified in game, by hand:
+Sections requiring manual verification
 
 - the window draws inside the game's UI pass and follows the GUI scale;
 - mouse, wheel and keyboard behave; the scrollbar drags; text and CJK carets

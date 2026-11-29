@@ -1,9 +1,8 @@
 # Style
 
-视觉来自两个方面：
+为控件添加色彩！
 
-- `Theme` 是文档本身，是整棵树出发的调色板（`setTheme`）；
-- `Style` 是单个控件的覆盖，相当于套件里的 `style=""`。它只替换自己设置的属性，其余继承自主题。
+## 代码演示
 
 ```cpp
 auto group = std::make_unique<bul::Stack>(bul::Stack::Direction::Vertical);
@@ -11,7 +10,13 @@ group->style({.color = bul::Rgba::fromRgb(0x8CC4FF), .gap = 4_px});
 group->add(std::make_unique<bul::Label>("继承文字颜色")); // 用 style 的颜色绘制
 ```
 
-## 属性
+## 图片
+
+![为控件添加色彩！](/components/style.webp)
+
+## API
+
+### 属性
 
 | 属性 | 样式名 | 含义 |
 | --- | --- | --- |
@@ -40,9 +45,20 @@ group->add(std::make_unique<bul::Label>("继承文字颜色")); // 用 style 的
 | `fontStyle` | `font-style` | `Italic` 把文本画成 `§o...§r` |
 | `obfuscated` | （套件扩展） | `true` 把文本画成 `§k...§r`，即随机乱码 |
 
+## 其他
+
+### 分层
+
+视觉来自两个方面：
+
+- `Theme` 是文档本身，是整棵树出发的调色板（`setTheme`）；
+- `Style` 是单个控件的覆盖，相当于套件里的 `style=""`。它只替换自己设置的属性，其余继承自主题。
+
+### 容器
+
 容器设置了 `backgroundColor` / `borderColor` 时会在子控件后面画出这个盒子，和 `div` 一样；目前支持的是 `Stack` 和 `Grid`。
 
-悬停不是一个属性，而是规则里的 `:hover` 伪类，和样式表一样：
+### 悬停
 
 ```cpp
 bul::setStyleSheet(bul::StyleSheet{
@@ -51,6 +67,14 @@ bul::setStyleSheet(bul::StyleSheet{
 });
 ```
 
-## 调色板
+### 调色板
 
 按角色取色的颜色在 `Theme` 上，不在 `Style` 里，用 `setTheme` 改，或者在样式表里设映射到它的样式属性，见 [样式表](/zh/components/stylesheets)。
+
+## FAQ
+
+**`Style` 会整体替换主题吗？** 不会：只替换它自己设置的属性，其余继承自主题。
+
+**为什么悬停不是一个属性？** 悬停是规则里的 `:hover` 伪类，和样式表一样。
+
+**`display` 和 `visibility` 有什么区别？** `Display::None` 把控件从布局中移除；`visibility: Hidden` 不绘制但保留占位。

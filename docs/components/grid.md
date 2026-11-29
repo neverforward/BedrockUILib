@@ -1,8 +1,8 @@
 # Grid
 
-A grid of equal cells, row-major: items go left to right, then wrap. The cells are
-solved by `layout::grid`, so the rows split the height evenly and the grid fills
-the rectangle it is given.
+A grid of cells
+
+## Code demo
 
 ```cpp
 auto grid = std::make_unique<bul::Grid>(3); // three columns
@@ -13,6 +13,7 @@ grid->add(std::make_unique<bul::Button>("Three"));
 ```
 
 Or with a spec tree
+
 ```cpp
 auto tree = bul::spec::build([](bul::spec::Builder& ui) {
     ui.grid(
@@ -27,6 +28,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## Preview
+
+![A grid of cells](/components/gird.webp)
+
+## API
+
+### Members
 
 | Member | Meaning |
 | --- | --- |
@@ -35,6 +43,20 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `gap(value)` | Space between cells; `< 0` (the default) uses `Theme::gap`. |
 | `measureContent` | The widest child times the columns and the tallest times the rows, plus the gaps. |
 
-Under the hood: the measured size gives the largest cell in each direction; the
-layout then splits the bounds into `columns` equal cells and stretches each child
-to its cell.
+## Other
+
+### Layout
+
+Under the hood: the layout then splits the bounds into `columns` equal cells and
+stretches each child to its cell.
+
+## FAQ
+
+**How do I change the space between cells?** `gap(value)`; a negative value,
+which is the default, falls back to `Theme::gap`.
+
+**Can the last row be short?** Yes: `columns(n)` is the cells per row and the
+last row may be short.
+
+**How big does a grid measure?** The measured size takes the widest child times
+the columns and the tallest times the rows, plus the gaps.

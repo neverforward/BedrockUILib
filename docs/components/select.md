@@ -1,7 +1,8 @@
 # Select
 
-A dropdown: a trigger that shows the current value, and a popup list of options
-drawn above the rest of the tree.
+Picks one from a list
+
+## Code demo
 
 ```cpp
 auto field = std::make_unique<bul::Field>();
@@ -34,6 +35,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+## Preview
+
+![Picks one from a list](/components/select.webp)
+
+## API
+
+### Members
 
 | Member | Meaning |
 | --- | --- |
@@ -44,8 +52,14 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `onValueChange(fn)` | Fires only when a different option is chosen, not when the same one is picked again. |
 | `disabled(true)` | `Field` can impose it too; a disabled select cannot be focused or opened. |
 
+## Other
+
+### Appearance
+
 The selected row is marked with an accent `ItemIndicator` square; the row under
 the pointer or keyboard highlight is filled with `Theme::buttonHover`.
+
+### The popup
 
 **The popup is an overlay, not a child.** A child would be clipped to the form
 and painted in tree order, so a field below it would draw over it. The widget
@@ -57,5 +71,19 @@ whole screen, so an outside click closes the popup instead of activating the
 control behind it. Escape and Tab close it first; only then does Escape close
 the window.
 
+### Keyboard
+
 Keyboard: Up/Down open the popup and move the highlight (disabled options are
 skipped), Enter or Space commits the highlighted option, Escape closes.
+
+## FAQ
+
+**Does setting `value()` fire `onValueChange`?** No: setting it is programmatic,
+and the callback only fires when a different option is chosen.
+
+**How do I make one option unselectable?** Pass `disabled` to
+`item(value, label, disabled)`; the option is drawn dimmed and cannot be chosen.
+
+**Does the open popup get clipped by the form?** No. The popup is an overlay
+reported through `collectOverlays`, so the host paints it after the tree and a
+field below it cannot draw over it.
