@@ -89,7 +89,7 @@ jobs:
           path: artifact
 
       - run: |
-          cp CHANGELOG.md LICENSE README.md artifact/
+          cp CHANGELOG.md LICENSE README.md lip.toml artifact/
 
       - run: |
           zip -r ../${{ github.event.repository.name }}-client-windows-x64.zip *

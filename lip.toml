@@ -1,0 +1,21 @@
+format = 4
+id = "github.com/neverforward/BedrockUILib"
+version = "26.60.1"
+
+[info]
+name = "BedrockUILib"
+description = "Client-only library that lets other client mods build native screens, panels and HUD elements with the game's own UI stack."
+tags = ["platform:levilamina", "type:library", "ui"]
+logo = "https://github.com/neverforward/BedrockUILib/raw/refs/heads/main/assets/icon.png"
+
+[[variants.client]]
+side = "client"
+platform = "win-x64"
+
+[variants.client.deps]
+"github.com/LiteLDev/LeviLamina#client" = "26.60.*"
+
+[[variants.client.assets]]
+type = "zip"
+urls = ["https://{{id}}/releases/download/v{{version}}/BedrockUILib-client-windows-x64.zip"]
+place = [{ src = "BedrockUILib/", dest = "mods/BedrockUILib/" }]
