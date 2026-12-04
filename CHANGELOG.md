@@ -10,6 +10,8 @@ under `### Changed`.
 
 ## [Unreleased]
 
+## [26.60.1] - 2026-12-04
+
 ### Changed
 
 - `Style` now holds style properties only. The palette tokens (`primary`,
@@ -26,6 +28,10 @@ under `### Changed`.
   `Theme::windowPadding`.
 - `Widget::measure` resolves the widget's style before measuring, so a styled
   padding, font size, margin or size takes part in layout.
+
+- `Button` gained `type`, `size` and `disabled`; `Stack` gained a stretch factor.
+- The demo is a gallery: a home page routes to one page per component.
+- Modal code split into widget / gfx / modal modules; `Modal.cpp` is the facade.
 
 ### Added
 
@@ -69,21 +75,14 @@ under `### Changed`.
   run as `§l...§r`, `font-style: italic` as `§o...§r`, and the new `obfuscated`
   property as `§k...§r`. A `FormatCanvas` wraps every string a styled widget or
   container paints, so components do not carry the codes.
-- 31 tests for selectors, attributes, pseudo classes, lengths and the style
-  properties (245 total).
-
-### Fixed
-
-- A rounded border no longer sticks half a pixel outside the straight sides: the
-  corner arcs are sampled on a centre line of `radius - borderWidth / 2`.
-- A bordered surface insets its fill by the border width, so the background no
-  longer shows around the stroke at rounded corners.
-- `Stack` and `Grid` paint their own `background-color`, border and radius when a
-  style sets them, so a styled container looks like a box instead of being
-  invisible.
+- 34 tests for selectors, attributes, pseudo classes, lengths and the style
+  properties (248 total).
+- Docs: every component page follows one shape (code demo, preview image, API,
+  FAQ last, and notes only where the code cannot show the behaviour), the
+  components navigation has an English counterpart, and `Button` has a page.
 
 - xmake project skeleton (clang-cl, `--tests=y` gtest target), i18n files,
-  client-only `tooth.json`, version header generated from `BUL_VERSION`.
+  client-only `lip.toml` package manifest, version header generated from `BUL_VERSION`.
 - Pure model: `Geometry`, `Rgba`, `TextMetrics`, `Theme`, `TextEdit` (UTF-8 caret
   and selection).
 - Widget tree: `Widget`, `Stack`, `Label`, `Button`, `Badge`, `Field`,
@@ -119,13 +118,22 @@ under `### Changed`.
 - Engine adapter (`Painter`, `GameCanvas`) and the modal host (`showModal`,
   `closeModal`, `modalVisible`, `setTheme`, `theme`).
 
-### Changed
-
-- `Button` gained `type`, `size` and `disabled`; `Stack` gained a stretch factor.
-- The demo is a gallery: a home page routes to one page per component.
-- Modal code split into widget / gfx / modal modules; `Modal.cpp` is the facade.
-
 ### Fixed
+
+- A rounded border no longer sticks half a pixel outside the straight sides: the
+  corner arcs are sampled on a centre line of `radius - borderWidth / 2`.
+- A bordered surface insets its fill by the border width, so the background no
+  longer shows around the stroke at rounded corners.
+- `Stack` and `Grid` paint their own `background-color`, border and radius when a
+  style sets them, so a styled container looks like a box instead of being
+  invisible.
+- A `line-height` style now moves the painted lines, not only the measured
+  block: the label advances with the same line height it measured with.
+- `ScrollView`, `Grid` and `Widget::layout` resolve the widget's own style
+  before using it, so a font size, padding or `em` size set on the component
+  behaves the same in measure, layout and paint.
+- `display: none` now also leaves the hit test and the focus order, so a widget
+  hidden after its first layout no longer swallows clicks or takes Tab focus.
 
 - Engine calls moved outside the host mutex; close watchdog; retired scene
   released a few frames later.
