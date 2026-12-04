@@ -353,6 +353,55 @@ TEST(StyleRules, FillStopsWhereTheBorderStarts) {
     EXPECT_TRUE(found);
 }
 
+TEST(StyleRules, LineHeightMovesThePaintedLines) {
+    bul::test::FakeCanvas canvas;
+    bul::Theme const      theme = testTheme();
+
+    bul::Label label{"one two three four five six seven"};
+    label.wrap(true);
+    label.maxWidth(40.f);
+    label.style({.lineHeight = 20.f});
+    label.layout({0.f, 0.f, 60.f, 200.f}, theme, canvas);
+    label.paint(canvas, theme);
+
+    ASSERT_GE(canvas.texts.size(), 2u);
+    EXPECT_FLOAT_EQ(canvas.texts[1].topLeft.y - canvas.texts[0].topLeft.y, 20.f);
+}
+
+TEST(StyleRules, DisplayNoneLeavesTheHitTestAndTheFocusOrder) {
+    bul::test::FakeCanvas canvas;
+    bul::Theme const      theme = testTheme();
+
+    auto stack = std::make_unique<bul::Stack>(bul::Stack::Direction::Vertical);
+    auto button = std::make_unique<bul::Button>("Hidden", [] {});
+    bul::Button* raw = button.get();
+    button->style({.display = bul::Display::None});
+    stack->add(std::move(button));
+    stack->layout({0.f, 0.f, 100.f, 40.f}, theme, canvas);
+
+    bul::Point const inside{raw->bounds().x + 2.f, raw->bounds().y + 2.f};
+    EXPECT_EQ(raw->hitTest(inside), nullptr);
+
+    std::vector<bul::Widget*> focusables;
+    stack->collectFocusables(focusables);
+    EXPECT_TRUE(focusables.empty());
+}
+
+TEST(StyleRules, GridLaysOutWithItsOwnPadding) {
+    bul::test::FakeCanvas canvas;
+    bul::Theme const      theme = testTheme();
+
+    auto grid = std::make_unique<bul::Grid>(2);
+    auto cell = std::make_unique<bul::Label>("x");
+    bul::Label* raw = cell.get();
+    grid->style({.padding = bul::Padding::all(5.f)});
+    grid->add(std::move(cell));
+    grid->layout({10.f, 20.f, 100.f, 40.f}, theme, canvas);
+
+    EXPECT_FLOAT_EQ(raw->bounds().x, 15.f);
+    EXPECT_FLOAT_EQ(raw->bounds().y, 25.f);
+}
+
 TEST(StyleRules, EmPaddingResolvesAgainstTheFont) {
     bul::test::FakeCanvas canvas;
     bul::Theme const      theme = testTheme(); // base font 9, scale 1

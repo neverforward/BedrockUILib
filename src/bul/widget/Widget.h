@@ -70,8 +70,9 @@ public:
     /// the geometry reads: `margin`, `width` / `height` and their bounds.
     [[nodiscard]] Style resolvedStyle() const;
 
-    /// Whether a `display: none` rule drops this widget from the layout.
-    [[nodiscard]] bool displayed(Theme const& theme) const;
+    /// Whether a `display: none` rule drops this widget from the layout, the
+    /// pointer and the focus order.
+    [[nodiscard]] bool displayed() const;
 
     /// Fills a box, rounding the corners when `radius` is positive. With a
     /// border, the fill is inset by its width so it cannot poke out around the
@@ -237,6 +238,9 @@ public:
 
     /// Appends every focusable widget below this one in visual order (Tab order).
     virtual void collectFocusables(std::vector<Widget*>& out) {
+        if (!displayed()) {
+            return;
+        }
         if (focusable()) {
             out.push_back(this);
         }

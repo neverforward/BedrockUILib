@@ -22,7 +22,7 @@ Size Grid::measureContent(float availableWidth, Theme const& theme, Canvas const
     Insets const padding = theme.padding.value_or(Insets{});
     std::vector<Widget*> shown;
     for (auto const& child : mChildren) {
-        if (child->displayed(theme)) {
+        if (child->displayed()) {
             shown.push_back(child.get());
         }
     }
@@ -50,12 +50,13 @@ Size Grid::measureContent(float availableWidth, Theme const& theme, Canvas const
 }
 
 void Grid::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) {
-    mBounds              = contentRect(outer);
-    Insets const padding = theme.padding.value_or(Insets{});
-    float const  gap     = mGap >= 0.f ? mGap : theme.gap;
+    Theme const  resolved = resolvedTheme(theme);
+    mBounds               = contentRect(outer);
+    Insets const padding  = resolved.padding.value_or(Insets{});
+    float const  gap      = mGap >= 0.f ? mGap : resolved.gap;
     std::vector<Widget*> shown;
     for (auto const& child : mChildren) {
-        if (child->displayed(theme)) {
+        if (child->displayed()) {
             shown.push_back(child.get());
         }
     }
@@ -73,13 +74,13 @@ void Grid::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) {
     std::vector<Size> sizes;
     sizes.reserve(mChildren.size());
     for (Widget* child : shown) {
-        sizes.push_back(child->measure(inner.width / static_cast<float>(mColumns), theme, canvas));
+        sizes.push_back(child->measure(inner.width / static_cast<float>(mColumns), resolved, canvas));
     }
 
     layout::GridSpec const  spec{.columns = mColumns, .gap = gap};
     std::vector<Rect> const cells = layout::grid(inner, sizes, spec);
     for (std::size_t i = 0; i < shown.size(); ++i) {
-        shown[i]->layout(cells[i], theme, canvas);
+        shown[i]->layout(cells[i], resolved, canvas);
     }
 }
 

@@ -231,6 +231,9 @@ void Field::paintContent(Canvas& canvas, Theme const& theme) const {
 }
 
 Widget* Field::hitTest(Point point) {
+    if (!displayed()) {
+        return nullptr;
+    }
     for (auto* child : {mDescription.get(), mControl.get(), mLabel.get()}) {
         if (child) {
             if (Widget* hit = child->hitTest(point)) {
@@ -242,6 +245,9 @@ Widget* Field::hitTest(Point point) {
 }
 
 void Field::collectFocusables(std::vector<Widget*>& out) {
+    if (!displayed()) {
+        return;
+    }
     for (auto* child : {mLabel.get(), mControl.get(), mDescription.get()}) {
         if (child) {
             child->collectFocusables(out);

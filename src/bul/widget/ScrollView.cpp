@@ -55,7 +55,7 @@ void ScrollView::layout(Rect const& outer, Theme const& theme, Canvas const& can
         return;
     }
 
-    Size const contentSize = mContent->measure(mBounds.width, theme, canvas);
+    Size const contentSize = mContent->measure(mBounds.width, resolved, canvas);
     mContentHeight         = contentSize.height;
     mOffset                = layout::clampScroll(mOffset, {mContentHeight, mBounds.height});
 
@@ -64,7 +64,7 @@ void ScrollView::layout(Rect const& outer, Theme const& theme, Canvas const& can
     bool const  showBar      = mScrollbar && mContentHeight > mBounds.height;
     float const lane         = showBar ? kBarWidth + kBarPadding : 0.f;
     float const contentWidth = std::max(mBounds.width - lane, 0.f);
-    mContent->layout({mBounds.x, mBounds.y - mOffset, contentWidth, mContentHeight}, theme, canvas);
+    mContent->layout({mBounds.x, mBounds.y - mOffset, contentWidth, mContentHeight}, resolved, canvas);
 }
 
 Rect ScrollView::barRect() const noexcept {
@@ -104,6 +104,9 @@ void ScrollView::paintContent(Canvas& canvas, Theme const& theme) const {
 }
 
 Widget* ScrollView::hitTest(Point point) {
+    if (!displayed()) {
+        return nullptr;
+    }
     if (!mBounds.contains(point)) {
         return nullptr;
     }
@@ -174,6 +177,9 @@ void ScrollView::setControlState(ControlState const& state) {
 }
 
 void ScrollView::collectFocusables(std::vector<Widget*>& out) {
+    if (!displayed()) {
+        return;
+    }
     if (mContent) {
         mContent->collectFocusables(out);
     }

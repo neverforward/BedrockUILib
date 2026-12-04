@@ -315,7 +315,9 @@ void Label::paintContent(Canvas& canvas, Theme const& theme) const {
         theme.letterSpacing
     );
 
-    float const lineHeight = canvas.lineHeight(size);
+    // The same advance the layout used, so a line-height style moves both the
+    // measured block and the painted lines.
+    float const lineHeight = theme.lineHeight && *theme.lineHeight > 0.f ? *theme.lineHeight : canvas.lineHeight(size);
     float       y          = mBounds.y;
     VAlign const vAlign = valignFor(theme, mVAlign);
     if (vAlign == VAlign::Center) {

@@ -31,7 +31,7 @@ Size Stack::measureContent(float availableWidth, Theme const& theme, Canvas cons
     std::vector<Entry const*> shown;
     shown.reserve(mEntries.size());
     for (auto const& entry : mEntries) {
-        if (entry.child->displayed(theme)) {
+        if (entry.child->displayed()) {
             shown.push_back(&entry);
         }
     }
@@ -72,7 +72,7 @@ void Stack::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) 
     std::vector<Entry const*> shown;
     shown.reserve(mEntries.size());
     for (auto const& entry : mEntries) {
-        if (entry.child->displayed(resolved)) {
+        if (entry.child->displayed()) {
             shown.push_back(&entry);
         }
     }
@@ -126,6 +126,9 @@ void Stack::paintContent(Canvas& canvas, Theme const& theme) const {
 }
 
 Widget* Stack::hitTest(Point point) {
+    if (!displayed()) {
+        return nullptr;
+    }
     for (auto it = mEntries.rbegin(); it != mEntries.rend(); ++it) {
         if (Widget* hit = it->child->hitTest(point)) {
             return hit;
@@ -141,12 +144,18 @@ void Stack::setControlState(ControlState const& state) {
 }
 
 void Stack::collectFocusables(std::vector<Widget*>& out) {
+    if (!displayed()) {
+        return;
+    }
     for (auto& entry : mEntries) {
         entry.child->collectFocusables(out);
     }
 }
 
 void Stack::collectOverlays(std::vector<Widget*>& out) {
+    if (!displayed()) {
+        return;
+    }
     for (auto& entry : mEntries) {
         entry.child->collectOverlays(out);
     }

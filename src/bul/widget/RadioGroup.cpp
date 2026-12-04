@@ -288,6 +288,9 @@ void RadioGroup::paintContent(Canvas& canvas, Theme const& theme) const {
 }
 
 Widget* RadioGroup::hitTest(Point point) {
+    if (!displayed()) {
+        return nullptr;
+    }
     for (auto it = mRadios.rbegin(); it != mRadios.rend(); ++it) {
         if (Widget* hit = (*it)->hitTest(point)) {
             return hit;
@@ -299,6 +302,9 @@ Widget* RadioGroup::hitTest(Point point) {
 void RadioGroup::setControlState(ControlState const& state) { mState = state; }
 
 void RadioGroup::collectFocusables(std::vector<Widget*>& out) {
+    if (!displayed()) {
+        return;
+    }
     for (auto& radio : mRadios) {
         radio->collectFocusables(out);
     }

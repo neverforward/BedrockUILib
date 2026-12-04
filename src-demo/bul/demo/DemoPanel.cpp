@@ -952,7 +952,7 @@ void installStyleRules() {
     sheet.type("Label").className("gone").set({.display = Display::None});
 
     // Descendant + structural pseudo class.
-    sheet.className("rows").type("Label").pseudo("first-child").set({.color = Rgba::fromRgb(0x59A9FF)});
+    sheet.type("Stack").className("rows").type("Label").pseudo("first-child").set({.color = Rgba::fromRgb(0x59A9FF)});
 
     // Attribute selector.
     sheet.type("Badge").attr("badge", "beta").set({

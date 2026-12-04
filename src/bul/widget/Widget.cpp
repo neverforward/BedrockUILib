@@ -57,7 +57,7 @@ void Widget::paintOverlay(Canvas& canvas, Theme const& theme) const {
     paintOverlayContent(target, resolved);
 }
 
-bool Widget::displayed(Theme const&) const {
+bool Widget::displayed() const {
     Style const style = resolvedStyle();
     return !style.display || *style.display != Display::None;
 }
@@ -218,9 +218,10 @@ Size Widget::measure(float availableWidth, Theme const& theme, Canvas const& can
 }
 
 void Widget::layout(Rect const& outer, Theme const& theme, Canvas const&) {
-    mBounds         = contentRect(outer);
-    Style const style = resolvedStyle();
-    float const baseFont = theme.fontSize * theme.fontScale;
+    Theme const resolved = resolvedTheme(theme);
+    mBounds              = contentRect(outer);
+    Style const style    = resolvedStyle();
+    float const baseFont = resolved.fontSize * resolved.fontScale;
     if (style.width) {
         mBounds.width = style.width->resolve(baseFont);
     } else if (mFixedWidth > 0.f) {
@@ -233,7 +234,12 @@ void Widget::layout(Rect const& outer, Theme const& theme, Canvas const&) {
     }
 }
 
-Widget* Widget::hitTest(Point point) { return mBounds.contains(point) ? this : nullptr; }
+Widget* Widget::hitTest(Point point) {
+    if (!displayed() || !mBounds.contains(point)) {
+        return nullptr;
+    }
+    return this;
+}
 
 bool Widget::state(std::string_view name) const {
     if (name == "hover") {

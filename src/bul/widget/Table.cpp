@@ -164,6 +164,9 @@ void Table::paintContent(Canvas& canvas, Theme const& theme) const {
 }
 
 Widget* Table::hitTest(Point point) {
+    if (!displayed()) {
+        return nullptr;
+    }
     for (auto it = mCells.rbegin(); it != mCells.rend(); ++it) {
         if (*it) {
             if (Widget* hit = (*it)->hitTest(point)) {
@@ -194,6 +197,9 @@ void Table::setControlState(ControlState const& state) {
 }
 
 void Table::collectFocusables(std::vector<Widget*>& out) {
+    if (!displayed()) {
+        return;
+    }
     for (auto& cell : mCells) {
         if (cell) {
             cell->collectFocusables(out);
