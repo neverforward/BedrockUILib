@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <memory>
 
 #include "bul/Theme.h"
@@ -18,6 +19,17 @@ bool BUL_API showModal(std::unique_ptr<Widget> root);
 void BUL_API closeModal();
 
 [[nodiscard]] bool BUL_API modalVisible();
+
+/// Runs `body` on the open window's widget tree while the host holds the lock it
+/// also holds while drawing and closing, so a change cannot land in the middle of
+/// a frame and the tree cannot disappear under the call. Returns false when no
+/// window is open. This is the door a script binding (or any consumer that has to
+/// change a widget from another thread) should use instead of keeping a
+/// `Widget*` alive.
+bool BUL_API editWindow(std::function<void(Widget&)> body);
+
+/// The read-only counterpart of `editWindow`.
+bool BUL_API queryWindow(std::function<void(Widget const&)> body);
 
 /// Replaces the visual tokens used by the modal host. Values are placeholders
 /// until the consumer sets its own.

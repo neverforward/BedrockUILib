@@ -2,6 +2,7 @@
 
 #include <functional>
 #include <string>
+#include <utility>
 
 #include "bul/widget/Widget.h"
 
@@ -23,7 +24,9 @@ public:
 
     [[nodiscard]] std::string_view typeName() const noexcept override { return kTypeName; }
 
-    [[nodiscard]] bool state(std::string_view name) const override { return name == "disabled" ? disabled() : Widget::state(name); }
+    [[nodiscard]] bool state(std::string_view name) const override {
+        return name == "disabled" ? disabled() : Widget::state(name);
+    }
 
     /// Applies a spec node; the spec layer calls this so the mapping lives here.
     Button& apply(spec::Button const& node);
@@ -32,6 +35,13 @@ public:
     enum class Size { XSmall, Small, Default, Large };
 
     explicit Button(std::string text, std::function<void()> onClick = {});
+
+    /// The caption. A script updates a button through this; the action stays.
+    Button& text(std::string value) {
+        mText = std::move(value);
+        return *this;
+    }
+    [[nodiscard]] std::string const& text() const noexcept { return mText; }
 
     Button& type(Type value) noexcept {
         mType = value;

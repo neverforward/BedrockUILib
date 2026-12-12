@@ -33,6 +33,30 @@ void closeModal() { detail::closeHost(); }
 
 bool modalVisible() { return detail::state != detail::Modality::Closed; }
 
+bool editWindow(std::function<void(Widget&)> body) {
+    if (!body) {
+        return false;
+    }
+    std::lock_guard lock{detail::mutex};
+    if (!detail::root || detail::state != detail::Modality::Open) {
+        return false;
+    }
+    body(*detail::root);
+    return true;
+}
+
+bool queryWindow(std::function<void(Widget const&)> body) {
+    if (!body) {
+        return false;
+    }
+    std::lock_guard lock{detail::mutex};
+    if (!detail::root || detail::state != detail::Modality::Open) {
+        return false;
+    }
+    body(*detail::root);
+    return true;
+}
+
 void setTheme(Theme newTheme) {
     std::lock_guard lock{detail::mutex};
     detail::theme = newTheme;

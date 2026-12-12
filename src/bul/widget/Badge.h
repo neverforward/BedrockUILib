@@ -2,6 +2,7 @@
 
 #include <string>
 #include <string_view>
+#include <utility>
 
 #include "bul/widget/Widget.h"
 
@@ -14,6 +15,12 @@ public:
     enum class Variant { Default, Secondary, Outline, Destructive };
 
     explicit Badge(std::string text, Variant variant = Variant::Default);
+
+    /// The pill's text; a script updates a badge through this.
+    Badge& text(std::string value) {
+        mText = std::move(value);
+        return *this;
+    }
 
     Badge& variant(Variant value) noexcept {
         mVariant = value;
