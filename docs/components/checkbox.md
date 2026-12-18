@@ -21,6 +21,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({ root: { type: "checkbox", id: "terms", text: "Accept terms", checked: false } });
+```
+
 ## Preview
 
 ![Collects several choices](/components/checkbox.webp)

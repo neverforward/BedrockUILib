@@ -2,6 +2,21 @@
 
 所有组件都继承 `Widget`，下面的属性到处都有。
 
+
+在 LSE 插件里（`ui` 来自[脚本支持（LSE）](/zh/guide/lse)），这些公共属性就是节点上的普通字段：
+
+```js
+ui.open({
+  root: {
+    type: "label",
+    id: "title",
+    className: "heading",
+    style: { color: "#3B82F6", padding: 4 },
+    width: 240
+  }
+});
+```
+
 ## API
 
 ### 成员

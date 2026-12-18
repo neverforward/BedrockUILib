@@ -10,6 +10,16 @@ under `### Changed`.
 
 ## [Unreleased]
 
+### Added
+
+- `bul::editWindow` and `bul::queryWindow`: run a change or a read on the open
+  window's tree under the host's own lock, so a consumer has a safe door instead of
+  keeping a `Widget*` alive across threads and frames.
+- `Button::text` / `Badge::text` accessors.
+- Tests for the window-edit door (248 total).
+- Docs: a scripting page that points at the companion mod; the script document layer
+  lives there, not here.
+
 ## [26.60.1] - 2026-12-04
 
 ### Changed

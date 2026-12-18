@@ -52,6 +52,7 @@ because the C++ ABI crosses the dll boundary. See
 | Document                                            | What it answers                                                                                                       |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | [Components](/components/)                          | The widget kit: layout, fields, every control, the style layers and the declarative spec tree.                        |
+| [Scripting (LSE)](/guide/lse)                       | The same widgets from a JavaScript, Lua or Python plugin: the JSON window document, events and commands.              |
 | [Architecture](/architecture)                       | The module map, the input/cursor/text constraints and what is unit-tested versus verified in game.                    |
 
 ## License

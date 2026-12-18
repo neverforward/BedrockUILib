@@ -24,6 +24,22 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 
 ```
 
+
+From an LSE plugin (the `ui` import from [Scripting (LSE)](/guide/lse)) the same row is a document object, the stretch factor riding on the child:
+
+```js
+ui.open({
+  root: {
+    type: "row",
+    gap: 8,
+    children: [
+      { type: "button", text: "Browse" },
+      { type: "input", id: "query", stretch: 1 }
+    ]
+  }
+});
+```
+
 ## API
 
 ### Components

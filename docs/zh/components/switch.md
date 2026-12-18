@@ -21,6 +21,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({ root: { type: "switch", id: "wifi", text: "Wi-Fi" } });
+```
+
 ## 图片
 
 ![切换两种状态](/components/switch.webp)

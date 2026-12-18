@@ -35,6 +35,27 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({
+  root: {
+    type: "field",
+    label: "Fruit",
+    control: {
+      type: "select",
+      id: "fruit",
+      placeholder: "Choose a fruit",
+      items: [
+        { value: "apple", label: "Apple" },
+        { value: "durian", label: "Durian", disabled: true }
+      ]
+    }
+  }
+});
+```
+
 ## 图片
 
 ![下拉选择器](/components/select.webp)

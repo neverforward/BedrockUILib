@@ -28,6 +28,24 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({
+  root: {
+    type: "grid",
+    columns: 3,
+    gap: 6,
+    children: [
+      { type: "button", text: "One" },
+      { type: "button", text: "Two" },
+      { type: "button", text: "Three" }
+    ]
+  }
+});
+```
+
 ## Preview
 
 ![A grid of cells](/components/gird.webp)

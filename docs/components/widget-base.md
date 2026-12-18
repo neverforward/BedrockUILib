@@ -2,6 +2,21 @@
 
 Every component derives from `Widget`, so the properties below exist everywhere.
 
+
+From an LSE plugin (the `ui` import from [Scripting (LSE)](/guide/lse)) the common properties are plain keys on the node:
+
+```js
+ui.open({
+  root: {
+    type: "label",
+    id: "title",
+    className: "heading",
+    style: { color: "#3B82F6", padding: 4 },
+    width: 240
+  }
+});
+```
+
 ## API
 
 ### Members

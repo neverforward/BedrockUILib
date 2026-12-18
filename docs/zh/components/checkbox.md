@@ -21,6 +21,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({ root: { type: "checkbox", id: "terms", text: "Accept terms", checked: false } });
+```
+
 ## 图片
 
 ![收集用户的多项选择](/components/checkbox.webp)

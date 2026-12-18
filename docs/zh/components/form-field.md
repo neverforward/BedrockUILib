@@ -26,6 +26,21 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({
+  root: {
+    type: "field",
+    label: "Name",
+    description: "Shown under the input.",
+    orientation: "horizontal",
+    control: { type: "input", id: "name", value: "Ada Lovelace" }
+  }
+});
+```
+
 ## 图片
 
 ![对表单中的控制元素进行分组](/components/field.webp)

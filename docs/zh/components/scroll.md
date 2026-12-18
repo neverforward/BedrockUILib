@@ -32,6 +32,16 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+const rows = [];
+for (let i = 1; i <= 20; ++i) rows.push({ type: "label", text: "Row " + i });
+
+ui.open({ root: { type: "scroll", viewport: 120, children: rows } });
+```
+
 ## 图片
 
 ![包含滚动条的容器](/components/scroll.webp)

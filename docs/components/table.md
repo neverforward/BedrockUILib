@@ -33,6 +33,25 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({
+  root: {
+    type: "table",
+    columns: [{ value: 90 }, { weight: 1 }],
+    rows: [{ value: 9 }, { weight: 1 }],
+    cells: [
+      { row: 0, column: 0, control: { type: "label", text: "Name" } },
+      { row: 0, column: 1, control: { type: "label", text: "Value" } },
+      { row: 1, column: 0, control: { type: "label", text: "Gold" } },
+      { row: 1, column: 1, control: { type: "label", text: "12" } }
+    ]
+  }
+});
+```
+
 ## Preview
 
 ![Rows and columns of data](/components/table.webp)

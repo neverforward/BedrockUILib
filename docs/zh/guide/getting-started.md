@@ -55,6 +55,7 @@ xmake build BedrockUILib
 | 文档 | 回答什么 |
 | --- | --- |
 | [组件](/zh/components/) | 控件库：布局、表单字段、每个控件、样式分层和声明式 spec 树。 |
+| [脚本支持（LSE）](/zh/guide/lse) | 用 JavaScript、Lua 或 Python 插件拿到同一套控件：JSON 窗口文档、事件和命令。 |
 | [架构](/zh/architecture) | 模块划分、输入/光标/文本的限制，以及哪些有单测、哪些在游戏里验证。 |
 
 ## 许可证

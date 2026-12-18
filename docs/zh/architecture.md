@@ -24,7 +24,7 @@ src/                     纯 C++，不 include mc/ 或 ll/，有单元测试
 src-client/              引擎适配层，在游戏里验证
   bul/gfx/Painter.*      基于 MinecraftUIRenderContext 的即时绘制
   bul/gfx/GameCanvas.*   Canvas 实现：绘制与裁剪
-  bul/Modal.*            公共 API：showModal、closeModal、setTheme、theme
+  bul/Modal.*            公共 API：showModal、closeModal、editWindow、queryWindow、setTheme、theme
   bul/modal/*            宿主内部：状态、场景钩子、渲染、输入、文本
   bul/platform/*         系统剪贴板与文件对话框
   mod/*                  LeviLamina 入口与客户端服务
@@ -69,6 +69,8 @@ bul::showModal(bul::spec::build([](bul::spec::Builder& ui) {
     });
 }));
 ```
+
+使用方要在窗口还开着时改某个控件，走 `bul::editWindow`（读走 `bul::queryWindow`）：回调体在宿主的锁下执行，不会插进某一帧，也不会比控件树活得久。脚本侧是一个独立的 mod：[BUL-LegacyRemoteCallApi](https://github.com/neverforward/BUL-LegacyRemoteCallApi)，就建在这套 API 之上，见 [脚本支持（LSE）](/zh/guide/lse)。
 
 计划: 服务层给界面一个名字，并加上 HUD 注册
 

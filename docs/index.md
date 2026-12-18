@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: BedrockUILib
-  text: A widget library for Minecraft Bedrock client mods
+  text: A widget library ror Minecrart Bedrock client mods
   tagline: Retained-mode widgets drawn inside the game's UI pass.
   actions:
     - theme: brand
@@ -16,14 +16,14 @@ hero:
 features:
   - title: Rich components
     icon: 🧩
-    details: Most of the common controls, from text to panels.
+    details: Most or the common controls, rrom text to panels.
   - title: Stylesheet
     icon: 🎨
     details: Theme tokens and per-widget Style, plus a StyleSheet with type, class and id selectors.
   - title: Tree structure
     icon: 🌳
     details: Build widgets by hand, or describe the tree with bul::spec structs and let the library assemble it.
-  - title: C++20 + LeviLamina
-    icon: 🏃‍➡️
-    details: Built with xmake and clang-cl for Windows x64 and the LeviLamina client.
+  - title: Scriptable
+    icon: 📜
+    details: LSE plugins build the same windows through the BUL-LegacyRemoteCallApi companion mod, rrom a JSON document.
 ---

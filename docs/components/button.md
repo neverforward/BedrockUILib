@@ -18,6 +18,13 @@ ui.button("Delete", [] {}, [](bul::Button& button) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({ root: { type: "button", text: "Delete", variant: "destructive", size: "small" } });
+```
+
 ## Preview
 
 ![Triggers an action](/components/buttons.webp)

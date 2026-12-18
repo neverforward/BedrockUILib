@@ -31,6 +31,20 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({
+  root: {
+    type: "field",
+    label: "Email",
+    description: "Shown under the input.",
+    control: { type: "input", id: "email", placeholder: "you@example.com" }
+  }
+});
+```
+
 ## Preview
 
 ![Collects input](/components/input.webp)

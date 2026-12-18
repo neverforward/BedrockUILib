@@ -32,6 +32,16 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+const rows = [];
+for (let i = 1; i <= 20; ++i) rows.push({ type: "label", text: "Row " + i });
+
+ui.open({ root: { type: "scroll", viewport: 120, children: rows } });
+```
+
 ## Preview
 
 ![A container with a scrollbar](/components/scroll.webp)

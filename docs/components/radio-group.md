@@ -31,6 +31,27 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({
+  root: {
+    type: "field",
+    label: "Plan",
+    control: {
+      type: "radio",
+      id: "plan",
+      options: [
+        { value: "starter", text: "Starter" },
+        { value: "pro", text: "Pro" },
+        { value: "team", text: "Team", disabled: true }
+      ]
+    }
+  }
+});
+```
+
 ## Preview
 
 ![Chooses one option](/components/radio_group.webp)

@@ -23,6 +23,22 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+同一行在 LSE 插件里（`ui` 来自[脚本支持（LSE）](/zh/guide/lse)）就是一份文档对象，拉伸系数写在子节点上：
+
+```js
+ui.open({
+  root: {
+    type: "row",
+    gap: 8,
+    children: [
+      { type: "button", text: "Browse" },
+      { type: "input", id: "query", stretch: 1 }
+    ]
+  }
+});
+```
+
 ## API
 
 ### 组件

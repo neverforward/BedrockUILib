@@ -18,6 +18,13 @@ ui.button("Delete", [] {}, [](bul::Button& button) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({ root: { type: "button", text: "Delete", variant: "destructive", size: "small" } });
+```
+
 ## 图片
 
 ![触发一个动作](/components/buttons.webp)

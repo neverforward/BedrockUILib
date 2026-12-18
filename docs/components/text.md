@@ -29,6 +29,25 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+// ui = require("mods/BUL-LegacyRemoteCallApi/lib/BedrockUILib.js")
+ui.open({
+  root: {
+    type: "label",
+    text: "Long enough to need a second line.",
+    wrap: true,
+    maxWidth: 160,
+    lineSpacing: 2,
+    maxLines: 2,
+    align: "center",
+    verticalAlign: "middle"
+  }
+});
+```
+
 ## Preview
 
 ![The basic block of text](/components/lable.webp)

@@ -31,6 +31,12 @@ export default defineConfig({
         text: 'Guide',
         items: [
           { text: 'Getting started', link: '/guide/getting-started' },
+          { text: 'Scripting (LSE)', link: '/guide/lse', collapsed: false, items: [
+            { text: 'Overview', link: '/guide/lse' },
+            { text: 'Window reference', link: '/guide/lse-window' },
+            { text: 'Events', link: '/guide/lse-events' },
+            { text: 'Commands', link: '/guide/lse-commands' },
+          ] },
           { text: 'Architecture', link: '/architecture' },
         ],
       },
@@ -79,6 +85,12 @@ export default defineConfig({
             text: '指南',
             items: [
               { text: '快速开始', link: '/zh/guide/getting-started' },
+              { text: '脚本（LSE）', collapsed: false, items: [
+                { text: '总览', link: '/zh/guide/lse' },
+                { text: '窗口参考', link: '/zh/guide/lse-window' },
+                { text: '事件', link: '/zh/guide/lse-events' },
+                { text: '命令', link: '/zh/guide/lse-commands' },
+              ] },
               { text: '架构', link: '/zh/architecture' },
             ],
           },

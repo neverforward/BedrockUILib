@@ -31,6 +31,27 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({
+  root: {
+    type: "field",
+    label: "Plan",
+    control: {
+      type: "radio",
+      id: "plan",
+      options: [
+        { value: "starter", text: "Starter" },
+        { value: "pro", text: "Pro" },
+        { value: "team", text: "Team", disabled: true }
+      ]
+    }
+  }
+});
+```
+
 ## 图片
 
 ![选择单个内容](/components/radio_group.webp)

@@ -26,7 +26,8 @@ src/                     pure C++, no mc/ or ll/ includes, unit tested
 src-client/              engine adapters, verified in game
   bul/gfx/Painter.*      immediate-mode drawing over MinecraftUIRenderContext
   bul/gfx/GameCanvas.*   Canvas implementation: drawing plus clipping
-  bul/Modal.*            public API: showModal, closeModal, setTheme, theme
+  bul/Modal.*            public API: showModal, closeModal, editWindow, queryWindow,
+                         setTheme, theme
   bul/modal/*            host internals: state, scene hooks, render, input, text
   bul/platform/*         OS clipboard and file dialog
   mod/*                  LeviLamina entry and the client service
@@ -97,6 +98,12 @@ bul::showModal(bul::spec::build([](bul::spec::Builder& ui) {
     });
 }));
 ```
+
+A consumer that has to change a widget while the window is up goes through
+`bul::editWindow` (or `bul::queryWindow` for a read): the body runs on the host's
+lock, so it cannot interleave with a frame or outlive the tree. The script side is
+a separate mod, [BUL-LegacyRemoteCallApi](https://github.com/neverforward/BUL-LegacyRemoteCallApi),
+built on exactly this API; see [Scripting (LSE)](/guide/lse).
 
 Plan: service layer adds a name per screen and a HUD registry.
 

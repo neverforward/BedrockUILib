@@ -31,6 +31,20 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({
+  root: {
+    type: "field",
+    label: "Email",
+    description: "Shown under the input.",
+    control: { type: "input", id: "email", placeholder: "you@example.com" }
+  }
+});
+```
+
 ## 图片
 
 ![采集数据](/components/input.webp)

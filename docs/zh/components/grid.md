@@ -28,6 +28,24 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+ui.open({
+  root: {
+    type: "grid",
+    columns: 3,
+    gap: 6,
+    children: [
+      { type: "button", text: "One" },
+      { type: "button", text: "Two" },
+      { type: "button", text: "Three" }
+    ]
+  }
+});
+```
+
 ## 图片
 
 ![网格系统](/components/gird.webp)

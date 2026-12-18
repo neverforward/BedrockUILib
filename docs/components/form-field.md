@@ -27,6 +27,21 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({
+  root: {
+    type: "field",
+    label: "Name",
+    description: "Shown under the input.",
+    orientation: "horizontal",
+    control: { type: "input", id: "name", value: "Ada Lovelace" }
+  }
+});
+```
+
 ## Preview
 
 ![Groups the controls of a form](/components/field.webp)

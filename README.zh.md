@@ -36,10 +36,24 @@ xmake f -y -p windows -a x64 -m debug --tests=y --target_type=client
 xmake build BedrockUILib
 ```
 
-把 `bin/BedrockUILib/` 拷到 `<实例>/mods/BedrockUILib/`，启动游戏后：
+  `bin/BedrockUILib/` 拷到 `<实例>/mods/BedrockUILib/`，启动游戏后：
 
 - **F6** 开关面板；
 - **Esc** 关闭面板。
+
+## 脚本支持（LSE）
+
+客户端里的 LSE 插件也能画同样的窗口，走配套 mod [BUL-LegacyRemoteCallApi](https://github.com/neverforward/BUL-LegacyRemoteCallApi)。它链接本库，  JSON 窗口文档 API 经 LegacyRemoteCall 公开出去，脚本导入层也放在它自己的目录里：
+
+```js
+const ui = require("mods/BUL-LegacyRemoteCallApi/lib/BedrockUILib.js");
+ui.open({ root: { type: "column", children: [
+    { type: "label", text: "你好" },
+    { type: "button", id: "ok", text: "确定" }
+]}});
+```
+
+库本身不含任何脚本引擎，没装 LSE 的客户端照旧加载。拆分说明见 [脚本支持（LSE）](https://neverforward.github.io/BedrockUILib/zh/guide/lse)，文档格式和命令清单见[配套项目的 README](https://github.com/neverforward/BUL-LegacyRemoteCallApi/blob/main/README.zh.md)。
 
 ## 文档
 

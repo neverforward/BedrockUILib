@@ -21,6 +21,13 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+Or use a script
+
+```js
+ui.open({ root: { type: "switch", id: "wifi", text: "Wi-Fi" } });
+```
+
 ## Preview
 
 ![Toggles between two states](/components/switch.webp)

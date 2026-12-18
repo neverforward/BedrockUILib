@@ -29,6 +29,25 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+
+或使用脚本
+
+```js
+// ui = require("mods/BUL-LegacyRemoteCallApi/lib/BedrockUILib.js")
+ui.open({
+  root: {
+    type: "label",
+    text: "Long enough to need a second line.",
+    wrap: true,
+    maxWidth: 160,
+    lineSpacing: 2,
+    maxLines: 2,
+    align: "center",
+    verticalAlign: "middle"
+  }
+});
+```
+
 ## 图片
 
 ![最基础的文字](/components/lable.webp)
