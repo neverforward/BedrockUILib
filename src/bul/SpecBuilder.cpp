@@ -202,6 +202,17 @@ Builder& Builder::toggle(std::string text, bool checked, std::function<void(bul:
     return *this;
 }
 
+Builder& Builder::slider(std::string text, float value, std::function<void(bul::Slider&)> configure) {
+    auto widget = std::make_unique<bul::Slider>();
+    widget->text(std::move(text));
+    widget->value(value);
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::select(
     std::string                          placeholder,
     std::vector<bul::spec::Select::Item> items,

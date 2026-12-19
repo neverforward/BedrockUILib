@@ -278,6 +278,23 @@ struct Switch {
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };
 
+/// A horizontal slider for picking a number in a range.
+struct Slider {
+    Common                       common{};
+    std::string                  text{};
+    float                        minimum{};
+    float                        maximum{100.f};
+    float                        step{1.f};
+    float                        value{};
+    bool                         disabled{};
+    bool                         readOnly{};
+    bool                         invalid{};
+    bool                         required{};
+    std::function<void(float)>   onValueChange{};
+
+    [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
+};
+
 /// A group of radio buttons.
 struct RadioGroup {
     struct Option {

@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 During 0.x only source compatibility is promised. Breaking changes are listed
 under `### Changed`.
 
+## [Unreleased]
+
+### Added
+
+- `Slider`: a horizontal slider in the shape of the game's own options slider,
+  a rounded raised track with the label centred on it and a narrow light handle
+  whose position is the value. The label is plain text drawn as written; a
+  caller that wants the value in it updates the label from `onValueChange`
+  (`valueText()` formats the number). The value is clamped and snapped to a
+  `step`, click and drag
+  pick the value under the pointer, and Left/Right/Up/Down, Home and End move it
+  (Shift for ten steps); `onValueChange` fires only for player input. It carries
+  the usual `disabled` / `readOnly` / `invalid` / `required` states, joins
+  `spec::Slider` and the builder's `ui.slider(...)`, and has a page in both
+  languages and a demo page (Mic Volume: 100%).
+- 8 tests for the slider (256 total).
 ## [26.60.2] - 2026-12-19
 
 ### Added

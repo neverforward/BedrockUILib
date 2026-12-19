@@ -25,3 +25,4 @@
 | [复选框](./checkbox.md)    | 收集用户的多项选择 | ![复选框](/components/checkbox.webp)    |
 | [单选框](./radio-group.md) | 选择单个内容       | ![单选框](/components/radio_group.webp) |
 | [开关](./switch.md)        | 切换两种状态       | ![开关](/components/switch.webp)        |
+| [滑块](./slider.md)        | 在范围内选一个数   | ![滑块](/components/slider.webp)         |

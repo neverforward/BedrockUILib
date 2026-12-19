@@ -58,6 +58,12 @@ std::unique_ptr<Widget> Switch::buildContent() const {
     return widget;
 }
 
+std::unique_ptr<Widget> Slider::buildContent() const {
+    auto widget = std::make_unique<bul::Slider>();
+    widget->apply(*this);
+    return widget;
+}
+
 std::unique_ptr<Widget> RadioGroup::buildContent() const {
     auto widget = std::make_unique<bul::RadioGroup>();
     widget->apply(*this);

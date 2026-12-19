@@ -82,6 +82,8 @@ public:
     Builder& checkbox(std::string text, bool checked = false, std::function<void(bul::Checkbox&)> configure = {});
     /// The on/off switch (`switch` is a keyword).
     Builder& toggle(std::string text, bool checked = false, std::function<void(bul::Switch&)> configure = {});
+    /// The horizontal slider; `text` may hold `{value}` for the current value.
+    Builder& slider(std::string text, float value = 0.f, std::function<void(bul::Slider&)> configure = {});
     Builder& select(
         std::string                          placeholder,
         std::vector<bul::spec::Select::Item> items     = {},

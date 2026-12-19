@@ -57,7 +57,8 @@ enum class Page : std::size_t {
     Table    = 12,
     Scroll   = 13,
     Badge    = 14,
-    FormField = 15
+    FormField = 15,
+    Slider   = 16
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -180,6 +181,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Label", Page::Text);
     entry("Widget", Page::Widget);
     entry("Switch", Page::Switch);
+    entry("Slider", Page::Slider);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1259,6 +1261,83 @@ void installBadgeRule() {
     return page("Field", "Label, control and description, with the state carried down.", std::move(body), back);
 }
 
+// -------------------------------------------------------------------- slider page
+
+[[nodiscard]] std::unique_ptr<Widget> sliderPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    body->add(caption("the options slider: a rounded track, the label centred, the handle on top"));
+    {
+        auto slider = std::make_unique<Slider>();
+        slider->text("Mic Volume: 100%");
+        // The slider keeps the label literal; the page updates it itself.
+        auto* raw = slider.get();
+        slider->onValueChange([raw](float value) {
+            raw->text("Mic Volume: " + raw->valueText() + "%");
+            log().debug("demo: mic volume={}", value);
+        });
+        slider->value(100.f);
+        body->add(std::move(slider));
+    }
+
+    body->add(caption("range and step: 0 to 1 in tenths, or continuous"));
+    {
+        auto slider = std::make_unique<Slider>();
+        slider->text("Opacity: 0.5");
+        slider->maximum(1.f);
+        slider->step(0.1f);
+        slider->value(0.5f);
+        body->add(std::move(slider));
+    }
+    {
+        auto slider = std::make_unique<Slider>();
+        slider->text("Continuous");
+        slider->maximum(1.f);
+        slider->step(0.f);
+        slider->value(0.3f);
+        body->add(std::move(slider));
+    }
+
+    body->add(caption("readOnly and disabled"));
+    {
+        auto states = row(8.f);
+        auto readOnly = std::make_unique<Slider>();
+        readOnly->text("Read only: 40%");
+        readOnly->value(40.f);
+        readOnly->readOnly(true);
+        states->add(std::move(readOnly), 1.f);
+        auto disabled = std::make_unique<Slider>();
+        disabled->text("Disabled: 60%");
+        disabled->value(60.f);
+        disabled->disabled(true);
+        states->add(std::move(disabled), 1.f);
+        body->add(std::move(states));
+    }
+
+    body->add(caption("invalid: a red edge and a red cast over the track"));
+    {
+        auto slider = std::make_unique<Slider>();
+        slider->text("Too loud: 90%");
+        slider->value(90.f);
+        slider->invalid(true);
+        body->add(std::move(slider));
+    }
+
+    body->add(caption("inside a field: label, slider, description"));
+    {
+        auto field = std::make_unique<Field>();
+        field->label("Music Volume");
+        auto slider = std::make_unique<Slider>();
+        slider->text("70%");
+        slider->value(70.f);
+        field->control(std::move(slider));
+        field->description("The field carries disabled, invalid and required down to the slider.");
+        body->add(std::move(field));
+    }
+
+    return page("Slider", "Pick a number in a range; the label is plain text, the handle shows the value.", std::move(body), back);
+}
+
 // ------------------------------------------------------------------------- window
 
 [[nodiscard]] std::unique_ptr<Widget> makeDemoWindow() {
@@ -1283,6 +1362,7 @@ void installBadgeRule() {
     view->add(scrollPage(back));
     view->add(badgePage(back));
     view->add(fieldPage(back));
+    view->add(sliderPage(back));
     return router;
 }
 
