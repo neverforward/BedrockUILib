@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 During 0.x only source compatibility is promised. Breaking changes are listed
 under `### Changed`.
 
-## [Unreleased]
+## [26.60.2] - 2026-12-19
 
 ### Added
 
@@ -17,8 +17,11 @@ under `### Changed`.
   keeping a `Widget*` alive across threads and frames.
 - `Button::text` / `Badge::text` accessors.
 - Tests for the window-edit door (248 total).
-- Docs: a scripting page that points at the companion mod; the script document layer
+- Docs: an LSE scripting section (overview, window reference, events, commands) in
+  English and Chinese, pointing at the companion mod; the script document layer
   lives there, not here.
+- Docs: every component page now shows the same widget three ways - the C++
+  constructor, the spec builder, and the LSE document object.
 
 ## [26.60.1] - 2026-12-04
 

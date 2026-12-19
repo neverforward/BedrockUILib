@@ -1,6 +1,6 @@
 format = 4
 id = "github.com/neverforward/BedrockUILib"
-version = "26.60.1"
+version = "26.60.2"
 
 [info]
 name = "BedrockUILib"
