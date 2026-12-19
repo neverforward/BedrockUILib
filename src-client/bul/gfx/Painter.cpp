@@ -1,8 +1,16 @@
 #include "bul/gfx/Painter.h"
 
 #include <algorithm>
+#include <cctype>
+#include <cstdint>
+#include <memory>
 #include <optional>
+#include <string>
+#include <unordered_map>
 #include <utility>
+
+#define STB_IMAGE_IMPLEMENTATION
+#include <stb_image.h>
 
 #include "mc/client/game/IClientInstance.h"
 #include "mc/client/gui/CaretMeasureData.h"
@@ -10,10 +18,23 @@
 #include "mc/client/gui/FontHandle.h"
 #include "mc/client/gui/GuiData.h"
 #include "mc/client/gui/TextMeasureData.h"
+#include "mc/client/renderer/TextureGroup.h"
 #include "mc/client/renderer/screen/MinecraftUIRenderContext.h"
+#include "mc/deps/core/container/Blob.h"
+#include "mc/deps/core/file/PathView.h"
+#include "mc/deps/core/image/Image.h"
 #include "mc/deps/core/math/Color.h"
+#include "mc/deps/core/resource/ResourceFileSystem.h"
+#include "mc/deps/core/resource/ResourceLocation.h"
 #include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/core_graphics/ImageBuffer.h"
 #include "mc/deps/input/RectangleArea.h"
+#include "mc/deps/minecraft_renderer/renderer/BedrockTextureData.h"
+#include "mc/deps/minecraft_renderer/renderer/IsMissingTexture.h"
+#include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
+#include "mc/deps/minecraft_renderer/resources/ClientTexture.h"
+
+#include <glm/vec2.hpp>
 
 namespace bul::gfx {
 
@@ -43,6 +64,105 @@ constexpr float kLineHeight = 9.f;
 [[nodiscard]] mce::Color const& white() {
     static mce::Color const color{1.f, 1.f, 1.f, 1.f};
     return color;
+}
+
+/// Material the vanilla UI uses to flush textured quads.
+[[nodiscard]] HashedString const& imageMaterial() {
+    static HashedString const material{"ui_textured_and_glcolor"};
+    return material;
+}
+
+/// Loads one resource texture; empty when the loader answers with its missing
+/// texture placeholder, which must never be drawn.
+[[nodiscard]] std::shared_ptr<BedrockTextureData const>
+texture(MinecraftUIRenderContext const& context, std::string_view source) {
+    auto data = context.getTexture(ResourceLocation(Core::PathView(source)), false).mClientTexture;
+    if (!data || data->mIsMissingTexture == IsMissingTexture::Yes) {
+        return {};
+    }
+    return data;
+}
+
+/// A local image file is recognised by its extension; everything else is a
+/// resource path for the game's texture loader.
+[[nodiscard]] bool isLocalImagePath(std::string_view source) {
+    auto const dot = source.find_last_of('.');
+    if (dot == std::string_view::npos) {
+        return false;
+    }
+    auto equalsIgnoreCase = [](std::string_view text, std::string_view expected) {
+        if (text.size() != expected.size()) {
+            return false;
+        }
+        for (std::size_t i = 0; i < text.size(); ++i) {
+            if (std::tolower(static_cast<unsigned char>(text[i]))
+                != std::tolower(static_cast<unsigned char>(expected[i]))) {
+                return false;
+            }
+        }
+        return true;
+    };
+    std::string_view const ext = source.substr(dot);
+    return equalsIgnoreCase(ext, ".png") || equalsIgnoreCase(ext, ".jpg") || equalsIgnoreCase(ext, ".jpeg")
+        || equalsIgnoreCase(ext, ".bmp") || equalsIgnoreCase(ext, ".tga");
+}
+
+/// One uploaded local image: its runtime texture location and its pixel size.
+struct LocalTexture {
+    ResourceLocation const* location{};
+    Size                    size{};
+};
+
+/// Never destroyed: entries hold game `ResourceLocation` objects whose
+/// destructors must not run while the process tears down.
+[[nodiscard]] std::unordered_map<std::string, LocalTexture>& localTextures() {
+    static auto* cache = new std::unordered_map<std::string, LocalTexture>();
+    return *cache;
+}
+
+/// Decodes `path` with stb_image and uploads it as a runtime texture once.
+/// Returns nullptr when the file cannot be read or the texture group is gone.
+ResourceLocation const*
+uploadLocalTexture(MinecraftUIRenderContext const& context, std::string const& path, LocalTexture& entry) {
+    if (entry.location != nullptr) {
+        return entry.location;
+    }
+    int         width    = 0;
+    int         height   = 0;
+    int         channels = 0;
+    stbi_uc*    pixels   = stbi_load(path.c_str(), &width, &height, &channels, 4);
+    if (pixels == nullptr || width <= 0 || height <= 0) {
+        if (pixels != nullptr) {
+            stbi_image_free(pixels);
+        }
+        return nullptr;
+    }
+    auto group = context.mClient.getTextureGroup();
+    if (!group) {
+        stbi_image_free(pixels);
+        return nullptr;
+    }
+
+    mce::Image image(
+        static_cast<uint32>(width),
+        static_cast<uint32>(height),
+        mce::ImageFormat::RGBA8Unorm,
+        mce::ImageUsage::SRGB
+    );
+    image.mAlphaUsage = mce::AlphaUsage::Transparent;
+    image.setRawImage(mce::Blob(
+        reinterpret_cast<std::uint8_t const*>(pixels),
+        static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4
+    ));
+    stbi_image_free(pixels);
+
+    static std::size_t nextId = 0;
+    std::string const  id     = "bedrockuilib/local/" + std::to_string(nextId++);
+    auto const*        location = new ResourceLocation(Core::PathView(id), ResourceFileSystem::Raw);
+    group->uploadTexture(*location, cg::ImageBuffer(std::move(image)));
+    entry.location = location;
+    entry.size     = {static_cast<float>(width), static_cast<float>(height)};
+    return entry.location;
 }
 
 } // namespace
@@ -126,6 +246,69 @@ void Painter::flush() {
         mContext.flushText(0.f, std::nullopt);
         mHasText = false;
     }
+}
+
+bool Painter::image(Rect const& rect, std::string_view source, Rgba tint, float alpha) {
+    if (rect.empty() || source.empty() || alpha <= 0.f) {
+        return false;
+    }
+    std::shared_ptr<BedrockTextureData const> data;
+    if (isLocalImagePath(source)) {
+        std::string const path     = std::string{source};
+        auto&             entry    = localTextures()[path];
+        auto const*       location = uploadLocalTexture(mContext, path, entry);
+        if (location == nullptr) {
+            return false;
+        }
+        data = mContext.getTexture(*location, false).mClientTexture;
+        if (!data || data->mIsMissingTexture == IsMissingTexture::Yes) {
+            return false;
+        }
+    } else {
+        data = texture(mContext, source);
+        if (!data) {
+            return false;
+        }
+    }
+    // The engine batches rectangles and text before images: flush what came
+    // before so the picture sits above it, then flush the picture itself with
+    // the tint and the fade.
+    flush();
+    mContext.drawImage(
+        *data->mClientTexture,
+        glm::vec2{rect.x, rect.y},
+        glm::vec2{rect.width, rect.height},
+        glm::vec2{0.f, 0.f},
+        glm::vec2{1.f, 1.f},
+        false
+    );
+    mContext.flushImages(toMce(tint), alpha, imageMaterial());
+    return true;
+}
+
+Size Painter::imageSize(std::string_view source) const {
+    if (isLocalImagePath(source)) {
+        std::string const path  = std::string{source};
+        auto&             entry = localTextures()[path];
+        if (entry.size.width > 0.f && entry.size.height > 0.f) {
+            return entry.size;
+        }
+        int width    = 0;
+        int height   = 0;
+        int channels = 0;
+        if (stbi_info(path.c_str(), &width, &height, &channels) && width > 0 && height > 0) {
+            entry.size = {static_cast<float>(width), static_cast<float>(height)};
+            return entry.size;
+        }
+        return {};
+    }
+    auto data = texture(mContext, source);
+    if (!data) {
+        return {};
+    }
+    auto const width  = data->mTextureDescription->mWidth;
+    auto const height = data->mTextureDescription->mHeight;
+    return {static_cast<float>(width), static_cast<float>(height)};
 }
 
 Rect Painter::screen() const {

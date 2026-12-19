@@ -26,3 +26,4 @@
 | [Radio group](./radio-group.md) | Chooses one option | ![Radio group](/components/radio_group.webp)  |
 | [Switch](./switch.md)      | Toggles between two states | ![Switch](/components/switch.webp)        |
 | [Slider](./slider.md)      | Picks a number in a range | ![Slider](/components/slider.webp)          |
+| [Image](./image.md)        | A picture from the game's resources | ![Image](/components/image.webp)             |

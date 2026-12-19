@@ -24,6 +24,8 @@ public:
     [[nodiscard]] float lineHeight(float size) const override;
     void                pushClip(Rect const& rect) override;
     void                popClip() override;
+    void                image(Rect const& rect, std::string_view source, Rgba tint, float alpha) override;
+    [[nodiscard]] Size  imageSize(std::string_view source) const override;
     void                flush() override;
 
     /// The whole UI surface in GUI units.

@@ -33,6 +33,16 @@ public:
     [[nodiscard]] virtual float textWidth(std::string_view text, float size) const = 0;
     [[nodiscard]] virtual float lineHeight(float size) const                       = 0;
 
+    /// Draws the image `source` (a resource path the canvas knows, such as
+    /// "textures/ui/heart") into `rect`. `tint` multiplies the picture's colours
+    /// and `alpha` fades it. The default draws nothing, so a canvas without
+    /// image support still works.
+    virtual void image(Rect const&, std::string_view, Rgba, float = 1.f) {}
+
+    /// The natural size of `source` in texture pixels (drawn as GUI units), or
+    /// zero when the canvas does not know the image.
+    [[nodiscard]] virtual Size imageSize(std::string_view) const { return {}; }
+
     /// Confines the drawing to `rect` until `popClip`; clips nest by
     /// intersection. The default does nothing, so a canvas without scissor
     /// support still draws (a scroll container then paints whole children).

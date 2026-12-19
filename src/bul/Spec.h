@@ -295,6 +295,16 @@ struct Slider {
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };
 
+/// A picture from the game's resources.
+struct Image {
+    Common              common{};
+    std::string         source{};
+    bul::Image::Fit     fit{bul::Image::Fit::Contain};
+    std::optional<Rgba> tint{};
+
+    [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
+};
+
 /// A group of radio buttons.
 struct RadioGroup {
     struct Option {

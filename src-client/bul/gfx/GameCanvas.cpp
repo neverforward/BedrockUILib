@@ -39,6 +39,12 @@ void GameCanvas::pushClip(Rect const& rect) { mPainter.pushClip(rect); }
 
 void GameCanvas::popClip() { mPainter.popClip(); }
 
+void GameCanvas::image(Rect const& rect, std::string_view source, Rgba tint, float alpha) {
+    mPainter.image(rect, source, tint, alpha);
+}
+
+Size GameCanvas::imageSize(std::string_view source) const { return mPainter.imageSize(source); }
+
 void GameCanvas::flush() { mPainter.flush(); }
 
 Rect GameCanvas::screen() const { return mPainter.screen(); }

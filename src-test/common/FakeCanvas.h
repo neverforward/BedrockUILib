@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "bul/Canvas.h"
@@ -33,12 +34,22 @@ public:
         Align       align;
         Rgba        color;
     };
+    struct Image {
+        Rect        rect;
+        std::string source;
+        Rgba        tint;
+        float       alpha;
+    };
 
     std::vector<Rect>   clips;      // the active stack
     std::vector<Rect>   clipPushes; // every push, in order
     std::vector<Fill>   fills;
     std::vector<Stroke> strokes;
     std::vector<Text>   texts;
+    std::vector<Image>  images;
+    /// Natural sizes the fake canvas reports for image sources; unknown ones
+    /// report zero, like a canvas without image support.
+    std::vector<std::pair<std::string, Size>> imageSizes;
     int                 flushes{};
 
     void fill(Rect const& rect, Rgba color, float alpha) override { fills.push_back({rect, color, alpha}); }
@@ -56,6 +67,19 @@ public:
     }
 
     [[nodiscard]] float lineHeight(float size) const override { return 9.f * size; }
+
+    void image(Rect const& rect, std::string_view source, Rgba tint, float alpha) override {
+        images.push_back({rect, std::string{source}, tint, alpha});
+    }
+
+    [[nodiscard]] Size imageSize(std::string_view source) const override {
+        for (auto const& entry : imageSizes) {
+            if (entry.first == source) {
+                return entry.second;
+            }
+        }
+        return {};
+    }
 
     void pushClip(Rect const& rect) override {
         clips.push_back(rect);

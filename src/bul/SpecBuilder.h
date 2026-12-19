@@ -84,6 +84,8 @@ public:
     Builder& toggle(std::string text, bool checked = false, std::function<void(bul::Switch&)> configure = {});
     /// The horizontal slider; `text` may hold `{value}` for the current value.
     Builder& slider(std::string text, float value = 0.f, std::function<void(bul::Slider&)> configure = {});
+    /// A picture from the game's resources, by texture path.
+    Builder& image(std::string source, std::function<void(bul::Image&)> configure = {});
     Builder& select(
         std::string                          placeholder,
         std::vector<bul::spec::Select::Item> items     = {},

@@ -23,7 +23,18 @@ under `### Changed`.
   the usual `disabled` / `readOnly` / `invalid` / `required` states, joins
   `spec::Slider` and the builder's `ui.slider(...)`, and has a page in both
   languages and a demo page (Mic Volume: 100%).
-- 8 tests for the slider (256 total).
+- `Image`: a picture from the game's resources, loaded by texture path (for
+  example `textures/ui/heart`), or from a local image file whose extension is
+  `.png`, `.jpg`, `.jpeg`, `.bmp` or `.tga` (decoded with stb_image from the xmake
+  `stb` package, uploaded as a runtime texture on first paint and cached for the
+  session).
+  `fit` chooses `Contain` (the default, keep the aspect ratio centred), `Cover`
+  (fill and crop to the bounds) or `Stretch` (fill both axes); `tint` multiplies
+  the colours. The natural size is the picture's pixel size drawn as GUI units (a
+  16 unit square when the canvas does not know the source); unknown textures and
+  unreadable files draw nothing instead of the missing-texture placeholder. It
+  joins `spec::Image` and the builder's `ui.image(source, configure)`.
+- 15 tests for the slider and the image (263 total).
 ## [26.60.2] - 2026-12-19
 
 ### Added

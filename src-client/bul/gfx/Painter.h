@@ -52,6 +52,15 @@ public:
     void pushClip(Rect const& rect);
     void popClip();
 
+    /// Draws the texture `source` (a resource path such as "textures/ui/heart")
+    /// stretched into `rect`, multiplying `tint` and fading with `alpha`. Returns
+    /// false when the game does not know the texture (its missing-texture
+    /// placeholder), so nothing is drawn.
+    bool image(Rect const& rect, std::string_view source, Rgba tint, float alpha = 1.f);
+
+    /// The texture's natural size in pixels, or zero when unknown.
+    [[nodiscard]] Size imageSize(std::string_view source) const;
+
     void flush();
 
     /// Size of the UI screen in GUI units.

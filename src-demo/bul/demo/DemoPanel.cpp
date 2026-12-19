@@ -8,6 +8,8 @@
 #include "bul/demo/DemoPanel.h"
 
 #include <cstddef>
+#include <filesystem>
+#include <fstream>
 #include <functional>
 #include <memory>
 #include <string>
@@ -58,7 +60,8 @@ enum class Page : std::size_t {
     Scroll   = 13,
     Badge    = 14,
     FormField = 15,
-    Slider   = 16
+    Slider   = 16,
+    Image    = 17
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -143,6 +146,10 @@ private:
 }
 
 /// A page: title, one-line explanation, body, and the Back / Close footer.
+///
+/// The page is wrapped in a scroll view: the modal clamps its window height to
+/// the screen, and without the scroll view a page taller than that was simply
+/// cut off. A page that fits keeps its natural height and shows no scrollbar.
 [[nodiscard]] std::unique_ptr<Widget>
 page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::function<void()> back) {
     auto content = column(8.f);
@@ -158,7 +165,10 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     }
     actions->add(std::make_unique<Button>("Close", [] { closeModal(); }));
     content->add(std::move(actions));
-    return content;
+
+    auto view = std::make_unique<ScrollView>();
+    view->content(std::move(content));
+    return view;
 }
 
 // --------------------------------------------------------------------- home page
@@ -182,6 +192,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Widget", Page::Widget);
     entry("Switch", Page::Switch);
     entry("Slider", Page::Slider);
+    entry("Image", Page::Image);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1082,10 +1093,7 @@ void clearStyleRules() { setStyleSheet({}); }
         body->add(std::move(input));
     }
 
-    auto view = std::make_unique<ScrollView>();
-    view->viewport(300.f);
-    view->content(std::move(body));
-    return page("Style", "Inline style over the theme, and a stylesheet with selectors.", std::move(view), back);
+    return page("Style", "Inline style over the theme, and a stylesheet with selectors.", std::move(body), back);
 }
 
 // ------------------------------------------------------------------- scroll page
@@ -1338,6 +1346,91 @@ void installBadgeRule() {
     return page("Slider", "Pick a number in a range; the label is plain text, the handle shows the value.", std::move(body), back);
 }
 
+// -------------------------------------------------------------------- image page
+
+/// Writes a 16 x 16 checkerboard png into the temp folder, so the Image page can
+/// show that a local file loads the same way as a game texture.
+std::string ensureLocalDemoImage() {
+    static unsigned char const kPng[] = {
+        0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00,
+        0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0xF3, 0xFF, 0x61, 0x00, 0x00,
+        0x00, 0x01, 0x73, 0x52, 0x47, 0x42, 0x00, 0xAE, 0xCE, 0x1C, 0xE9, 0x00, 0x00, 0x00, 0x04, 0x67, 0x41, 0x4D,
+        0x41, 0x00, 0x00, 0xB1, 0x8F, 0x0B, 0xFC, 0x61, 0x05, 0x00, 0x00, 0x00, 0x09, 0x70, 0x48, 0x59, 0x73, 0x00,
+        0x00, 0x0E, 0xC3, 0x00, 0x00, 0x0E, 0xC3, 0x01, 0xC7, 0x6F, 0xA8, 0x64, 0x00, 0x00, 0x00, 0x39, 0x49, 0x44,
+        0x41, 0x54, 0x38, 0x4F, 0x63, 0x88, 0x5C, 0xF9, 0xFF, 0x3F, 0x32, 0x96, 0xD3, 0xB0, 0x40, 0xC1, 0x84, 0xE4,
+        0x19, 0x08, 0x29, 0x20, 0x24, 0x3F, 0x08, 0x0C, 0x40, 0x17, 0x20, 0xA4, 0x01, 0x5D, 0x7E, 0x38, 0x18, 0x80,
+        0x2E, 0x40, 0x48, 0x03, 0xBA, 0xFC, 0x70, 0x30, 0x00, 0x5D, 0x80, 0x90, 0x06, 0x74, 0xF9, 0x61, 0x60, 0x00,
+        0x00, 0xFD, 0x93, 0x3E, 0x9F, 0x84, 0xCC, 0x30, 0x22, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE,
+        0x42, 0x60, 0x82,
+    };
+    std::string const path = (std::filesystem::temp_directory_path() / "bedrockuilib_demo.png").string();
+    std::ofstream     out{path, std::ios::binary};
+    out.write(reinterpret_cast<char const*>(kPng), static_cast<std::streamsize>(sizeof(kPng)));
+    return path;
+}
+
+[[nodiscard]] std::unique_ptr<Widget> imagePage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    body->add(caption("a texture from the game's resources, at its natural size"));
+    {
+        auto icons = row(8.f);
+        icons->add(std::make_unique<Image>("textures/ui/heart"));
+        icons->add(std::make_unique<Image>("textures/ui/heart_half"));
+        icons->add(std::make_unique<Image>("textures/ui/heart_background"));
+        icons->add(std::make_unique<Image>("textures/ui/armor_full"));
+        icons->add(std::make_unique<Image>("textures/ui/armor_half"));
+        icons->add(std::make_unique<Image>("textures/ui/armor_empty"));
+        body->add(std::move(icons));
+    }
+
+    body->add(caption("fit modes in a 64 x 24 box: contain, cover, stretch"));
+    {
+        auto fits = row(8.f);
+        auto contain = std::make_unique<Image>("textures/ui/heart");
+        contain->fixedSize(64.f, 24.f);
+        contain->fit(Image::Fit::Contain);
+        fits->add(std::move(contain));
+        auto cover = std::make_unique<Image>("textures/ui/heart");
+        cover->fixedSize(64.f, 24.f);
+        cover->fit(Image::Fit::Cover);
+        fits->add(std::move(cover));
+        auto stretch = std::make_unique<Image>("textures/ui/heart");
+        stretch->fixedSize(64.f, 24.f);
+        stretch->fit(Image::Fit::Stretch);
+        fits->add(std::move(stretch));
+        body->add(std::move(fits));
+    }
+
+    body->add(caption("fixedSize scales the picture; tint multiplies its colours"));
+    {
+        auto scaled = row(8.f);
+        auto big = std::make_unique<Image>("textures/ui/heart");
+        big->fixedSize(48.f, 48.f);
+        big->fit(Image::Fit::Stretch);
+        scaled->add(std::move(big));
+        auto tinted = std::make_unique<Image>("textures/ui/heart");
+        tinted->fixedSize(48.f, 48.f);
+        tinted->fit(Image::Fit::Stretch);
+        tinted->tint(Rgba::fromRgb(0x59A9FF));
+        scaled->add(std::move(tinted));
+        auto missing = std::make_unique<Image>("textures/ui/not_a_texture");
+        missing->fixedSize(48.f, 48.f);
+        scaled->add(std::move(missing));
+        body->add(std::move(scaled));
+    }
+
+    body->add(caption("a local file: a png written to the temp folder, loaded by path"));
+    {
+        auto local = std::make_unique<Image>(ensureLocalDemoImage());
+        local->fixedSize(64.f, 64.f);
+        local->fit(Image::Fit::Contain);
+        body->add(std::move(local));
+    }
+
+    return page("Image", "A picture from the game's resources or a local image file.", std::move(body), back);
+}
+
 // ------------------------------------------------------------------------- window
 
 [[nodiscard]] std::unique_ptr<Widget> makeDemoWindow() {
@@ -1363,6 +1456,7 @@ void installBadgeRule() {
     view->add(badgePage(back));
     view->add(fieldPage(back));
     view->add(sliderPage(back));
+    view->add(imagePage(back));
     return router;
 }
 

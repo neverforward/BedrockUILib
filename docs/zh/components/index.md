@@ -26,3 +26,4 @@
 | [单选框](./radio-group.md) | 选择单个内容       | ![单选框](/components/radio_group.webp) |
 | [开关](./switch.md)        | 切换两种状态       | ![开关](/components/switch.webp)        |
 | [滑块](./slider.md)        | 在范围内选一个数   | ![滑块](/components/slider.webp)         |
+| [图片](./image.md)         | 游戏资源里的一张图片 | ![图片](/components/image.webp)                     |

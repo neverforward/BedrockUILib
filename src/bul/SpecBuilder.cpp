@@ -213,6 +213,16 @@ Builder& Builder::slider(std::string text, float value, std::function<void(bul::
     return *this;
 }
 
+Builder& Builder::image(std::string source, std::function<void(bul::Image&)> configure) {
+    auto widget = std::make_unique<bul::Image>();
+    widget->source(std::move(source));
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::select(
     std::string                          placeholder,
     std::vector<bul::spec::Select::Item> items,

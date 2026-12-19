@@ -34,6 +34,9 @@ add_requires("levilamina 26.60.*", {configs = {target_type = "client"}})
 
 add_requires("levibuildscript")
 
+-- PNG/JPG/BMP/TGA decoding for local image files in the Image widget.
+add_requires("stb 2025.03.14")
+
 if has_config("tests") then
     add_requires("gtest")
 end
@@ -88,7 +91,7 @@ target("BedrockUILib")
         -- Win32; no engine API exposes any of them.
         add_syslinks("user32", "comdlg32")
     end
-    add_packages("levilamina")
+    add_packages("levilamina", "stb")
     set_kind("shared")
     set_languages("c++20")
     set_symbols("debug")

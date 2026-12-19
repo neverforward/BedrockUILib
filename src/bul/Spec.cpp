@@ -64,6 +64,12 @@ std::unique_ptr<Widget> Slider::buildContent() const {
     return widget;
 }
 
+std::unique_ptr<Widget> Image::buildContent() const {
+    auto widget = std::make_unique<bul::Image>();
+    widget->apply(*this);
+    return widget;
+}
+
 std::unique_ptr<Widget> RadioGroup::buildContent() const {
     auto widget = std::make_unique<bul::RadioGroup>();
     widget->apply(*this);

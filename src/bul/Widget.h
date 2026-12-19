@@ -11,6 +11,7 @@
 #include "bul/widget/FieldDescription.h"
 #include "bul/widget/FieldLabel.h"
 #include "bul/widget/Grid.h"
+#include "bul/widget/Image.h"
 #include "bul/widget/Input.h"
 #include "bul/widget/Label.h"
 #include "bul/widget/RadioGroup.h"
