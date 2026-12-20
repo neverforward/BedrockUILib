@@ -171,6 +171,8 @@ public:
 
     [[nodiscard]] bool wheel(Point point, float delta) override { return mPages[mCurrent]->wheel(point, delta); }
 
+    [[nodiscard]] bool wheelX(Point point, float delta) override { return mPages[mCurrent]->wheelX(point, delta); }
+
 private:
     std::vector<std::unique_ptr<Widget>> mPages{};
     std::size_t                          mCurrent{};
@@ -1177,6 +1179,26 @@ void clearStyleRules() { setStyleSheet({}); }
     body->add(std::move(controls));
 
     body->add(caption("The wheel scrolls it; the buttons scroll programmatically."));
+
+    body->add(caption("Horizontal: a wide row gets a bar on the bottom automatically."));
+    {
+        auto wide = std::make_unique<ScrollView>();
+        wide->fixedWidth(220.f);
+        auto list = row(6.f);
+        for (int i = 1; i <= 8; ++i) {
+            list->add(std::make_unique<Button>("Item " + std::to_string(i), [] {}));
+        }
+        wide->content(std::move(list));
+        ScrollView* hraw = wide.get();
+        body->add(std::move(wide));
+
+        auto horizontal = row(6.f);
+        horizontal->add(std::make_unique<Button>("Left", [hraw] { hraw->scrollByX(-24.f); }));
+        horizontal->add(std::make_unique<Button>("Right", [hraw] { hraw->scrollByX(24.f); }));
+        body->add(std::move(horizontal));
+        body->add(caption("Shift+wheel, dragging the bottom bar, or the buttons scroll it sideways."));
+    }
+
     return page("Scroll", "A viewport over a taller list, with a scrollbar.", std::move(body), back);
 }
 // -------------------------------------------------------------------- badge page

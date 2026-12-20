@@ -61,6 +61,12 @@ under `### Changed`.
   string. A Router page in the demo shows it. The modal host clears focus, hover
   and pointer capture that pointed into a page destroyed by a swap.
 - 13 tests for routes and the router (285 total).
+- `ScrollView` scrolls horizontally too: `scrollToX` / `scrollByX` / `offsetX` /
+  `contentWidth` / `scrollableX`, Shift+wheel through the new `Widget::wheelX`,
+  and a bottom bar that appears together with the vertical one whenever the
+  content overflows that axis. Bars are plain 2-unit rectangles on a subtle track
+  and take room from the content on their axis; the layout re-measures until the
+  bars settle. 6 tests for horizontal scrolling (295 total).
 
 ### Fixed
 

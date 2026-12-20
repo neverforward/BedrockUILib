@@ -13,12 +13,14 @@ struct ScrollView;
 
 namespace bul {
 
-/// A viewport over a taller content widget: the content is laid out at its
-/// measured height, shifted by `offset`, clipped to the viewport, and a scroll
-/// bar shows where the view is when the content does not fit.
+/// A viewport over a taller or wider content widget: the content is laid out at
+/// its measured size, shifted by `offset` / `offsetX`, clipped to the viewport,
+/// and a scroll bar shows on each axis whose content does not fit. Both bars
+/// appear automatically when the content overflows that axis.
 ///
-/// Scrolling is by wheel or by dragging the bar; `scrollTo` / `scrollBy` are the
-/// programmatic entry points.
+/// Scrolling is by wheel (Shift+wheel on the horizontal axis), by dragging the
+/// bar, or by `scrollTo` / `scrollToX`; `scrollBy` / `scrollByX` are their
+/// relative forms.
 class BUL_API ScrollView : public Widget {
 public:
     static constexpr std::string_view kTypeName{"ScrollView"};
@@ -54,16 +56,22 @@ public:
 
     ScrollView& scrollTo(float value);
     ScrollView& scrollBy(float delta);
+    ScrollView& scrollToX(float value);
+    ScrollView& scrollByX(float delta);
 
     [[nodiscard]] float offset() const noexcept { return mOffset; }
+    [[nodiscard]] float offsetX() const noexcept { return mOffsetX; }
     [[nodiscard]] float contentHeight() const noexcept { return mContentHeight; }
-    [[nodiscard]] bool  scrollable() const noexcept { return mContentHeight > mBounds.height; }
+    [[nodiscard]] float contentWidth() const noexcept { return mContentWidth; }
+    [[nodiscard]] bool  scrollable() const noexcept { return mContentHeight > contentAreaHeight(); }
+    [[nodiscard]] bool  scrollableX() const noexcept { return mContentWidth > contentAreaWidth(); }
 
     [[nodiscard]] Size    measureContent(float availableWidth, Theme const&, Canvas const&) const override;
     void                  layout(Rect const& outer, Theme const&, Canvas const&) override;
     void                  paintContent(Canvas&, Theme const&) const override;
     [[nodiscard]] Widget* hitTest(Point point) override;
     [[nodiscard]] bool    wheel(Point point, float delta) override;
+    [[nodiscard]] bool    wheelX(Point point, float delta) override;
     [[nodiscard]] bool    press(Point point) override;
     void                  drag(Point point) override;
     void                  release() override;
@@ -72,21 +80,33 @@ public:
     void                  collectOverlays(std::vector<Widget*>& out) override;
 
 private:
-    /// The bar lane on the right edge.
+    /// Room the bar lane takes from the content on each axis.
+    [[nodiscard]] float contentAreaWidth() const noexcept;
+    [[nodiscard]] float contentAreaHeight() const noexcept;
+    /// The vertical bar lane.
     [[nodiscard]] Rect barRect() const noexcept;
-    /// The thumb inside that lane.
     [[nodiscard]] layout::Thumb barThumb() const noexcept;
-    /// Maps the pointer to an offset while the thumb is dragged.
+    /// The horizontal bar lane.
+    [[nodiscard]] Rect horizontalBarRect() const noexcept;
+    [[nodiscard]] layout::Thumb horizontalBarThumb() const noexcept;
+    /// Maps the pointer to an offset while a bar is dragged.
     void applyDrag(Point point);
+    void applyDragX(Point point);
 
     std::unique_ptr<Widget> mContent;
     float                   mViewport{};
     float                   mOffset{};
+    float                   mOffsetX{};
     mutable float           mContentHeight{};
+    mutable float           mContentWidth{};
+    mutable bool            mShowVerticalBar{};
+    mutable bool            mShowHorizontalBar{};
     bool                    mScrollbar{true};
     float                   mWheelStep{24.f};
     bool                    mDragging{};
+    bool                    mDragHorizontal{};
     float                   mDragGrab{};
+    float                   mDragGrabX{};
 };
 
 } // namespace bul

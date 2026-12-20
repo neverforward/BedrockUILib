@@ -114,6 +114,17 @@ bool Stack::wheel(Point point, float delta) {
     }
     return false;
 }
+bool Stack::wheelX(Point point, float delta) {
+    if (!mBounds.contains(point)) {
+        return false;
+    }
+    for (auto it = mEntries.rbegin(); it != mEntries.rend(); ++it) {
+        if (it->child->bounds().contains(point) && it->child->wheelX(point, delta)) {
+            return true;
+        }
+    }
+    return false;
+}
 void Stack::paintContent(Canvas& canvas, Theme const& theme) const {
     // A stack is also a box: a style that sets a surface or a border paints it,
     // the way a div with a background-color does.

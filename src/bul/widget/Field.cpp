@@ -81,6 +81,17 @@ bool Field::wheel(Point point, float delta) {
     }
     return false;
 }
+bool Field::wheelX(Point point, float delta) {
+    if (!mBounds.contains(point)) {
+        return false;
+    }
+    for (auto* child : {mDescription.get(), mControl.get(), mLabel.get()}) {
+        if (child && child->bounds().contains(point) && child->wheelX(point, delta)) {
+            return true;
+        }
+    }
+    return false;
+}
 void Field::setControlState(ControlState const& state) {
     mInherited = state;
     propagate();

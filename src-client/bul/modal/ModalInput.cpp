@@ -300,9 +300,10 @@ void installInput() {
                     // The wheel's `data` is a Windows wheel delta: one notch is
                     // +/-120. Turn it into notches (a touchpad sends fractions)
                     // and negate it, so a positive delta scrolls towards the end.
+                    // Shift+wheel scrolls sideways (wheelX).
                     constexpr float kWheelDelta = 120.f;
                     float const     delta       = -static_cast<float>(event.buttonData()) / kWheelDelta;
-                    bool const      consumed    = root->wheel(point, delta);
+                    bool const      consumed    = isDown(VK_SHIFT) ? root->wheelX(point, delta) : root->wheel(point, delta);
                     log().debug(
                         "bul: wheel at ({:.0f}, {:.0f}) data {} delta {:.2f} consumed {}",
                         point.x,

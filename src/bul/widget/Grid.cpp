@@ -98,6 +98,17 @@ bool Grid::wheel(Point point, float delta) {
     }
     return false;
 }
+bool Grid::wheelX(Point point, float delta) {
+    if (!mBounds.contains(point)) {
+        return false;
+    }
+    for (auto it = mChildren.rbegin(); it != mChildren.rend(); ++it) {
+        if ((*it)->bounds().contains(point) && (*it)->wheelX(point, delta)) {
+            return true;
+        }
+    }
+    return false;
+}
 void Grid::paintContent(Canvas& canvas, Theme const& theme) const {
     if (theme.background) {
         Widget::paintBox(canvas, mBounds, theme.borderRadius, *theme.background, 1.f, theme.borderWidth.value_or(0.f));

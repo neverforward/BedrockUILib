@@ -211,4 +211,11 @@ bool Router::wheel(Point point, float delta) {
     return mPage ? mPage->wheel(point, delta) : false;
 }
 
+bool Router::wheelX(Point point, float delta) {
+    if (!displayed() || !mBounds.contains(point)) {
+        return false;
+    }
+    return mPage ? mPage->wheelX(point, delta) : false;
+}
+
 } // namespace bul

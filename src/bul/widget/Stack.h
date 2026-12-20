@@ -43,6 +43,7 @@ public:
     void                  layout(Rect const& outer, Theme const&, Canvas const&) override;
     void                  paintContent(Canvas&, Theme const&) const override;
     [[nodiscard]] bool    wheel(Point, float) override;
+    [[nodiscard]] bool    wheelX(Point, float) override;
     [[nodiscard]] Widget* hitTest(Point point) override;
     void                  setControlState(ControlState const& state) override;
     void                  collectFocusables(std::vector<Widget*>& out) override;

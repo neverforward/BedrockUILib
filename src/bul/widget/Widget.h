@@ -157,6 +157,10 @@ public:
     /// the pointer and then handles it itself. Returns true when consumed.
     [[nodiscard]] virtual bool wheel(Point, float) { return false; }
 
+    /// Horizontal wheel routing (Shift+wheel): delta > 0 scrolls towards the end
+    /// (right). Routed like `wheel`.
+    [[nodiscard]] virtual bool wheelX(Point, float) { return false; }
+
     /// Pointer press inside this widget. Returning true captures the pointer: the
     /// following moves arrive as `drag` and the button release as `release`.
     [[nodiscard]] virtual bool press(Point) { return false; }

@@ -188,6 +188,17 @@ bool Table::wheel(Point point, float delta) {
     }
     return false;
 }
+bool Table::wheelX(Point point, float delta) {
+    if (!mBounds.contains(point)) {
+        return false;
+    }
+    for (auto it = mCells.rbegin(); it != mCells.rend(); ++it) {
+        if (*it && (*it)->bounds().contains(point) && (*it)->wheelX(point, delta)) {
+            return true;
+        }
+    }
+    return false;
+}
 void Table::setControlState(ControlState const& state) {
     for (auto& cell : mCells) {
         if (cell) {
