@@ -100,6 +100,35 @@ with `pushClip` and `popClip`.
 
 ## Other
 
+### Composing controls from controls
+
+A control does not have to draw everything itself. `Composite` is a base class
+that owns one child tree and forwards measure, layout, paint, hit testing, the
+wheel, focus and overlays to it, so a new control can be a row or column of
+existing controls:
+
+```cpp
+class Counter : public bul::Composite {
+public:
+    Counter() {
+        auto row    = std::make_unique<bul::Stack>(bul::Stack::Direction::Horizontal);
+        auto value  = std::make_unique<bul::Label>("0");
+        auto* shown = value.get();
+        row->add(std::move(value));
+        row->add(std::make_unique<bul::Link>("+1", [shown] { shown->text("1"); }));
+        content(std::move(row));
+    }
+
+    static constexpr std::string_view kTypeName{"Counter"};
+    [[nodiscard]] std::string_view typeName() const noexcept override { return kTypeName; }
+};
+```
+
+The child controls handle their own drawing, hover and clicks; the composite only
+decides what it is made of. `Breadcrumb` is built this way: a horizontal `Stack` of
+link `Button`s (`Button::Type::Link`) and muted `Label` controls. Registering a
+composite works like registering any other custom widget.
+
 ### Inheriting a built-in widget
 
 Built-in controls are ordinary classes, so a subclass can keep their behaviour

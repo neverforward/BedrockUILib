@@ -21,7 +21,7 @@ Link::Link(std::string text, std::function<void()> onClick) : mText(std::move(te
 }
 
 Size Link::measureContent(float, Theme const& theme, Canvas const& canvas) const {
-    float const scale = theme.fontScale;
+    float const scale = theme.fontScale * mScale;
     return {
         canvas.textWidth(mText, scale) + 2.f * kPadX + mMargin.horizontal(),
         canvas.lineHeight(scale) + 2.f * kPadY + mMargin.vertical()
@@ -29,7 +29,7 @@ Size Link::measureContent(float, Theme const& theme, Canvas const& canvas) const
 }
 
 void Link::paintContent(Canvas& canvas, Theme const& theme) const {
-    float const scale = theme.fontScale;
+    float const scale = theme.fontScale * mScale;
 
     // The style layer can give the link a surface or a border; by default it is
     // text only.

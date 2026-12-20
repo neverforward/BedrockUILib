@@ -33,6 +33,7 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `Link(text, onClick = {})` | Creates the link; without a handler it is plain accent text. |
 | `text(value)` / `text()` | The label. |
 | `onClick(fn)` | Replaces the click handler. |
+| `size(scale)` / `size()` | Font scale relative to the theme's base text size; 1 by default. |
 
 ### Spec trees
 

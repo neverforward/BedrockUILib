@@ -97,6 +97,29 @@ sheet.type("Gauge").set({.accentColor = bul::Rgba::fromRgb(0x7CFC00)});
 
 ## 其他
 
+### 用控件拼控件
+
+`Composite` 是持有子树并转发测量、布局、绘制、命中测试、滚轮、焦点和弹出层的基类，所以新控件可以由现成控件拼成一行或一列：
+
+```cpp
+class Counter : public bul::Composite {
+public:
+    Counter() {
+        auto row    = std::make_unique<bul::Stack>(bul::Stack::Direction::Horizontal);
+        auto value  = std::make_unique<bul::Label>("0");
+        auto* shown = value.get();
+        row->add(std::move(value));
+        row->add(std::make_unique<bul::Link>("+1", [shown] { shown->text("1"); }));
+        content(std::move(row));
+    }
+
+    static constexpr std::string_view kTypeName{"Counter"};
+    [[nodiscard]] std::string_view typeName() const noexcept override { return kTypeName; }
+};
+```
+
+子控件自己负责绘制、悬停和点击；组合控件只决定自己由什么组成。`Breadcrumb` 就是这样做的：一行水平的 `Stack`，里面是链接按钮（`Button::Type::Link`）和变淡的 `Label`。注册组合控件和注册其他自定义控件一样。
+
 ### 继承内建控件
 
 内建控件都是普通类，子类可以保留它们的行为，只重写要改的部分：

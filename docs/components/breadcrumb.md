@@ -49,10 +49,16 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 
 ## Other
 
-The last item is the current page: it is drawn muted and never runs a click
-handler. Earlier items with a handler are links: they use the accent colour, get
-a subtle accent background while hovered, and run their handler when clicked.
-With no links the widget is not interactive at all.
+The last item is the current page: a muted `Label` that never runs a click
+handler. Earlier items with a handler are link `Button`s (`Button::Type::Link`,
+`Size::XSmall`): plain text that turns accent while hovered and runs the handler
+when clicked. Items without a handler are plain labels. With no links the widget
+is not interactive at all.
+
+`Breadcrumb` is a composite (see [Custom widgets](./custom-widgets)): its trail is
+a horizontal `Stack` of link `Button`s and muted `Label` controls (the current
+page and the separators), so each part draws and handles itself. Trail edits apply
+on the next measure or layout, so a link's handler may edit the trail safely.
 
 Items are laid out in one row with 4 units of horizontal and 2 units of vertical
 padding each, the separator gets 2 units on each side, and the text uses 0.85 of

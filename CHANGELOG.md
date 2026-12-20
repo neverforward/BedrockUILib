@@ -78,6 +78,13 @@ under `### Changed`.
   `spec::Link` and the builder's `ui.link(text, onClick, configure)`. A Link page
   in the demo shows it.
 - 6 tests for the link and the alpha helper (307 total).
+- `Composite`: a base class for controls made of other controls; it owns one
+  child tree and forwards measure, layout, paint, input, the wheel and
+  focus/overlays to it. `Breadcrumb` is now built as a horizontal row of link
+  `Button`s (`Button::Type::Link`) and muted `Label` controls instead of drawing
+  the trail itself, and `Link` gains `size(scale)`.
+- 4 tests for Composite and 1 for editing a Breadcrumb from a link handler
+  (312 total).
 
 ### Fixed
 

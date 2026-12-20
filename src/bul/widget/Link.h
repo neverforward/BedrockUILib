@@ -32,11 +32,19 @@ public:
         return *this;
     }
 
+    /// Font scale relative to the theme's base text size (1 by default).
+    Link&              size(float scale) noexcept {
+        mScale = scale;
+        return *this;
+    }
+    [[nodiscard]] float size() const noexcept { return mScale; }
+
     [[nodiscard]] Size measureContent(float availableWidth, Theme const&, Canvas const&) const override;
     void               paintContent(Canvas&, Theme const&) const override;
 
 private:
     std::string mText{};
+    float       mScale{1.f};
 };
 
 } // namespace bul

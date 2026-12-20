@@ -20,18 +20,34 @@ namespace {
 
 } // namespace
 
-TEST(Breadcrumb, MeasuresTheWholeTrail) {
+TEST(Breadcrumb, IsComposedOfLabelledLinksAndMeasuresThatRow) {
     bul::test::FakeCanvas canvas;
     bul::Theme const      theme = testTheme();
 
     bul::Breadcrumb trail;
-    trail.item("Home").item("Settings").item("Audio");
+    trail.item("Home", [] {}).item("Settings", [] {}).item("Audio");
 
-    // Font scale 0.85: a code point is 5.1 units wide and a line is 7.65 high.
-    // Each item adds 8 padding, each "/" slot adds 5.1 + 4.
+    // Home and Settings are XSmall link buttons (text 0.8 scale + 6 padding a
+    // side), the separators and the current page are 0.8 labels, and the row
+    // adds 4 units per gap.
     bul::Size const size = trail.measure(1000.f, theme, canvas);
-    EXPECT_NEAR(size.width, 128.9f, 0.01f);
-    EXPECT_NEAR(size.height, 11.65f, 0.01f);
+    EXPECT_NEAR(size.width, 131.2f, 0.01f);
+    EXPECT_NEAR(size.height, 9.2f, 0.01f);
+
+    ASSERT_EQ(trail.children().size(), 1u);
+    auto* const row = dynamic_cast<bul::Stack*>(trail.children()[0]);
+    ASSERT_NE(row, nullptr);
+    ASSERT_EQ(row->children().size(), 5u);
+    auto* const homeButton = dynamic_cast<bul::Button*>(row->children()[0]);
+    ASSERT_NE(homeButton, nullptr);
+    EXPECT_EQ(homeButton->type(), bul::Button::Type::Link);
+    EXPECT_EQ(homeButton->size(), bul::Button::Size::XSmall);
+    EXPECT_NE(dynamic_cast<bul::Label*>(row->children()[1]), nullptr); // "/"
+    auto* const settingsButton = dynamic_cast<bul::Button*>(row->children()[2]);
+    ASSERT_NE(settingsButton, nullptr);
+    EXPECT_EQ(settingsButton->type(), bul::Button::Type::Link);
+    EXPECT_NE(dynamic_cast<bul::Label*>(row->children()[3]), nullptr); // "/"
+    EXPECT_NE(dynamic_cast<bul::Label*>(row->children()[4]), nullptr); // Audio
 
     bul::Breadcrumb empty;
     EXPECT_EQ(empty.measure(1000.f, theme, canvas).width, 0.f);
@@ -56,20 +72,30 @@ TEST(Breadcrumb, ClickingALinkRunsItsHandlerAndTheLastItemIsCurrent) {
 
     bul::Size const size = trail.measure(1000.f, theme, canvas);
     trail.layout({0.f, 0.f, size.width, size.height}, theme, canvas);
-    float const midY = size.height / 2.f;
 
-    EXPECT_EQ(trail.hitTest({2.f, midY}), &trail);
-    trail.notifyClick({2.f, midY}); // first item, inside its padded box
+    // The first item is a link button: clicking it runs its handler.
+    bul::Widget* hit  = trail.hitTest({2.f, 4.f});
+    auto*        link = dynamic_cast<bul::Button*>(hit);
+    ASSERT_NE(link, nullptr);
+    EXPECT_EQ(link->type(), bul::Button::Type::Link);
+    link->notifyClick({2.f, 4.f});
     EXPECT_EQ(home, 1);
-    EXPECT_EQ(settings, 0);
 
-    // Middle item: starts after Home (28.4) and the first separator slot (9.1).
-    trail.notifyClick({28.4f + 9.1f + 2.f, midY});
-    EXPECT_EQ(settings, 1);
-
-    // The last item has a handler but is the current page, so it does nothing.
-    trail.notifyClick({size.width - 2.f, midY});
+    // The current page is a plain muted Label, not a button.
+    bul::Widget* last = trail.hitTest({size.width - 2.f, 4.f});
+    ASSERT_NE(last, nullptr);
+    EXPECT_EQ(dynamic_cast<bul::Button*>(last), nullptr);
+    EXPECT_EQ(dynamic_cast<bul::Label*>(last)->text(), "Audio");
+    EXPECT_FALSE(last->interactive());
+    last->notifyClick({size.width - 2.f, 4.f});
     EXPECT_EQ(audio, 0);
+
+    // Settings is a link button too.
+    bul::Widget* middle       = trail.hitTest({46.f, 4.f});
+    auto*        settingsLink = dynamic_cast<bul::Button*>(middle);
+    ASSERT_NE(settingsLink, nullptr);
+    settingsLink->notifyClick({46.f, 4.f});
+    EXPECT_EQ(settings, 1);
 }
 
 TEST(Breadcrumb, WithoutLinksItIsNotInteractive) {
@@ -84,13 +110,14 @@ TEST(Breadcrumb, WithoutLinksItIsNotInteractive) {
     EXPECT_FALSE(trail.isLink(0));
     bul::Size const size = trail.measure(1000.f, theme, canvas);
     trail.layout({0.f, 0.f, size.width, size.height}, theme, canvas);
-    EXPECT_EQ(trail.hitTest({2.f, size.height / 2.f}), nullptr);
-
-    trail.notifyClick({2.f, size.height / 2.f});
+    bul::Widget* hit = trail.hitTest({2.f, size.height / 2.f});
+    ASSERT_NE(hit, nullptr);
+    EXPECT_EQ(dynamic_cast<bul::Button*>(hit), nullptr);
+    hit->notifyClick({2.f, size.height / 2.f});
     EXPECT_EQ(only, 0);
 }
 
-TEST(Breadcrumb, PaintsLinksAccentCurrentMutedAndHoverHighlights) {
+TEST(Breadcrumb, LinkButtonsTurnAccentOnHoverAndCurrentStaysMuted) {
     bul::test::FakeCanvas canvas;
     bul::Theme const      theme = testTheme();
 
@@ -104,27 +131,22 @@ TEST(Breadcrumb, PaintsLinksAccentCurrentMutedAndHoverHighlights) {
 
     ASSERT_EQ(canvas.texts.size(), 3u); // Home, "/", Audio
     EXPECT_EQ(canvas.texts[0].value, "Home");
-    EXPECT_EQ(canvas.texts[0].color, theme.accent);
+    EXPECT_EQ(canvas.texts[0].color, theme.text); // a link button is plain until hovered
     EXPECT_EQ(canvas.texts[1].value, "/");
     EXPECT_EQ(canvas.texts[1].color, theme.textMuted);
     EXPECT_EQ(canvas.texts[2].value, "Audio");
     EXPECT_EQ(canvas.texts[2].color, theme.textMuted);
     EXPECT_TRUE(canvas.fills.empty());
 
-    // Hover the link: its padded box gets a subtle accent background.
-    trail.notifyHover(true);
-    trail.setPointer({2.f, size.height / 2.f});
+    // Hovering the link button turns its text accent.
+    bul::Widget* hit = trail.hitTest({2.f, size.height / 2.f});
+    auto*        button = dynamic_cast<bul::Button*>(hit);
+    ASSERT_NE(button, nullptr);
+    button->notifyHover(true);
     bul::test::FakeCanvas hovered;
     trail.paint(hovered, theme);
-    ASSERT_EQ(hovered.fills.size(), 1u);
-    EXPECT_EQ(hovered.fills[0].rect.x, 0.f);
-    EXPECT_NEAR(hovered.fills[0].rect.width, 28.4f, 0.01f);
-
-    // Leaving clears the highlight.
-    trail.notifyHover(false);
-    bul::test::FakeCanvas left;
-    trail.paint(left, theme);
-    EXPECT_TRUE(left.fills.empty());
+    ASSERT_EQ(hovered.texts.size(), 3u);
+    EXPECT_EQ(hovered.texts[0].color, theme.accent);
 }
 
 TEST(Breadcrumb, CustomSeparatorAndOnItemClickIndex) {
@@ -157,9 +179,33 @@ TEST(Breadcrumb, CustomSeparatorAndOnItemClickIndex) {
     }
     EXPECT_EQ(separators, 2);
 
-    // Second item: Root (4 code points + 8 = 28.4), then the ">" slot (5.1 + 4).
-    trail.notifyClick({28.4f + 9.1f + 2.f, size.height / 2.f});
+    // Root label (19.2), gap (4), ">" label (4.8), gap (4): Users starts at 32.
+    bul::Widget* hit  = trail.hitTest({34.f, 4.f});
+    auto*        link = dynamic_cast<bul::Button*>(hit);
+    ASSERT_NE(link, nullptr);
+    link->notifyClick({34.f, 4.f});
     EXPECT_EQ(clicked, 1);
+}
+
+TEST(Breadcrumb, AHandlerMayEditTheTrailWithoutDestroyingItsLink) {
+    bul::test::FakeCanvas canvas;
+    bul::Theme const      theme = testTheme();
+
+    bul::Breadcrumb* trail = nullptr;
+    bul::Breadcrumb  crumbs;
+    trail = &crumbs;
+    crumbs.item("Home", [trail] { trail->clear(); });
+    crumbs.item("Audio");
+
+    bul::Size const size = crumbs.measure(1000.f, theme, canvas);
+    crumbs.layout({0.f, 0.f, size.width, size.height}, theme, canvas);
+    bul::Widget* hit = crumbs.hitTest({2.f, 4.f});
+    ASSERT_NE(dynamic_cast<bul::Button*>(hit), nullptr);
+    hit->notifyClick({2.f, 4.f}); // clears the trail while the link is running
+    EXPECT_EQ(crumbs.count(), 0u);
+
+    // The rebuild happens on the next measure, so the row is now empty.
+    EXPECT_EQ(crumbs.measure(1000.f, theme, canvas).width, 0.f);
 }
 
 TEST(Breadcrumb, SpecAndBuilderBuildTheTrail) {

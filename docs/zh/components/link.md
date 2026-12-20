@@ -33,6 +33,7 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 | `Link(text, onClick = {})` | 创建链接；没有回调时就只是强调色文字。 |
 | `text(value)` / `text()` | 显示的文字。 |
 | `onClick(fn)` | 替换点击回调。 |
+| `size(scale)` / `size()` | 相对主题基础文字大小的缩放；默认 1。 |
 
 ### Spec 树
 
