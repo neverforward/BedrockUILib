@@ -19,7 +19,7 @@ namespace bul {
 ///
 /// Scrolling is by wheel or by dragging the bar; `scrollTo` / `scrollBy` are the
 /// programmatic entry points.
-class BUL_API ScrollView final : public Widget {
+class BUL_API ScrollView : public Widget {
 public:
     static constexpr std::string_view kTypeName{"ScrollView"};
 

@@ -13,17 +13,18 @@ namespace bul {
 
 /// An on/off switch: a track with a thumb that sits on the left or the right.
 ///
-/// This is the HTML `input[type=checkbox][role=switch]` and the Qt Quick
-/// `Switch` in one widget: `checked` / `onCheckedChange` are the element's
+/// This is the HTML `input[type=checkbox][role=switch]` and the usual toggle
+/// switch in one widget: `checked` / `onCheckedChange` are the element's
 /// state, `text` is its label, and `disabled` / `readOnly` / `required` behave
 /// like the ones on every other control. The state is carried by the colour of
 /// the track, like the `Checkbox`.
-class BUL_API Switch final : public Widget {
+class BUL_API Switch : public Widget {
 public:
     Switch();
 
     /// The inline label drawn right of the track.
-    Switch& text(std::string text);
+    Switch&                           text(std::string text);
+    [[nodiscard]] std::string const& text() const noexcept { return mText; }
 
     /// Programmatic state; does not fire `onCheckedChange`.
     Switch&            checked(bool value);

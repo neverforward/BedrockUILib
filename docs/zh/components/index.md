@@ -27,3 +27,4 @@
 | [开关](./switch.md)        | 切换两种状态       | ![开关](/components/switch.webp)        |
 | [滑块](./slider.md)        | 在范围内选一个数   | ![滑块](/components/slider.webp)         |
 | [图片](./image.md)         | 游戏资源里的一张图片 | ![图片](/components/image.webp)                     |
+| [自定义控件](./custom-widgets.md) | 继承 Widget 写自己的控件 | /                     |

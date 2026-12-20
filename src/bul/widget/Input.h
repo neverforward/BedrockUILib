@@ -25,7 +25,7 @@ namespace bul {
 /// focus (`setFocused`), routes strokes through `key` and typed characters
 /// through `textInput`. That split keeps the widget free of the SDK and fully
 /// testable with a recording canvas.
-class BUL_API Input final : public Widget {
+class BUL_API Input : public Widget {
 public:
     static constexpr std::string_view kTypeName{"Input"};
 

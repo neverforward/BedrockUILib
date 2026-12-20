@@ -274,7 +274,9 @@ Field& Field::apply(spec::Field const& node) {
         }
     }
     if (node.control) {
-        control(node.control->build());
+        if (auto built = node.control->build()) {
+            control(std::move(built));
+        }
     }
     if (node.descriptionWidget) {
         if (auto built = node.descriptionWidget->build()) {

@@ -21,7 +21,7 @@ namespace bul {
 /// disabled, readOnly, required) and every `add` creates one `Radio.Root` with
 /// its label; the chosen option paints a `Radio.Indicator` dot instead of a
 /// tick. Like `Checkbox`, the state is carried by the fill, not by a frame.
-class BUL_API RadioGroup final : public Widget {
+class BUL_API RadioGroup : public Widget {
 public:
     static constexpr std::string_view kTypeName{"RadioGroup"};
 

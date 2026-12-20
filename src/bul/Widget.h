@@ -22,3 +22,4 @@
 #include "bul/widget/Switch.h"
 #include "bul/widget/Table.h"
 #include "bul/widget/Widget.h"
+#include "bul/WidgetRegistry.h"

@@ -34,7 +34,22 @@ under `### Changed`.
   16 unit square when the canvas does not know the source); unknown textures and
   unreadable files draw nothing instead of the missing-texture placeholder. It
   joins `spec::Image` and the builder's `ui.image(source, configure)`.
-- 15 tests for the slider and the image (263 total).
+- Custom widgets: inherit `Widget` (override `typeName`, `measureContent` and
+  `paintContent`; optional hooks for pointer, keyboard, focus and popups) and
+  register the class with `registerWidget<Gauge>("Gauge")` or a factory. The
+  registry (`registerWidget`, `unregisterWidget`, `createWidget`,
+  `isWidgetRegistered`, `registeredWidgets`) makes it creatable by name from a
+  spec tree (`spec::custom(type)` and `spec::Builder::custom(type, configure)`);
+  an unknown name adds nothing and no longer breaks a container. Style rules
+  select the widget by the name `typeName()` returns. A Custom page in the demo
+  shows a registered Gauge.
+- Built-in widget classes are no longer `final`, so a custom widget can inherit
+  one (`class StripedButton : public bul::Button`) and keep every base hook it
+  does not override; a widget you wrote is inheritable in turn unless you mark it
+  `final`. `Checkbox::text()` and `Switch::text()` gain getters like the other
+  controls. The Custom page in the demo shows a Button subclass.
+- 6 tests for the registry and 3 for widget inheritance (272 total).
+
 ## [26.60.2] - 2026-12-19
 
 ### Added

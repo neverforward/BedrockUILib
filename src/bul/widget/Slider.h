@@ -24,7 +24,7 @@ namespace bul {
 /// pointer; the arrow keys move by one step (Shift makes the step ten times
 /// larger), Home and End jump to the ends. Setting `value` from code is silent:
 /// `onValueChange` only fires for player input.
-class BUL_API Slider final : public Widget {
+class BUL_API Slider : public Widget {
 public:
     Slider();
 

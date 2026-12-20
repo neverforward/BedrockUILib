@@ -19,7 +19,7 @@ namespace bul {
 ///
 /// Cells are addressed by `(row, column)`; adding one past the declared tracks
 /// appends a flexible track, so a table can be built by cells alone.
-class BUL_API Table final : public Widget {
+class BUL_API Table : public Widget {
 public:
     static constexpr std::string_view kTypeName{"Table"};
 

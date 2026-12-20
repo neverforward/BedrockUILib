@@ -20,12 +20,13 @@ namespace bul {
 /// mixed dash. The inline text is the accessible label: Base UI expects the
 /// checkbox to be wrapped in a label, and the field's own label (when it has
 /// one) is the group heading.
-class BUL_API Checkbox final : public Widget {
+class BUL_API Checkbox : public Widget {
 public:
     Checkbox();
 
     /// The inline label drawn right of the box (Base UI's enclosing label).
-    Checkbox& text(std::string text);
+    Checkbox&                           text(std::string text);
+    [[nodiscard]] std::string const& text() const noexcept { return mText; }
 
     /// Programmatic state; does not fire `onCheckedChange`.
     Checkbox&          checked(bool value);

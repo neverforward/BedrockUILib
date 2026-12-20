@@ -15,6 +15,9 @@ Stack::Stack(Direction direction) : mDirection(direction) {}
 Stack& Stack::add(std::unique_ptr<Widget> child) { return add(std::move(child), 0.f); }
 
 Stack& Stack::add(std::unique_ptr<Widget> child, float stretch) {
+    if (!child) {
+        return *this;
+    }
     child->setParent(this);
     mEntries.push_back(Entry{std::move(child), stretch});
     return *this;
@@ -168,7 +171,9 @@ Stack& Stack::apply(spec::Stack const& node) {
     }
     for (auto const& child : node.children) {
         if (child.node) {
-            add(child.node->build(), child.stretch);
+            if (auto built = child.node->build()) {
+                add(std::move(built), child.stretch);
+            }
         }
     }
     return *this;

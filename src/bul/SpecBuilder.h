@@ -86,6 +86,9 @@ public:
     Builder& slider(std::string text, float value = 0.f, std::function<void(bul::Slider&)> configure = {});
     /// A picture from the game's resources, by texture path.
     Builder& image(std::string source, std::function<void(bul::Image&)> configure = {});
+    /// A widget type registered with `registerWidget`, looked up by name when
+    /// the tree is built; an unknown name adds nothing.
+    Builder& custom(std::string_view type, std::function<void(Widget&)> configure = {});
     Builder& select(
         std::string                          placeholder,
         std::vector<bul::spec::Select::Item> items     = {},

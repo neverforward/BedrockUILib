@@ -223,6 +223,22 @@ Builder& Builder::image(std::string source, std::function<void(bul::Image&)> con
     return *this;
 }
 
+Builder& Builder::custom(std::string_view type, std::function<void(bul::Widget&)> configure) {
+    auto widget = createWidget(type);
+    if (!widget) {
+        // Unknown type: nothing is added and the pending common properties must
+        // not leak onto the next widget.
+        mPending    = Common{};
+        mPendingSet = false;
+        return *this;
+    }
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::select(
     std::string                          placeholder,
     std::vector<bul::spec::Select::Item> items,

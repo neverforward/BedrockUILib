@@ -14,7 +14,7 @@ namespace bul {
 /// Vertical placement of a text block inside the label's bounds.
 enum class VAlign { Top, Center, Bottom };
 
-/// A block of text, in the spirit of Qt's `QLabel`:
+/// A block of text:
 ///
 /// - `size` scales the font around the theme's base size;
 /// - `align` / `verticalAlign` place each line and the whole block;
@@ -26,7 +26,7 @@ enum class VAlign { Top, Center, Bottom };
 ///
 /// The same layout is computed for measuring and for painting, so the widget and
 /// the text agree on where every line starts.
-class BUL_API Label final : public Widget {
+class BUL_API Label : public Widget {
 public:
     explicit Label(std::string text, float scale = 1.f, Align align = Align::Left);
 

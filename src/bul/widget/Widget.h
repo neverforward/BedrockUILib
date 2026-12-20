@@ -47,7 +47,7 @@ struct KeyStroke {
 
 /// A node of the widget tree.
 ///
-/// The tree is retained mode and layout is top-down, like Qt Quick: a parent
+/// The tree is retained mode and layout is top-down: a parent
 /// asks each child for its desired size, then arranges the children inside its
 /// own bounds. Widgets only paint through `Canvas`, so the same tree can be
 /// driven by the game, a test recorder, or an offline previewer.
@@ -133,7 +133,7 @@ public:
 
     // ------------------------------------------------------- size constraints
     //
-    // The Qt/HTML knobs every element has: a fixed size, or the minimum and
+    // The size knobs every element has: a fixed size, or the minimum and
     // maximum the layout must respect. Values are content sizes (margin excluded)
     // and 0 means "no constraint".
 
@@ -190,7 +190,7 @@ public:
 
     // ------------------------------------------------------------------ events
     //
-    // The element handlers the kit mirrors from HTML and Qt. They are optional
+    // The element handlers the kit mirrors from HTML. They are optional
     // and independent of the widget's own kind: a `Label` with an `onClick`
     // becomes clickable even though its kind has no action of its own. The host
     // fires them through `notifyClick` / `notifyFocus` / `notifyHover`, which run

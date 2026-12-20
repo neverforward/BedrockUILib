@@ -61,7 +61,8 @@ enum class Page : std::size_t {
     Badge    = 14,
     FormField = 15,
     Slider   = 16,
-    Image    = 17
+    Image    = 17,
+    Custom   = 18
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -69,13 +70,55 @@ enum class Page : std::size_t {
 /// policy, and writing it with the public widgets doubles as an example of a
 /// custom container.
 /// A component the kit does not know; it joins builder trees through `ui.add`.
-class Divider final : public Widget {
+class Divider : public Widget {
 public:
     [[nodiscard]] std::string_view typeName() const noexcept override { return "Divider"; }
 
     [[nodiscard]] Size measureContent(float, Theme const&, Canvas const&) const override { return {0.f, 1.f}; }
     void               paintContent(Canvas& canvas, Theme const& theme) const override {
         canvas.fill(bounds(), theme.panelBorder, 1.f);
+    }
+};
+
+/// A custom widget written the way a consumer mod would: inherit `Widget`,
+/// override the type name, the desired size and the drawing, then register it.
+/// It draws a rounded track with an accent bar for its value.
+class Gauge : public Widget {
+public:
+    explicit Gauge(float value = 0.5f) noexcept : mValue(value) {}
+
+    [[nodiscard]] std::string_view typeName() const noexcept override { return "Gauge"; }
+
+    Gauge& value(float next) noexcept {
+        mValue = next;
+        return *this;
+    }
+
+    [[nodiscard]] Size measureContent(float, Theme const&, Canvas const&) const override { return {80.f, 8.f}; }
+
+    void paintContent(Canvas& canvas, Theme const& theme) const override {
+        Rect const box = bounds();
+        Widget::paintBox(canvas, box, 2.f, theme.panel, 1.f, 1.f);
+        Rect const bar{box.x + 1.f, box.y + 1.f, (box.width - 2.f) * mValue, box.height - 2.f};
+        canvas.fill(bar, theme.accent, 1.f);
+    }
+
+private:
+    float mValue{0.5f};
+};
+
+/// A subclass of a built-in control: inherits `Button`, keeps its drawing, and
+/// adds an accent stripe at the left edge.
+class AccentButton : public Button {
+public:
+    using Button::Button;
+
+    [[nodiscard]] std::string_view typeName() const noexcept override { return "AccentButton"; }
+
+    void paintContent(Canvas& canvas, Theme const& theme) const override {
+        Button::paintContent(canvas, theme);
+        Rect const box = bounds();
+        canvas.fill({box.x, box.y, 3.f, box.height}, theme.accent, 1.f);
     }
 };
 class Router final : public Widget {
@@ -193,6 +236,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Switch", Page::Switch);
     entry("Slider", Page::Slider);
     entry("Image", Page::Image);
+    entry("Custom", Page::Custom);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1431,6 +1475,61 @@ std::string ensureLocalDemoImage() {
     return page("Image", "A picture from the game's resources or a local image file.", std::move(body), back);
 }
 
+// -------------------------------------------------------------------- custom page
+
+[[nodiscard]] std::unique_ptr<Widget> customPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    body->add(caption("a class that inherits Widget and overrides typeName, measureContent and paintContent"));
+    {
+        auto first = std::make_unique<Gauge>(0.25f);
+        body->add(std::move(first));
+        auto second = std::make_unique<Gauge>(0.75f);
+        body->add(std::move(second));
+    }
+
+    body->add(caption("registered with registerWidget<Gauge>(\"Gauge\"), so createWidget builds it by name"));
+    {
+        auto created = createWidget("Gauge");
+        if (auto* gauge = dynamic_cast<Gauge*>(created.get())) {
+            gauge->value(0.9f);
+            body->add(std::move(created));
+        }
+    }
+
+    body->add(caption("the spec tree reaches the same registered type: ui.custom(\"Gauge\", ...)"));
+    {
+        spec::Builder ui;
+        ui.custom("Gauge", [](Widget& widget) {
+            if (auto* gauge = dynamic_cast<Gauge*>(&widget)) {
+                gauge->value(0.6f);
+            }
+        });
+        body->add(ui.build());
+    }
+
+    body->add(caption("a stylesheet selects it by its type name: Gauge { accent-color: ... }"));
+    {
+        auto commands = row(6.f);
+        commands->add(std::make_unique<Button>("Apply Gauge rule", [] {
+            StyleSheet sheet;
+            sheet.type("Gauge").set({.accentColor = Rgba::fromRgb(0x7CFC00)});
+            setStyleSheet(std::move(sheet));
+        }));
+        commands->add(std::make_unique<Button>("Clear rules", [] { clearStyleRules(); }));
+        body->add(std::move(commands));
+    }
+
+    body->add(caption("a subclass of a built-in control: inherits Button and adds a stripe"));
+    {
+        auto buttons = row(6.f);
+        buttons->add(std::make_unique<AccentButton>("Inherited Button", [] {}));
+        body->add(std::move(buttons));
+    }
+
+    return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
+}
+
 // ------------------------------------------------------------------------- window
 
 [[nodiscard]] std::unique_ptr<Widget> makeDemoWindow() {
@@ -1457,6 +1556,7 @@ std::string ensureLocalDemoImage() {
     view->add(fieldPage(back));
     view->add(sliderPage(back));
     view->add(imagePage(back));
+    view->add(customPage(back));
     return router;
 }
 
@@ -1476,6 +1576,7 @@ void install() {
     if (gKeyListener) {
         return;
     }
+    registerWidget<Gauge>("Gauge");
     auto& bus    = ll::event::EventBus::getInstance();
     auto& logger = BedrockUILib::getInstance().getSelf().getLogger();
     gKeyListener = bus.emplaceListener<ll::event::input::KeyInputEvent>([](ll::event::input::KeyInputEvent& event) {
@@ -1492,6 +1593,7 @@ void install() {
 }
 
 void uninstall() {
+    unregisterWidget("Gauge");
     auto& bus = ll::event::EventBus::getInstance();
     for (auto* listener : {&gKeyListener, &gJoinListener}) {
         if (*listener) {

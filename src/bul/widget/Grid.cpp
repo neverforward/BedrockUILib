@@ -13,6 +13,9 @@ namespace bul {
 Grid::Grid(std::size_t columns) : mColumns(columns == 0 ? 1 : columns) {}
 
 Grid& Grid::add(std::unique_ptr<Widget> child) {
+    if (!child) {
+        return *this;
+    }
     child->setParent(this);
     mChildren.push_back(std::move(child));
     return *this;
@@ -142,7 +145,9 @@ Grid& Grid::apply(spec::Grid const& node) {
     }
     for (auto const& child : node.children) {
         if (child) {
-            add(child->build());
+            if (auto built = child->build()) {
+                add(std::move(built));
+            }
         }
     }
     return *this;

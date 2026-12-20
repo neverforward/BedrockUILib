@@ -19,7 +19,7 @@ namespace bul {
 /// pixel size, drawn as GUI units) is the measured size; a style `width` /
 /// `height` or `fixedSize` overrides it, and the fit mode decides how the
 /// picture fills the bounds.
-class BUL_API Image final : public Widget {
+class BUL_API Image : public Widget {
 public:
     /// How the picture fills the bounds: keep the aspect ratio inside the box
     /// (Contain), crop to fill it (Cover), or stretch exactly to it (Stretch).

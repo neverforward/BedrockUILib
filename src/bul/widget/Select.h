@@ -25,7 +25,7 @@ namespace bul {
 /// The popup is an overlay: the modal host paints it after the whole tree and
 /// gives it the pointer first, so it is not clipped by the layout and an
 /// outside click closes it instead of activating the control behind it.
-class BUL_API Select final : public Widget {
+class BUL_API Select : public Widget {
 public:
     Select();
 

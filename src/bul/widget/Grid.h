@@ -16,7 +16,7 @@ namespace bul {
 ///
 /// The cells are solved by `layout::grid`, so the rows split the height evenly
 /// and the grid always fills the rectangle it is given.
-class BUL_API Grid final : public Widget {
+class BUL_API Grid : public Widget {
 public:
     static constexpr std::string_view kTypeName{"Grid"};
 

@@ -18,7 +18,7 @@ namespace bul {
 /// secondary one, a destructive one for actions that delete, an outlined one on
 /// a transparent surface, and a link that is text only. `Size` changes the text
 /// scale and the padding, not the colour.
-class BUL_API Button final : public Widget {
+class BUL_API Button : public Widget {
 public:
     static constexpr std::string_view kTypeName{"Button"};
 

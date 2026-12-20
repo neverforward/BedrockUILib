@@ -10,6 +10,7 @@
 
 #include "bul/Color.h"
 #include "bul/Widget.h" // every component, so the builders below can reach them
+#include "bul/WidgetRegistry.h"
 
 namespace bul::spec {
 
@@ -106,6 +107,13 @@ template <class F>
     requires std::invocable<F&>
 [[nodiscard]] inline std::shared_ptr<Node> factory(F&& make) {
     return std::make_shared<Node>(Node{[make] { return make(); }});
+}
+
+/// A node for a widget type registered with `registerWidget`: the factory is
+/// looked up by name when the tree is built. An unknown name builds nothing, so
+/// a container simply adds no child for it.
+[[nodiscard]] inline std::shared_ptr<Node> custom(std::string_view type) {
+    return std::make_shared<Node>(Node{[name = std::string{type}] { return createWidget(name); }});
 }
 
 /// Builds a whole tree from its root node.
