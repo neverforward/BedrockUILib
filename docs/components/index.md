@@ -29,3 +29,5 @@
 | [Image](./image.md)        | A picture from the game's resources | ![Image](/components/image.webp)             |
 | [Custom widgets](./custom-widgets.md) | Inherit Widget to write your own control | /        |
 | [Router](./router.md)      | Switch pages via navigate(path, section, query) | /        |
+| [Breadcrumb](./breadcrumb.md) | A trail of page names | ![Breadcrumb](/components/breadcrumb.webp) |
+| [Link](./link.md)          | A text-only link | ![Link](/components/link.webp) |

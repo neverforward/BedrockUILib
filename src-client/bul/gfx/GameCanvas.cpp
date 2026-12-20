@@ -23,7 +23,7 @@ namespace {
 
 GameCanvas::GameCanvas(MinecraftUIRenderContext& context) : mPainter(context) {}
 
-void GameCanvas::fill(Rect const& rect, Rgba color, float alpha) { mPainter.fillRect(rect, color.withAlpha(alpha)); }
+void GameCanvas::fill(Rect const& rect, Rgba color, float alpha) { mPainter.fillRect(rect, color.scaledAlpha(alpha)); }
 
 void GameCanvas::outline(Rect const& rect, Rgba color, float thickness) { mPainter.outline(rect, color, thickness); }
 

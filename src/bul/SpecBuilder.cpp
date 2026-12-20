@@ -168,6 +168,31 @@ Builder& Builder::badge(std::string text, std::function<void(bul::Badge&)> confi
     return *this;
 }
 
+Builder& Builder::breadcrumb(std::vector<std::string> trail, std::function<void(bul::Breadcrumb&)> configure) {
+    auto widget = std::make_unique<bul::Breadcrumb>();
+    for (auto& text : trail) {
+        widget->item(std::move(text));
+    }
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
+Builder& Builder::link(
+    std::string                       text,
+    std::function<void()>             onClick,
+    std::function<void(bul::Link&)>   configure
+) {
+    auto widget = std::make_unique<bul::Link>(std::move(text), std::move(onClick));
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::input(std::string placeholder, std::string value, std::function<void(bul::Input&)> configure) {
     auto widget = std::make_unique<bul::Input>(std::move(value));
     if (!placeholder.empty()) {

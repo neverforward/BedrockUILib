@@ -22,6 +22,17 @@ std::unique_ptr<Widget> Button::buildContent() const {
 
 std::unique_ptr<Widget> Badge::buildContent() const { return std::make_unique<bul::Badge>(text, variant); }
 
+std::unique_ptr<Widget> Breadcrumb::buildContent() const {
+    auto widget = std::make_unique<bul::Breadcrumb>();
+    widget->separator(separator);
+    for (auto const& entry : items) {
+        widget->item(entry.text, entry.onClick);
+    }
+    return widget;
+}
+
+std::unique_ptr<Widget> Link::buildContent() const { return std::make_unique<bul::Link>(text, onClick); }
+
 std::unique_ptr<Widget> Input::buildContent() const {
     auto widget = std::make_unique<bul::Input>(value);
     widget->apply(*this);

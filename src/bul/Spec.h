@@ -167,6 +167,29 @@ struct Badge {
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };
 
+/// A breadcrumb trail; the last item is the current page.
+struct Breadcrumb {
+    struct Item {
+        std::string           text{};
+        std::function<void()> onClick{};
+    };
+
+    Common            common{};
+    std::string       separator{"/"};
+    std::vector<Item> items{};
+
+    [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
+};
+
+/// A text-only link that runs `onClick` when clicked.
+struct Link {
+    Common                common{};
+    std::string           text{};
+    std::function<void()> onClick{};
+
+    [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
+};
+
 /// A single line text field.
 struct Input {
     Common                                  common{};

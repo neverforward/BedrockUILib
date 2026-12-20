@@ -5,6 +5,7 @@
 // for consumers that just want the whole kit.
 
 #include "bul/widget/Badge.h"
+#include "bul/widget/Breadcrumb.h"
 #include "bul/widget/Button.h"
 #include "bul/widget/Checkbox.h"
 #include "bul/widget/Field.h"
@@ -14,6 +15,7 @@
 #include "bul/widget/Image.h"
 #include "bul/widget/Input.h"
 #include "bul/widget/Label.h"
+#include "bul/widget/Link.h"
 #include "bul/widget/RadioGroup.h"
 #include "bul/widget/Router.h"
 #include "bul/widget/ScrollView.h"

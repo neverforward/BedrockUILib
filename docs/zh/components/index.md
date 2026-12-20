@@ -29,3 +29,5 @@
 | [图片](./image.md)         | 游戏资源里的一张图片 | ![图片](/components/image.webp)                     |
 | [自定义控件](./custom-widgets.md) | 继承 Widget 写自己的控件 | /                     |
 | [路由](./router.md)        | 通过 navigate(path, section, query) 切换页面 | /                     |
+| [面包屑](./breadcrumb.md)  | 一串页面名导航 | ![面包屑](/components/breadcrumb.webp) |
+| [链接](./link.md)          | 纯文字链接 | ![链接](/components/link.webp) |

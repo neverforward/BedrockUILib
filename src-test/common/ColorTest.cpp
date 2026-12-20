@@ -31,6 +31,17 @@ TEST(Color, withAlphaReplacesOnlyAlpha) {
     EXPECT_FLOAT_EQ(faded.a, 0.25f);
 }
 
+TEST(Color, scaledAlphaMultipliesTheColoursOwnAlpha) {
+    Rgba const      base  = Rgba::fromArgb(0x80010203u);
+    Rgba const      faded = base.scaledAlpha(0.5f);
+    Rgba const      clear = base.scaledAlpha(0.f);
+    EXPECT_FLOAT_EQ(faded.r, base.r);
+    EXPECT_FLOAT_EQ(faded.g, base.g);
+    EXPECT_FLOAT_EQ(faded.b, base.b);
+    EXPECT_NEAR(faded.a, (0x80 / 255.f) * 0.5f, 1e-6);
+    EXPECT_FLOAT_EQ(clear.a, 0.f);
+}
+
 TEST(Color, extremesAreExact) {
     Rgba const black = Rgba::fromRgb(0x000000u);
     Rgba const white = Rgba::fromRgb(0xFFFFFFu);

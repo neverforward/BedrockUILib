@@ -67,6 +67,17 @@ under `### Changed`.
   content overflows that axis. Bars are plain 2-unit rectangles on a subtle track
   and take room from the content on their axis; the layout re-measures until the
   bars settle. 6 tests for horizontal scrolling (295 total).
+- `Breadcrumb`: a trail of page names separated by a divider; the last item is
+  the current page (muted, never clickable) and earlier items with a click
+  handler are links (accent colour, hover highlight). `separator(...)` changes
+  the divider, `onItemClick(index, fn)` attaches a handler, and it joins
+  `spec::Breadcrumb` plus the builder's `ui.breadcrumb({...}, configure)`. A
+  Breadcrumb page in the demo shows it.
+- 6 tests for the breadcrumb (301 total).
+- `Link`: a text-only link with an underline and a click handler; joins
+  `spec::Link` and the builder's `ui.link(text, onClick, configure)`. A Link page
+  in the demo shows it.
+- 6 tests for the link and the alpha helper (307 total).
 
 ### Fixed
 
@@ -77,6 +88,9 @@ under `### Changed`.
   stale-pointer check now counts both parent links and the `children()` view, so a
   container that exposes only one of them keeps its widgets in the tree. 4 tests
   for `containsWidget` (289 total).
+- `fill` now multiplies the colour's own alpha by the `alpha` argument in the game
+  canvas instead of replacing it, so translucent fills (the Breadcrumb hover
+  highlight, the scrollbar track) draw at the intended opacity.
 
 ## [26.60.2] - 2026-12-19
 

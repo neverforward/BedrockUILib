@@ -63,7 +63,9 @@ enum class Page : std::size_t {
     Slider   = 16,
     Image    = 17,
     Custom   = 18,
-    Router   = 19
+    Router   = 19,
+    Breadcrumb = 20,
+    Link     = 21
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -249,6 +251,8 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Image", Page::Image);
     entry("Custom", Page::Custom);
     entry("Router", Page::Router);
+    entry("Breadcrumb", Page::Breadcrumb);
+    entry("Link", Page::Link);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1562,6 +1566,87 @@ std::string ensureLocalDemoImage() {
     return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
 }
 
+// --------------------------------------------------------------------- link page
+
+[[nodiscard]] std::unique_ptr<Widget> linkPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto status = std::make_unique<Label>("clicked: (none)");
+    status->muted();
+    Label* const statusLabel = status.get();
+
+    body->add(caption("a text-only link: accent colour, underline, runs its handler on click"));
+    {
+        auto links = row(10.f);
+        links->add(std::make_unique<Link>("Open settings", [statusLabel] {
+            statusLabel->text("clicked: Open settings");
+        }));
+        links->add(std::make_unique<Link>("Documentation", [statusLabel] {
+            statusLabel->text("clicked: Documentation");
+        }));
+        body->add(std::move(links));
+    }
+    body->add(std::move(status));
+
+    body->add(caption("without a handler it is just accent text"));
+    {
+        auto plain = std::make_unique<Link>("Not clickable");
+        body->add(std::move(plain));
+    }
+
+    body->add(caption("from the spec builder"));
+    {
+        spec::Builder ui;
+        ui.link("Reset password", [statusLabel] { statusLabel->text("clicked: Reset password"); });
+        body->add(ui.build());
+    }
+
+    return page("Link", "A text-only link with an underline and a click handler.", std::move(body), back);
+}
+
+// ---------------------------------------------------------------- breadcrumb page
+
+[[nodiscard]] std::unique_ptr<Widget> breadcrumbPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto status = std::make_unique<Label>("navigated to: (none)");
+    status->muted();
+    Label* const statusLabel = status.get();
+
+    body->add(caption("click a link; the last item is the current page and stays muted"));
+    {
+        auto trail = std::make_unique<Breadcrumb>();
+        trail->item("Home", [statusLabel] { statusLabel->text("navigated to: Home"); });
+        trail->item("Library", [statusLabel] { statusLabel->text("navigated to: Library"); });
+        trail->item("Components", [statusLabel] { statusLabel->text("navigated to: Components"); });
+        trail->item("Breadcrumb");
+        body->add(std::move(trail));
+        body->add(std::move(status));
+    }
+
+    body->add(caption("a custom separator"));
+    {
+        auto arrow = std::make_unique<Breadcrumb>();
+        arrow->separator(">");
+        arrow->item("Root", [] {});
+        arrow->item("Users", [] {});
+        arrow->item("Profile");
+        body->add(std::move(arrow));
+    }
+
+    body->add(caption("from the spec builder"));
+    {
+        spec::Builder ui;
+        ui.breadcrumb({"Dashboard", "Settings", "Audio"}, [](Breadcrumb& trail) {
+            trail.onItemClick(0, [] {});
+            trail.onItemClick(1, [] {});
+        });
+        body->add(ui.build());
+    }
+
+    return page("Breadcrumb", "A trail of page names; the last item is the current page.", std::move(body), back);
+}
+
 // -------------------------------------------------------------------- router page
 
 [[nodiscard]] std::unique_ptr<Widget> routerDemoPage(std::function<void()> back) {
@@ -1657,6 +1742,8 @@ std::string ensureLocalDemoImage() {
     view->add(imagePage(back));
     view->add(customPage(back));
     view->add(routerDemoPage(back));
+    view->add(breadcrumbPage(back));
+    view->add(linkPage(back));
     return router;
 }
 

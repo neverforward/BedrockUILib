@@ -36,6 +36,10 @@ struct Rgba {
 
     [[nodiscard]] constexpr Rgba withAlpha(float alpha) const noexcept { return {r, g, b, alpha}; }
 
+    /// The colour with its alpha multiplied by `factor`, for an opacity drawn on
+    /// top of the colour's own alpha.
+    [[nodiscard]] constexpr Rgba scaledAlpha(float factor) const noexcept { return {r, g, b, a * factor}; }
+
     friend constexpr bool operator==(Rgba const&, Rgba const&) = default;
 };
 
