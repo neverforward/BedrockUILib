@@ -86,6 +86,13 @@ under `### Changed`.
 - 4 tests for Composite and 1 for editing a Breadcrumb from a link handler
   (312 total).
 
+### Changed
+
+- Frame rate: text widths are cached across frames instead of asking the
+  engine's font metrics again each time, rounded corners draw with far fewer
+  fills (small radii use one or two arc steps), and measure/layout resolve the
+  stylesheet once per widget.
+
 ### Fixed
 
 - `setTheme` is per module now: each module has its own theme, and a window paints

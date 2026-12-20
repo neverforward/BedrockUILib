@@ -3,7 +3,9 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdint>
+#include <cstring>
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -318,7 +320,44 @@ Rect Painter::screen() const {
 }
 
 float Painter::textWidth(std::string_view text, float scale) const {
-    return static_cast<float>(mContext.getLineLength(mFont, std::string{text}, scale, false));
+    if (text.empty()) {
+        return 0.f;
+    }
+    // Text widths are asked for again and again every frame (measure, layout and
+    // paint all reach for them), while the engine's getLineLength walks the font
+    // metrics each time. Remember the answers across frames; the default font
+    // and the scale are the whole key.
+    auto makeKey = [scale](std::string_view value) {
+        std::string key;
+        key.resize(sizeof(float) + value.size());
+        std::memcpy(key.data(), &scale, sizeof(float));
+        if (!value.empty()) {
+            std::memcpy(key.data() + sizeof(float), value.data(), value.size());
+        }
+        return key;
+    };
+    auto& cache = []() -> std::unordered_map<std::string, float>& {
+        static auto* map = new std::unordered_map<std::string, float>();
+        return *map;
+    }();
+    auto& mutex = []() -> std::mutex& {
+        static std::mutex lock;
+        return lock;
+    }();
+    std::string key = makeKey(text);
+    {
+        std::lock_guard guard{mutex};
+        if (auto const it = cache.find(key); it != cache.end()) {
+            return it->second;
+        }
+    }
+    float const width = static_cast<float>(mContext.getLineLength(mFont, std::string{text}, scale, false));
+    std::lock_guard guard{mutex};
+    if (cache.size() >= 8192u) {
+        cache.clear();
+    }
+    cache.emplace(std::move(key), width);
+    return width;
 }
 
 float Painter::lineHeight(float scale) const { return kLineHeight * scale; }

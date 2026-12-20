@@ -176,9 +176,11 @@ Widget& Widget::maxSize(float width, float height) noexcept {
 
 Size Widget::measure(float availableWidth, Theme const& theme, Canvas const& canvas) const {
     // Resolve here so a style that changes a size (padding, font-size) also
-    // changes the widget's measured size, not just its painting.
-    Theme const resolved = resolvedTheme(theme);
+    // changes the widget's measured size, not just its painting. The style is
+    // resolved once and applied to the theme directly, so a frame does not walk
+    // the sheet twice for every widget.
     Style const style    = resolvedStyle();
+    Theme const resolved = style.empty() ? theme : applyStyle(theme, style);
     float const baseFont = resolved.fontSize * resolved.fontScale;
     mEffectiveMargin     = style.margin ? style.margin->resolve(baseFont) : mMargin;
 
@@ -218,9 +220,9 @@ Size Widget::measure(float availableWidth, Theme const& theme, Canvas const& can
 }
 
 void Widget::layout(Rect const& outer, Theme const& theme, Canvas const&) {
-    Theme const resolved = resolvedTheme(theme);
-    mBounds              = contentRect(outer);
     Style const style    = resolvedStyle();
+    Theme const resolved = style.empty() ? theme : applyStyle(theme, style);
+    mBounds              = contentRect(outer);
     float const baseFont = resolved.fontSize * resolved.fontScale;
     if (style.width) {
         mBounds.width = style.width->resolve(baseFont);
