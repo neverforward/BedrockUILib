@@ -46,7 +46,9 @@ extern bool                             leaveAsked;
 extern int                              retiredFrames;
 extern bool                             loggedWindow;
 extern bool                             loggedPushResult;
-extern Theme                            theme;
+/// The module (HMODULE as an opaque pointer) that opened the current window; the
+/// window paints with that module's theme. Null when no window is open.
+extern void* windowOwner;
 extern Widget*                          hovered;
 /// Widget that captured the pointer (a drag in progress), or nullptr.
 extern Widget* captured;
@@ -62,6 +64,18 @@ extern bool keyboardOwned;
 /// The ScreenView of the pass currently rendering our placeholder, set by the
 /// `UIScene::$render` hook. Thread-local because UI rendering is per thread.
 [[nodiscard]] ::ScreenView*& ourView();
+
+/// The module that contains `address`, or nullptr. Used to attribute a theme to
+/// the module that called `setTheme` / `showModal`.
+[[nodiscard]] void* moduleOfAddress(void const* address);
+
+/// The theme stored for a module, or `Theme::neutral()` when it never set one.
+/// Every module has its own theme, so one mod's `setTheme` cannot recolour
+/// another mod's window. The caller must hold `mutex`.
+[[nodiscard]] Theme themeOfModule(void* module);
+
+/// Stores `theme` for a module. The caller must hold `mutex`.
+void setThemeOfModule(void* module, Theme theme);
 
 [[nodiscard]] ll::io::Logger&                            log();
 [[nodiscard]] Bedrock::NotNullNonOwnerPtr<::ISceneStack> sceneStack(::IClientInstance& client);

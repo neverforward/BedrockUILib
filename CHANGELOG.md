@@ -50,6 +50,12 @@ under `### Changed`.
   controls. The Custom page in the demo shows a Button subclass.
 - 6 tests for the registry and 3 for widget inheritance (272 total).
 
+### Fixed
+
+- `setTheme` is per module now: each module has its own theme, and a window paints
+  with the theme of the module that opened it, so one mod changing its theme no
+  longer recolours another mod's window.
+
 ## [26.60.2] - 2026-12-19
 
 ### Added

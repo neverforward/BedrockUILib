@@ -25,7 +25,7 @@ bool                             leaveAsked{};
 int                              retiredFrames{};
 bool                             loggedWindow{};
 bool                             loggedPushResult{};
-Theme                            theme = Theme::neutral();
+void*                            windowOwner{};
 Widget*                          hovered{};
 Widget*                          captured{};
 Widget*                          focused{};

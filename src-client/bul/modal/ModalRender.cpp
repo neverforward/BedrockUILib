@@ -20,6 +20,9 @@ namespace bul::detail {
 namespace {
 
 void drawModal(MinecraftUIRenderContext& context) {
+    // A window paints with the theme of the module that opened it, so another
+    // module changing its own theme does not recolour this window.
+    Theme const     theme   = themeOfModule(windowOwner);
     gfx::GameCanvas canvas{context};
     Rect const      screen = canvas.screen();
     canvas.fill(screen, Rgba{0.f, 0.f, 0.f, 1.f}, theme.scrim);

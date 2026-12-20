@@ -26,6 +26,7 @@ void finishCloseLocked(char const* reason) {
     }
     visible       = false;
     state         = Modality::Closed;
+    windowOwner   = nullptr;
     popIssued     = false;
     popRetries    = 0;
     leaveAsked    = false;

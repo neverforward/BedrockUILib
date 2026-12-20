@@ -31,9 +31,13 @@ bool BUL_API editWindow(std::function<void(Widget&)> body);
 /// The read-only counterpart of `editWindow`.
 bool BUL_API queryWindow(std::function<void(Widget const&)> body);
 
-/// Replaces the visual tokens used by the modal host. Values are placeholders
-/// until the consumer sets its own.
-void BUL_API                setTheme(Theme theme);
+/// Replaces the visual tokens used by the modal host. Every module has its own
+/// theme: the call changes the theme of the calling module only, and a window
+/// paints with the theme of the module that opened it. A module that never calls
+/// this uses `Theme::neutral()`.
+void BUL_API setTheme(Theme theme);
+
+/// The theme of the calling module (its neutral default until it sets one).
 [[nodiscard]] Theme BUL_API theme();
 
 } // namespace bul
