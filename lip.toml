@@ -5,7 +5,7 @@ version = "26.60.2"
 [info]
 name = "BedrockUILib"
 description = "Client-only library that lets other client mods build native screens, panels and HUD elements with the game's own UI stack."
-tags = ["platform:levilamina", "type:library", "ui"]
+tags = ["levilamina", "library", "ui"]
 logo = "https://github.com/neverforward/BedrockUILib/raw/refs/heads/main/assets/icon.png"
 
 [[variants.client]]
