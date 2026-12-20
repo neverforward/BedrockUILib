@@ -308,4 +308,10 @@ protected:
     float mMaxHeight{};
 };
 
+/// Whether `node` is `root` itself or lies below it. Parent links and the
+/// `children()` view both count, so a custom container works when it provides
+/// either of them. The modal host uses this to drop focus, pointer capture and
+/// hover pointers that point into a subtree a page swap destroyed.
+[[nodiscard]] bool BUL_API containsWidget(Widget const& root, Widget const* node);
+
 } // namespace bul

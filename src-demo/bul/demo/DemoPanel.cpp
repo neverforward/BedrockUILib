@@ -62,7 +62,8 @@ enum class Page : std::size_t {
     FormField = 15,
     Slider   = 16,
     Image    = 17,
-    Custom   = 18
+    Custom   = 18,
+    Router   = 19
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -121,13 +122,21 @@ public:
         canvas.fill({box.x, box.y, 3.f, box.height}, theme.accent, 1.f);
     }
 };
-class Router final : public Widget {
+class GalleryRouter final : public Widget {
 public:
-    Router() = default;
+    GalleryRouter() = default;
 
-    Router& add(std::unique_ptr<Widget> page) {
+    GalleryRouter& add(std::unique_ptr<Widget> page) {
+        page->setParent(this);
         mPages.push_back(std::move(page));
         return *this;
+    }
+
+    [[nodiscard]] std::vector<Widget*> children() const override {
+        if (mCurrent < mPages.size()) {
+            return {mPages[mCurrent].get()};
+        }
+        return {};
     }
 
     void show(std::size_t index) noexcept {
@@ -237,6 +246,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Slider", Page::Slider);
     entry("Image", Page::Image);
     entry("Custom", Page::Custom);
+    entry("Router", Page::Router);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1530,10 +1540,77 @@ std::string ensureLocalDemoImage() {
     return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
 }
 
+// -------------------------------------------------------------------- router page
+
+[[nodiscard]] std::unique_ptr<Widget> routerDemoPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto current = std::make_unique<Label>("route: overview");
+    current->muted();
+    Label* const routeLabel = current.get();
+
+    auto router    = std::make_unique<Router>();
+    Router* const nav = router.get();
+
+    body->add(caption("click a link: navigate(path, section, query) selects the page, scrolls to the id and carries data"));
+    {
+        auto links = row(6.f);
+        links->add(std::make_unique<Button>("overview", [nav] { nav->navigate("overview"); }));
+        links->add(std::make_unique<Button>("settings/audio", [nav] { nav->navigate("settings/audio"); }));
+        links->add(std::make_unique<Button>("audio + volume + tab=2", [nav] {
+            nav->navigate("settings/audio", "volume", {{"tab", "2"}});
+        }));
+        links->add(std::make_unique<Button>("missing/path", [nav] { nav->navigate("missing/path"); }));
+        body->add(std::move(links));
+    }
+    body->add(std::move(current));
+
+    router->page("overview", [](Route const& route) {
+        auto page = column(4.f);
+        page->add(std::make_unique<Label>("Overview"));
+        page->add(caption("the path selects this page; query and section ride on the route: " + route.toString()));
+        return page;
+    });
+    router->page("settings/audio", [](Route const& route) {
+        auto scroll = std::make_unique<ScrollView>();
+        scroll->viewport(110.f);
+        auto content = column(6.f);
+        content->add(std::make_unique<Label>("Audio settings"));
+        content->add(caption("tab = " + route.queryValue("tab").value_or("(none)")));
+        for (int i = 0; i < 6; ++i) {
+            content->add(std::make_unique<Label>("Volume line " + std::to_string(i)));
+        }
+        auto section = std::make_unique<Label>("Volume (the #volume section)");
+        section->id("volume");
+        content->add(std::move(section));
+        scroll->content(std::move(content));
+        auto page = column(6.f);
+        page->add(std::move(scroll));
+        page->add(caption("navigating with path settings/audio, section volume and query tab=2 scrolls this list to the Volume line"));
+        return page;
+    });
+    router->fallback([](Route const& route) {
+        auto page = column(4.f);
+        page->add(std::make_unique<Label>("No page for '" + route.path + "'"));
+        page->add(caption("the fallback page handles unknown paths"));
+        return page;
+    });
+    router->onRouteChange([routeLabel](Route const& route) { routeLabel->text("route: " + route.toString()); });
+    router->navigate("overview");
+
+    body->add(std::move(router));
+    return page(
+        "Router",
+        "navigate(path, section, query) switches the page, scrolls to a section and carries query values.",
+        std::move(body),
+        back
+    );
+}
+
 // ------------------------------------------------------------------------- window
 
 [[nodiscard]] std::unique_ptr<Widget> makeDemoWindow() {
-    auto  router   = std::make_unique<Router>();
+    auto  router   = std::make_unique<GalleryRouter>();
     auto* view     = router.get();
     auto  gotoPage = [view](std::size_t index) { view->show(index); };
     auto  back     = [view] { view->show(static_cast<std::size_t>(Page::Home)); };
@@ -1557,6 +1634,7 @@ std::string ensureLocalDemoImage() {
     view->add(sliderPage(back));
     view->add(imagePage(back));
     view->add(customPage(back));
+    view->add(routerDemoPage(back));
     return router;
 }
 

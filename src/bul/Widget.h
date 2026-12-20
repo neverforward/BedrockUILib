@@ -15,6 +15,7 @@
 #include "bul/widget/Input.h"
 #include "bul/widget/Label.h"
 #include "bul/widget/RadioGroup.h"
+#include "bul/widget/Router.h"
 #include "bul/widget/ScrollView.h"
 #include "bul/widget/Select.h"
 #include "bul/widget/Slider.h"

@@ -49,12 +49,28 @@ under `### Changed`.
   `final`. `Checkbox::text()` and `Switch::text()` gain getters like the other
   controls. The Custom page in the demo shows a Button subclass.
 - 6 tests for the registry and 3 for widget inheritance (272 total).
+- `Router`: a container that shows one page at a time, switched with
+  `navigate(path, section, query)` (e.g.
+  `navigate("settings/audio", "volume", {{"tab", "2"}})`) or
+  `navigate(Route const&)`. `Router::page(path, factory)` registers page
+  builders, pages are built and swapped on the next frame (so a click handler
+  can navigate safely), `fallback(factory)` handles unknown paths and
+  `onRouteChange(fn)` reports the new route. A section scrolls the nearest
+  `ScrollView` to the widget with that `id`; the factory receives the route for
+  query values. Paths are compared exactly and nothing is parsed from a route
+  string. A Router page in the demo shows it. The modal host clears focus, hover
+  and pointer capture that pointed into a page destroyed by a swap.
+- 13 tests for routes and the router (285 total).
 
 ### Fixed
 
 - `setTheme` is per module now: each module has its own theme, and a window paints
   with the theme of the module that opened it, so one mod changing its theme no
   longer recolours another mod's window.
+- Hover highlights no longer stick after the pointer leaves: the host's
+  stale-pointer check now counts both parent links and the `children()` view, so a
+  container that exposes only one of them keeps its widgets in the tree. 4 tests
+  for `containsWidget` (289 total).
 
 ## [26.60.2] - 2026-12-19
 

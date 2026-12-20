@@ -28,3 +28,4 @@
 | [Slider](./slider.md)      | Picks a number in a range | ![Slider](/components/slider.webp)          |
 | [Image](./image.md)        | A picture from the game's resources | ![Image](/components/image.webp)             |
 | [Custom widgets](./custom-widgets.md) | Inherit Widget to write your own control | /        |
+| [Router](./router.md)      | Switch pages via navigate(path, section, query) | /        |

@@ -40,6 +40,9 @@ void drawModal(MinecraftUIRenderContext& context) {
     canvas.fill(window, theme.panel, 1.f);
     canvas.outline(window, theme.panelBorder, 1.f);
     root->layout(window.inset(padding, padding), theme, canvas);
+    // The layout may have swapped a Router's page (destroying the old page);
+    // clear pointers into it before hover handling touches them.
+    dropStalePointers();
 
     // Hover comes from the engine pointer state once per frame: that state only
     // updates while the engine still processes mouse input, so it cannot be read
@@ -136,6 +139,9 @@ void renderModalFrame(MinecraftUIRenderContext& context) {
     if (!visible || !root) {
         return;
     }
+    // A page swap in a Router destroys the previous page, so focus, capture and
+    // hover may point into it; clear them before anything reads them.
+    dropStalePointers();
     // The platform keyboard follows the focused text field; without it the
     // engine sends no typed text at all.
     syncTextKeyboard();

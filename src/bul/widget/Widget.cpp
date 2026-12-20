@@ -308,4 +308,33 @@ void Widget::notifyHover(bool hovered) {
     }
 }
 
+bool containsWidget(Widget const& root, Widget const* node) {
+    if (node == nullptr) {
+        return false;
+    }
+    // Parent links first: every widget a container adopted has one, including
+    // containers that do not override children().
+    for (Widget const* current = node; current != nullptr; current = current->parent()) {
+        if (current == &root) {
+            return true;
+        }
+    }
+    // Then the children() view, for a container that exposes its children but
+    // never sets parent links.
+    std::vector<Widget const*> stack{&root};
+    while (!stack.empty()) {
+        Widget const* current = stack.back();
+        stack.pop_back();
+        if (current == node) {
+            return true;
+        }
+        for (Widget* child : current->children()) {
+            if (child != nullptr) {
+                stack.push_back(child);
+            }
+        }
+    }
+    return false;
+}
+
 } // namespace bul

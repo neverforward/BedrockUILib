@@ -36,6 +36,27 @@ namespace {
 thread_local ::ScreenView* gOurView = nullptr;
 }
 
+bool inTree(Widget const* node) {
+    if (root == nullptr) {
+        return false;
+    }
+    return containsWidget(*root, node);
+}
+
+void dropStalePointers() {
+    // A destroyed widget cannot be notified again, so these pointers are just
+    // cleared; the next focus change or frame rebuilds them.
+    if (focused != nullptr && !inTree(focused)) {
+        focused = nullptr;
+    }
+    if (captured != nullptr && !inTree(captured)) {
+        captured = nullptr;
+    }
+    if (hovered != nullptr && !inTree(hovered)) {
+        hovered = nullptr;
+    }
+}
+
 void setFocus(Widget* target) {
     if (focused == target) {
         return;

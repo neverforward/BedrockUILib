@@ -142,6 +142,7 @@ void routeKey(int code) {
         if (state != Modality::Open) {
             return;
         }
+        dropStalePointers();
         target = focused;
     }
     if (!target) {
@@ -282,6 +283,7 @@ void installInput() {
                 if (!root) {
                     return;
                 }
+                dropStalePointers();
                 // An open popup gets the pointer first and claims the whole
                 // screen, so an outside click closes it instead of reaching the
                 // control behind it.

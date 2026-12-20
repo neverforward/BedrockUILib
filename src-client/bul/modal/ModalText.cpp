@@ -34,6 +34,7 @@ void routeTextChar(std::string const& utf8Text) {
         if (state == Modality::Closed) {
             return;
         }
+        dropStalePointers();
         target = focused;
     }
     if (target == nullptr || !target->acceptsTextInput()) {

@@ -77,6 +77,15 @@ extern bool keyboardOwned;
 /// Stores `theme` for a module. The caller must hold `mutex`.
 void setThemeOfModule(void* module, Theme theme);
 
+/// Whether `node` is still part of the open window's widget tree. A page swap in
+/// a `Router` can destroy widgets the host still holds, so the host checks
+/// before touching focus, pointer capture or hover.
+[[nodiscard]] bool inTree(Widget const* node);
+
+/// Clears focus, pointer capture and hover when they point into a subtree the
+/// tree no longer contains. The caller must hold `mutex`.
+void dropStalePointers();
+
 [[nodiscard]] ll::io::Logger&                            log();
 [[nodiscard]] Bedrock::NotNullNonOwnerPtr<::ISceneStack> sceneStack(::IClientInstance& client);
 [[nodiscard]] bool                                       isOurScene(::AbstractScene const* scene);
