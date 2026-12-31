@@ -82,6 +82,11 @@ public:
     Builder& breadcrumb(std::vector<std::string> trail, std::function<void(bul::Breadcrumb&)> configure = {});
     /// A text-only link that runs `onClick` when clicked.
     Builder& link(std::string text, std::function<void()> onClick = {}, std::function<void(bul::Link&)> configure = {});
+    /// A colour picker; `configure` may set size, alpha, format, predefine and events.
+    Builder& colorPicker(
+        Rgba                               value     = Rgba::fromRgb(0x409EFF),
+        std::function<void(bul::ColorPicker&)> configure = {}
+    );
     Builder&
     input(std::string placeholder = {}, std::string value = {}, std::function<void(bul::Input&)> configure = {});
     Builder& checkbox(std::string text, bool checked = false, std::function<void(bul::Checkbox&)> configure = {});

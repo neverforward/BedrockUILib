@@ -85,6 +85,15 @@ under `### Changed`.
   the trail itself, and `Link` gains `size(scale)`.
 - 4 tests for Composite and 1 for editing a Breadcrumb from a link handler
   (312 total).
+- `ColorPicker`: a swatch trigger that opens an overlay panel with a
+  saturation/value square, a hue strip, an optional alpha strip, an editable hex
+  field, predefine swatches and Clear / OK actions. It carries `value`,
+  `clear`, `disabled`, `size` (Medium / Small / Mini), `showAlpha`,
+  `colorFormat` (Hex / Rgb / Hsl / Hsv), `predefine`, `onChange`,
+  `onActiveChange`, `clearText` / `confirmText` and `valueText()`, joins
+  `spec::ColorPicker` and the builder's `ui.colorPicker(value, configure)`. A
+  ColorPicker page in the demo shows it.
+- 10 tests for the color picker (322 total).
 
 ### Changed
 

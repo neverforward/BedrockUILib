@@ -33,6 +33,12 @@ std::unique_ptr<Widget> Breadcrumb::buildContent() const {
 
 std::unique_ptr<Widget> Link::buildContent() const { return std::make_unique<bul::Link>(text, onClick); }
 
+std::unique_ptr<Widget> ColorPicker::buildContent() const {
+    auto widget = std::make_unique<bul::ColorPicker>(value);
+    widget->apply(*this);
+    return widget;
+}
+
 std::unique_ptr<Widget> Input::buildContent() const {
     auto widget = std::make_unique<bul::Input>(value);
     widget->apply(*this);

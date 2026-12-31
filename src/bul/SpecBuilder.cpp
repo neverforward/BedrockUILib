@@ -193,6 +193,15 @@ Builder& Builder::link(
     return *this;
 }
 
+Builder& Builder::colorPicker(Rgba value, std::function<void(bul::ColorPicker&)> configure) {
+    auto widget = std::make_unique<bul::ColorPicker>(value);
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::input(std::string placeholder, std::string value, std::function<void(bul::Input&)> configure) {
     auto widget = std::make_unique<bul::Input>(std::move(value));
     if (!placeholder.empty()) {

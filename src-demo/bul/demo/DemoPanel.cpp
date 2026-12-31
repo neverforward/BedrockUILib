@@ -7,7 +7,10 @@
 
 #include "bul/demo/DemoPanel.h"
 
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -65,7 +68,8 @@ enum class Page : std::size_t {
     Custom   = 18,
     Router   = 19,
     Breadcrumb = 20,
-    Link     = 21
+    Link     = 21,
+    ColorPicker = 22
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -253,6 +257,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Router", Page::Router);
     entry("Breadcrumb", Page::Breadcrumb);
     entry("Link", Page::Link);
+    entry("ColorPicker", Page::ColorPicker);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1566,6 +1571,88 @@ std::string ensureLocalDemoImage() {
     return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
 }
 
+// --------------------------------------------------------------- colorpicker page
+
+[[nodiscard]] std::string hexOf(Rgba color) {
+    char buffer[16]{};
+    std::snprintf(
+        buffer,
+        sizeof(buffer),
+        "#%02X%02X%02X",
+        static_cast<int>(std::lround(std::clamp(color.r, 0.f, 1.f) * 255.f)),
+        static_cast<int>(std::lround(std::clamp(color.g, 0.f, 1.f) * 255.f)),
+        static_cast<int>(std::lround(std::clamp(color.b, 0.f, 1.f) * 255.f))
+    );
+    return buffer;
+}
+
+[[nodiscard]] std::unique_ptr<Widget> colorPickerPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto status = std::make_unique<Label>("value: #409EFF");
+    status->muted();
+    Label* const statusLabel = status.get();
+
+    body->add(caption("click the swatch: drag the square, hue strip and alpha strip, or type a hex value"));
+    {
+        auto samples = row(10.f);
+        auto picker  = std::make_unique<ColorPicker>(Rgba::fromRgb(0x409EFF));
+        picker->onChange([statusLabel](Rgba color) { statusLabel->text("value: " + hexOf(color)); });
+        picker->onActiveChange([statusLabel](Rgba color) { statusLabel->text("active: " + hexOf(color)); });
+        samples->add(std::move(picker));
+
+        auto alpha = std::make_unique<ColorPicker>(Rgba::fromArgb(0x80409EFF));
+        alpha->showAlpha(true);
+        alpha->predefine({
+            Rgba::fromRgb(0x409EFF),
+            Rgba::fromRgb(0x67C23A),
+            Rgba::fromRgb(0xE6A23C),
+            Rgba::fromRgb(0xF56C6C),
+        });
+        alpha->onChange([statusLabel](Rgba color) { statusLabel->text("value: " + hexOf(color)); });
+        samples->add(std::move(alpha));
+
+        auto disabled = std::make_unique<ColorPicker>(Rgba::fromRgb(0x8A8F98));
+        disabled->disabled(true);
+        samples->add(std::move(disabled));
+        body->add(std::move(samples));
+    }
+    body->add(std::move(status));
+
+    body->add(caption("sizes: medium / small / mini"));
+    {
+        auto sizes = row(10.f);
+        auto add   = [&sizes](ColorPicker::Size size) {
+            auto picker = std::make_unique<ColorPicker>(Rgba::fromRgb(0x59A9FF));
+            picker->size(size);
+            sizes->add(std::move(picker));
+        };
+        add(ColorPicker::Size::Medium);
+        add(ColorPicker::Size::Small);
+        add(ColorPicker::Size::Mini);
+        body->add(std::move(sizes));
+    }
+
+    body->add(caption("color-format: valueText() spells the bound colour in rgb / hsl / hsv / hex"));
+    {
+        auto formatted = std::make_unique<ColorPicker>(Rgba::fromRgb(0x409EFF));
+        formatted->colorFormat(ColorPicker::Format::Rgb);
+        formatted->showAlpha(true);
+        ColorPicker* raw = formatted.get();
+        formatted->onChange([raw, statusLabel](Rgba) { statusLabel->text("formatted: " + raw->valueText()); });
+        body->add(std::move(formatted));
+    }
+
+    body->add(caption("from the spec builder"));
+    {
+        spec::Builder ui;
+        ui.colorPicker(Rgba::fromRgb(0xE6A23C), [](ColorPicker& picker) { picker.size(ColorPicker::Size::Small); });
+        body->add(ui.build());
+    }
+
+    return page("ColorPicker", "A swatch that opens a palette, hue and alpha picker.", std::move(body), back);
+}
+
 // --------------------------------------------------------------------- link page
 
 [[nodiscard]] std::unique_ptr<Widget> linkPage(std::function<void()> back) {
@@ -1744,6 +1831,7 @@ std::string ensureLocalDemoImage() {
     view->add(routerDemoPage(back));
     view->add(breadcrumbPage(back));
     view->add(linkPage(back));
+    view->add(colorPickerPage(back));
     return router;
 }
 

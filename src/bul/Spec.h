@@ -190,6 +190,23 @@ struct Link {
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };
 
+/// A colour picker: a trigger swatch that opens a panel for picking a colour.
+struct ColorPicker {
+    Common                       common{};
+    Rgba                         value{Rgba::fromRgb(0x409EFF)};
+    bool                         disabled{};
+    bul::ColorPicker::Size       size{bul::ColorPicker::Size::Medium};
+    bool                         showAlpha{};
+    bul::ColorPicker::Format     colorFormat{bul::ColorPicker::Format::Hex};
+    std::vector<Rgba>            predefine{};
+    std::optional<std::string>   clearText{};
+    std::optional<std::string>   confirmText{};
+    std::function<void(Rgba)>    onChange{};
+    std::function<void(Rgba)>    onActiveChange{};
+
+    [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
+};
+
 /// A single line text field.
 struct Input {
     Common                                  common{};

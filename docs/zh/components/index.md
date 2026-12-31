@@ -31,3 +31,4 @@
 | [路由](./router.md)        | 通过 navigate(path, section, query) 切换页面 | /                     |
 | [面包屑](./breadcrumb.md)  | 一串页面名导航 | ![面包屑](/components/breadcrumb.webp) |
 | [链接](./link.md)          | 纯文字链接 | ![链接](/components/link.webp) |
+| [颜色选择器](./color-picker.md) | 从面板里选一个颜色 | ![颜色选择器](/components/color_picker.webp) |
