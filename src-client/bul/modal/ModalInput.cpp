@@ -217,7 +217,13 @@ void syncTextKeyboard() {
         }
         return;
     }
-    Rect const bounds = target->bounds();
+    Rect bounds = target->bounds();
+    if (messageBox && target == messageBox.get()) {
+        Rect const input = messageBox->inputRect();
+        if (input.width > 0.f && input.height > 0.f) {
+            bounds = input;
+        }
+    }
     bool const enabled =
         keyboard.tryEnableKeyboard(std::string{}, 128, true, false, false, ::Vec2{bounds.x, bounds.y}, bounds.height);
     if (!enabled) {
@@ -244,6 +250,19 @@ void installInput() {
         }
         event.cancel();
         if (!event.isDown()) {
+            return;
+        }
+        bool boxOpen = false;
+        {
+            std::lock_guard lock{mutex};
+            boxOpen = messageBox != nullptr;
+        }
+        if (boxOpen) {
+            // The message box owns the keyboard: Escape asks it to close, Enter
+            // confirms and the other keys edit its input. Tab is swallowed.
+            if (event.keyCode() != kTabKey) {
+                routeKey(event.keyCode());
+            }
             return;
         }
         if (event.keyCode() == kEscapeKey) {
@@ -280,39 +299,50 @@ void installInput() {
             bool        click = false;
             {
                 std::lock_guard lock{mutex};
-                if (!root) {
+                if (!root && !messageBox) {
                     return;
                 }
                 dropStalePointers();
-                // An open popup gets the pointer first and claims the whole
-                // screen, so an outside click closes it instead of reaching the
-                // control behind it.
-                std::vector<Widget*> overlays;
-                root->collectOverlays(overlays);
-                Widget* claimed = nullptr;
-                for (auto it = overlays.rbegin(); it != overlays.rend(); ++it) {
-                    if ((claimed = (*it)->overlayHitTest(point)) != nullptr) {
-                        break;
+                if (messageBox) {
+                    if (isWheel) {
+                        return; // the box does not scroll; the wheel is swallowed
                     }
-                }
-                hit = claimed != nullptr ? claimed : root->hitTest(point);
-                if (isWheel && root) {
-                    // The wheel's `data` is a Windows wheel delta: one notch is
-                    // +/-120. Turn it into notches (a touchpad sends fractions)
-                    // and negate it, so a positive delta scrolls towards the end.
-                    // Shift+wheel scrolls sideways (wheelX).
-                    constexpr float kWheelDelta = 120.f;
-                    float const     delta       = -static_cast<float>(event.buttonData()) / kWheelDelta;
-                    bool const      consumed    = isDown(VK_SHIFT) ? root->wheelX(point, delta) : root->wheel(point, delta);
-                    log().debug(
-                        "bul: wheel at ({:.0f}, {:.0f}) data {} delta {:.2f} consumed {}",
-                        point.x,
-                        point.y,
-                        static_cast<int>(event.buttonData()),
-                        delta,
-                        consumed
-                    );
-                    return;
+                    hit = messageBox->hitTest(point);
+                    if (!hit) {
+                        return;
+                    }
+                } else {
+                    // An open popup gets the pointer first and claims the whole
+                    // screen, so an outside click closes it instead of reaching the
+                    // control behind it.
+                    std::vector<Widget*> overlays;
+                    root->collectOverlays(overlays);
+                    Widget* claimed = nullptr;
+                    for (auto it = overlays.rbegin(); it != overlays.rend(); ++it) {
+                        if ((claimed = (*it)->overlayHitTest(point)) != nullptr) {
+                            break;
+                        }
+                    }
+                    hit = claimed != nullptr ? claimed : root->hitTest(point);
+                    if (isWheel) {
+                        // The wheel's `data` is a Windows wheel delta: one notch is
+                        // +/-120. Turn it into notches (a touchpad sends fractions)
+                        // and negate it, so a positive delta scrolls towards the end.
+                        // Shift+wheel scrolls sideways (wheelX).
+                        constexpr float kWheelDelta = 120.f;
+                        float const     delta       = -static_cast<float>(event.buttonData()) / kWheelDelta;
+                        bool const      consumed =
+                            isDown(VK_SHIFT) ? root->wheelX(point, delta) : root->wheel(point, delta);
+                        log().debug(
+                            "bul: wheel at ({:.0f}, {:.0f}) data {} delta {:.2f} consumed {}",
+                            point.x,
+                            point.y,
+                            static_cast<int>(event.buttonData()),
+                            delta,
+                            consumed
+                        );
+                        return;
+                    }
                 }
                 bool const pressed =
                     event.actionButtonId() == MouseAction::ActionLeft && event.buttonData() == MouseAction::DataDown;

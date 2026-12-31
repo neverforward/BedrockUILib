@@ -24,6 +24,7 @@
 #include "ll/api/event/input/KeyInputEvent.h"
 #include "ll/api/i18n/I18n.h"
 
+#include "bul/MessageBox.h"
 #include "bul/Modal.h"
 #include "bul/Spec.h"
 #include "bul/SpecBuilder.h"
@@ -69,7 +70,8 @@ enum class Page : std::size_t {
     Router   = 19,
     Breadcrumb = 20,
     Link     = 21,
-    ColorPicker = 22
+    ColorPicker = 22,
+    MessageBox  = 23
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -258,6 +260,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Breadcrumb", Page::Breadcrumb);
     entry("Link", Page::Link);
     entry("ColorPicker", Page::ColorPicker);
+    entry("MessageBox", Page::MessageBox);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1571,6 +1574,100 @@ std::string ensureLocalDemoImage() {
     return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
 }
 
+// --------------------------------------------------------------- message box page
+
+[[nodiscard]] std::unique_ptr<Widget> messageBoxPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto status = std::make_unique<Label>("last action: (none)");
+    status->muted();
+    Label* const statusLabel = status.get();
+
+    auto report = [statusLabel](char const* kind, MessageBoxAction action, std::string const& input) {
+        char const* name = action == MessageBoxAction::Confirm  ? "confirm"
+                         : action == MessageBoxAction::Cancel   ? "cancel"
+                                                                 : "close";
+        std::string text = std::string{kind} + ": " + name;
+        if (!input.empty()) {
+            text += " (input: " + input + ")";
+        }
+        statusLabel->text(std::move(text));
+    };
+
+    auto add = [&body](std::string text, std::function<void()> onClick, Button::Type type) {
+        auto button = std::make_unique<Button>(std::move(text), std::move(onClick));
+        button->type(type);
+        body->add(std::move(button));
+    };
+
+    body->add(caption("a message box opens above the window, blocks input to it and reports the action"));
+    add(
+        "Alert",
+        [report] {
+            MessageBoxOptions options;
+            options.title    = "Notice";
+            options.message  = "This is an alert message.";
+            options.type     = MessageBoxType::Info;
+            options.callback = [report](MessageBoxAction action, std::string const& input) {
+                report("alert", action, input);
+            };
+            alert(std::move(options));
+        },
+        Button::Type::Default
+    );
+    add(
+        "Confirm",
+        [report] {
+            MessageBoxOptions options;
+            options.title             = "Confirm";
+            options.message           = "Delete the file? This action cannot be undone.";
+            options.type              = MessageBoxType::Warning;
+            options.cancelButtonText  = "Cancel";
+            options.confirmButtonText = "Delete";
+            options.callback          = [report](MessageBoxAction action, std::string const& input) {
+                report("confirm", action, input);
+            };
+            confirm(std::move(options));
+        },
+        Button::Type::Secondary
+    );
+    add(
+        "Prompt",
+        [report] {
+            MessageBoxOptions options;
+            options.title             = "Email";
+            options.message           = "Enter your email address";
+            options.showInput         = true;
+            options.inputPlaceholder  = "you@example.com";
+            options.inputValidator    = [](std::string const& value) { return value.find('@') != std::string::npos; };
+            options.inputErrorMessage = "That is not an email address";
+            options.callback          = [report](MessageBoxAction action, std::string const& input) {
+                report("prompt", action, input);
+            };
+            prompt(std::move(options));
+        },
+        Button::Type::Secondary
+    );
+    add(
+        "Error dialog",
+        [report] {
+            MessageBoxOptions options;
+            options.title    = "Delete failed";
+            options.message  = "The file is read-only and could not be removed.";
+            options.type     = MessageBoxType::Error;
+            options.callback = [report](MessageBoxAction action, std::string const& input) {
+                report("error", action, input);
+            };
+            alert(std::move(options));
+        },
+        Button::Type::Secondary
+    );
+
+    body->add(std::move(status));
+    body->add(caption("alert has only OK; confirm adds Cancel; prompt adds a validated input field"));
+    return page("MessageBox", "Alert, confirm and prompt dialogs above the window.", std::move(body), back);
+}
+
 // --------------------------------------------------------------- colorpicker page
 
 [[nodiscard]] std::string hexOf(Rgba color) {
@@ -1832,6 +1929,7 @@ std::string ensureLocalDemoImage() {
     view->add(breadcrumbPage(back));
     view->add(linkPage(back));
     view->add(colorPickerPage(back));
+    view->add(messageBoxPage(back));
     return router;
 }
 

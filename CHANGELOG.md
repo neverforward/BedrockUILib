@@ -94,6 +94,14 @@ under `### Changed`.
   `spec::ColorPicker` and the builder's `ui.colorPicker(value, configure)`. A
   ColorPicker page in the demo shows it.
 - 10 tests for the color picker (322 total).
+- `MessageBox`: alert / confirm / prompt dialogs above the current window, with
+  a title, wrapped message, icon type, close button, optional input with live
+  validation, centered layout, and `callback` / `beforeClose` actions
+  (`Confirm` / `Cancel` / `Close`). `showMessageBox`, `alert`, `confirm`,
+  `prompt`, `messageBoxVisible` and `closeMessageBox` drive it; the modal host
+  paints the box above everything and blocks the window underneath until it
+  closes. A MessageBox page in the demo shows it.
+- 10 tests for the message box (333 total).
 
 ### Changed
 

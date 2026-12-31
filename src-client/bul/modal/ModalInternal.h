@@ -15,6 +15,7 @@
 
 #include "bul/Theme.h"
 #include "bul/Widget.h"
+#include "bul/widget/MessageBox.h"
 
 #include "ll/api/io/Logger.h"
 #include "ll/api/service/TargetedBedrock.h"
@@ -54,6 +55,22 @@ extern Widget*                          hovered;
 extern Widget* captured;
 /// Widget that owns the keyboard, or nullptr. Guarded by `mutex`.
 extern Widget* focused;
+
+/// The message box layer, painted above the window and claiming all input while
+/// open, or nullptr. Guarded by `mutex`. It is not part of the window's tree.
+extern std::unique_ptr<MessageBox> messageBox;
+/// The widget that had focus when the message box opened; focus is restored to it
+/// (when it is still in the tree) after the box closes.
+extern Widget* messageBoxFocus;
+
+/// Opens the host with `windowRoot` (which may be null when only a message box
+/// is shown) for `owner`'s theme. Used by `showModal` and `showMessageBox`.
+bool openWindow(std::unique_ptr<Widget> windowRoot, void* owner);
+
+/// Drains a pending message box action: runs its `beforeClose`, closes the layer
+/// and restores focus, then runs `callback` outside the lock. Called by the
+/// render thread before drawing.
+void processMessageBox();
 
 /// Whether this host currently owns the platform keyboard. Guarded by `mutex`.
 /// The engine only delivers typed text (and drives the IME) to a screen that

@@ -35,6 +35,8 @@ void finishCloseLocked(char const* reason) {
     setFocus(nullptr);
     hovered  = nullptr;
     captured = nullptr;
+    messageBox.reset();
+    messageBoxFocus = nullptr;
     pendingEdits.clear(); // edits of a closed window must not touch the old tree
     log().info("bul: modal closed ({})", reason);
 }

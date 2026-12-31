@@ -820,7 +820,7 @@ bool ColorPicker::key(KeyStroke const& stroke) {
         return true;
     case Key::Enter:
         if (mEditing) {
-            parseEditText();
+            (void)parseEditText();
             return true;
         }
         commit();

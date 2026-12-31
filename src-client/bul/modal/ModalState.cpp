@@ -29,6 +29,8 @@ void*                            windowOwner{};
 Widget*                          hovered{};
 Widget*                          captured{};
 Widget*                          focused{};
+std::unique_ptr<MessageBox>      messageBox;
+Widget*                          messageBoxFocus{};
 bool                             keyboardOwned{};
 std::vector<EditAction>          pendingEdits;
 
@@ -37,6 +39,9 @@ thread_local ::ScreenView* gOurView = nullptr;
 }
 
 bool inTree(Widget const* node) {
+    if (messageBox != nullptr && node == messageBox.get()) {
+        return true;
+    }
     if (root == nullptr) {
         return false;
     }

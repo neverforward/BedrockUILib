@@ -32,3 +32,4 @@
 | [面包屑](./breadcrumb.md)  | 一串页面名导航 | ![面包屑](/components/breadcrumb.webp) |
 | [链接](./link.md)          | 纯文字链接 | ![链接](/components/link.webp) |
 | [颜色选择器](./color-picker.md) | 从面板里选一个颜色 | ![颜色选择器](/components/color_picker.webp) |
+| [消息框](./message-box.md) | 警告、确认和输入对话框 | ![消息框](/components/message_box.webp) |

@@ -32,3 +32,4 @@
 | [Breadcrumb](./breadcrumb.md) | A trail of page names | ![Breadcrumb](/components/breadcrumb.webp) |
 | [Link](./link.md)          | A text-only link | ![Link](/components/link.webp) |
 | [ColorPicker](./color-picker.md) | Pick a colour from a panel | ![ColorPicker](/components/color_picker.webp) |
+| [MessageBox](./message-box.md) | Alert, confirm and prompt dialogs | ![MessageBox](/components/message_box.webp) |
