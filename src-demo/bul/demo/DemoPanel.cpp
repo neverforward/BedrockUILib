@@ -71,7 +71,8 @@ enum class Page : std::size_t {
     Breadcrumb = 20,
     Link     = 21,
     ColorPicker = 22,
-    MessageBox  = 23
+    MessageBox  = 23,
+    NavMenu     = 24
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -261,6 +262,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("Link", Page::Link);
     entry("ColorPicker", Page::ColorPicker);
     entry("MessageBox", Page::MessageBox);
+    entry("NavMenu", Page::NavMenu);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1574,6 +1576,124 @@ std::string ensureLocalDemoImage() {
     return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
 }
 
+// ------------------------------------------------------------------- navmenu page
+
+[[nodiscard]] std::unique_ptr<Widget> navMenuPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto status = std::make_unique<Label>("last event: (none)");
+    status->muted();
+    Label* const statusLabel = status.get();
+
+    auto report = [statusLabel](char const* kind, std::string const& index, std::vector<std::string> const& path) {
+        std::string trail;
+        for (std::size_t i = 0; i < path.size(); ++i) {
+            trail += (i == 0 ? "" : " / ") + path[i];
+        }
+        std::string text = std::string{kind} + ": " + index;
+        if (!trail.empty()) {
+            text += " [" + trail + "]";
+        }
+        statusLabel->text(std::move(text));
+    };
+    auto leaf = [](std::string index, std::string title, bool disabled = false) {
+        NavMenuItem item;
+        item.index    = std::move(index);
+        item.title    = std::move(title);
+        item.disabled = disabled;
+        return item;
+    };
+
+    body->add(caption("horizontal: hover opens a submenu, moving over a nested submenu opens the next popup"));
+    {
+        auto menu = std::make_unique<NavMenu>();
+        menu->mode(NavMenu::Mode::Horizontal);
+        menu->trigger(NavMenu::Trigger::Hover);
+        menu->active("home");
+
+        NavMenuItem work;
+        work.index = "work";
+        work.title = "My work";
+        NavMenuItem more;
+        more.index    = "more";
+        more.title    = "More";
+        more.children = {leaf("more-1", "Option A"), leaf("more-2", "Option B")};
+        work.children = {leaf("work-1", "Option 1"), leaf("work-2", "Option 2"), more};
+
+        menu->item("home", "Processing");
+        menu->item(work);
+        menu->item("messages", "Messages", {}, true);
+        menu->item("orders", "Orders");
+        menu->onSelect([report](std::string const& index, std::vector<std::string> const& path) {
+            report("select", index, path);
+        });
+        menu->onOpen([report](std::string const& index, std::vector<std::string> const& path) {
+            report("open", index, path);
+        });
+        menu->onClose([report](std::string const& index, std::vector<std::string> const& path) {
+            report("close", index, path);
+        });
+        body->add(std::move(menu));
+    }
+
+    body->add(caption("vertical: submenus expand inline, groups have a non-selectable heading"));
+    {
+        auto columns = row(16.f);
+
+        auto vertical = std::make_unique<NavMenu>();
+        vertical->mode(NavMenu::Mode::Vertical);
+        vertical->active("dash");
+        vertical->item("dash", "Dashboard", "D");
+        NavMenuItem settings;
+        settings.index = "settings";
+        settings.title = "Settings";
+        settings.icon  = "S";
+        NavMenuItem advanced;
+        advanced.index    = "advanced";
+        advanced.title    = "Advanced";
+        advanced.children = {leaf("flags", "Feature flags"), leaf("logs", "Logs")};
+        settings.children = {leaf("profile", "Profile"), advanced};
+        vertical->item(settings);
+        NavMenuItem more;
+        more.title    = "More";
+        more.children = {leaf("about", "About"), leaf("archived", "Archived", true)};
+        vertical->item(more);
+        vertical->onSelect([report](std::string const& index, std::vector<std::string> const& path) {
+            report("select", index, path);
+        });
+        vertical->onOpen([report](std::string const& index, std::vector<std::string> const& path) {
+            report("open", index, path);
+        });
+        vertical->onClose([report](std::string const& index, std::vector<std::string> const& path) {
+            report("close", index, path);
+        });
+        columns->add(std::move(vertical));
+
+        auto collapsed = std::make_unique<NavMenu>();
+        collapsed->mode(NavMenu::Mode::Vertical);
+        collapsed->collapse(true);
+        collapsed->active("dash");
+        collapsed->item("dash", "Dashboard", "D");
+        NavMenuItem settings2;
+        settings2.index    = "settings";
+        settings2.title    = "Settings";
+        settings2.icon     = "S";
+        settings2.children = {leaf("profile", "Profile"), leaf("choices", "Choices")};
+        collapsed->item(settings2);
+        collapsed->item("archive", "Archive", "A");
+        collapsed->onSelect([report](std::string const& index, std::vector<std::string> const& path) {
+            report("select", index, path);
+        });
+        columns->add(std::move(collapsed));
+
+        body->add(std::move(columns));
+    }
+
+    body->add(std::move(status));
+    body->add(caption("collapsed: click a submenu's glyph to open its popup; click outside to close"));
+    return page("NavMenu", "Vertical and horizontal navigation menus with groups and submenus.", std::move(body), back);
+}
+
 // --------------------------------------------------------------- message box page
 
 [[nodiscard]] std::unique_ptr<Widget> messageBoxPage(std::function<void()> back) {
@@ -1930,6 +2050,7 @@ std::string ensureLocalDemoImage() {
     view->add(linkPage(back));
     view->add(colorPickerPage(back));
     view->add(messageBoxPage(back));
+    view->add(navMenuPage(back));
     return router;
 }
 

@@ -102,9 +102,19 @@ under `### Changed`.
   paints the box above everything and blocks the window underneath until it
   closes. A MessageBox page in the demo shows it.
 - 10 tests for the message box (333 total).
+- `NavMenu`: vertical lists and horizontal bars of items, groups and submenus.
+  Vertical menus expand submenus inline; horizontal and collapsed vertical
+  menus open submenus as overlay popups (hover or click trigger, nested popups),
+  with `collapse`, background / text / active colours, `active`, `opened`,
+  `uniqueOpened`, router mode, `open` / `close`, and `onSelect` / `onOpen` /
+  `onClose` events. Joins `spec::NavMenu` and the builder's `ui.navMenu`.
+- 12 tests for the navigation menu (345 total).
 
 ### Changed
 
+- `NavMenu`: hover popups now wait `hideDelay` (0.3 s by default) before closing,
+  so the pointer can cross the gap between an item and its popup or nested
+  submenu; `hideDelay(0)` closes at once.
 - Frame rate: text widths are cached across frames instead of asking the
   engine's font metrics again each time, rounded corners draw with far fewer
   fills (small radii use one or two arc steps), and measure/layout resolve the

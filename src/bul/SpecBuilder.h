@@ -87,6 +87,8 @@ public:
         Rgba                               value     = Rgba::fromRgb(0x409EFF),
         std::function<void(bul::ColorPicker&)> configure = {}
     );
+    /// A navigation menu; `configure` adds items and may set mode, collapse and events.
+    Builder& navMenu(std::function<void(bul::NavMenu&)> configure = {});
     Builder&
     input(std::string placeholder = {}, std::string value = {}, std::function<void(bul::Input&)> configure = {});
     Builder& checkbox(std::string text, bool checked = false, std::function<void(bul::Checkbox&)> configure = {});

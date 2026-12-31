@@ -207,6 +207,30 @@ struct ColorPicker {
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };
 
+/// A navigation menu: a vertical list or a horizontal bar, with groups and
+/// submenus.
+struct NavMenu {
+    Common                       common{};
+    bul::NavMenu::Mode           mode{bul::NavMenu::Mode::Vertical};
+    bool                         collapse{};
+    std::optional<Rgba>          background{};
+    std::optional<Rgba>          textColor{};
+    std::optional<Rgba>          activeTextColor{};
+    std::string                  active{};
+    std::vector<std::string>     opened{};
+    bool                         uniqueOpened{};
+    bul::NavMenu::Trigger        trigger{bul::NavMenu::Trigger::Hover};
+    float                        hideDelay{0.3f};
+    bool                         router{};
+    bool                         collapseTransition{true};
+    std::vector<bul::NavMenuItem> items{};
+    bul::NavMenu::Event          onSelect{};
+    bul::NavMenu::Event          onOpen{};
+    bul::NavMenu::Event          onClose{};
+
+    [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
+};
+
 /// A single line text field.
 struct Input {
     Common                                  common{};

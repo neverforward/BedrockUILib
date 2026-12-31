@@ -33,3 +33,4 @@
 | [Link](./link.md)          | A text-only link | ![Link](/components/link.webp) |
 | [ColorPicker](./color-picker.md) | Pick a colour from a panel | ![ColorPicker](/components/color_picker.webp) |
 | [MessageBox](./message-box.md) | Alert, confirm and prompt dialogs | ![MessageBox](/components/message_box.webp) |
+| [NavMenu](./nav-menu.md) | Vertical and horizontal navigation menus | ![NavMenu](/components/nav_menu.webp) |

@@ -39,6 +39,12 @@ std::unique_ptr<Widget> ColorPicker::buildContent() const {
     return widget;
 }
 
+std::unique_ptr<Widget> NavMenu::buildContent() const {
+    auto widget = std::make_unique<bul::NavMenu>();
+    widget->apply(*this);
+    return widget;
+}
+
 std::unique_ptr<Widget> Input::buildContent() const {
     auto widget = std::make_unique<bul::Input>(value);
     widget->apply(*this);
