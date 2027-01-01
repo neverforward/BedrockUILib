@@ -20,6 +20,7 @@
 #include "bul/widget/Link.h"
 #include "bul/widget/MessageBox.h"
 #include "bul/widget/NavMenu.h"
+#include "bul/widget/Tooltip.h"
 #include "bul/widget/RadioGroup.h"
 #include "bul/widget/Router.h"
 #include "bul/widget/ScrollView.h"

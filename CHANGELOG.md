@@ -109,6 +109,12 @@ under `### Changed`.
   `uniqueOpened`, router mode, `open` / `close`, and `onSelect` / `onOpen` /
   `onClose` events. Joins `spec::NavMenu` and the builder's `ui.navMenu`.
 - 12 tests for the navigation menu (345 total).
+- `Tooltip`: a text bubble beside a control on hover, wrapping one trigger and
+  forwarding pointer, keyboard and text input to it. Twelve placements with an
+  arrow, `Dark` / `Light` effects, `offset`, `showArrow`, `openDelay`,
+  `hideAfter`, `enterable`, `manual`, `disabled`, `visible` / `show` / `hide`,
+  and a builder `ui.tooltip(triggerText, content, configure)`.
+- 13 tests for the tooltip (359 total).
 
 ### Changed
 

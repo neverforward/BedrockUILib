@@ -72,7 +72,8 @@ enum class Page : std::size_t {
     Link     = 21,
     ColorPicker = 22,
     MessageBox  = 23,
-    NavMenu     = 24
+    NavMenu     = 24,
+    Tooltip     = 25
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -263,6 +264,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     entry("ColorPicker", Page::ColorPicker);
     entry("MessageBox", Page::MessageBox);
     entry("NavMenu", Page::NavMenu);
+    entry("Tooltip", Page::Tooltip);
     entry("Spec", Page::Spec);
     entry("Style", Page::Style);
     entry("Grid", Page::Grid);
@@ -1576,6 +1578,109 @@ std::string ensureLocalDemoImage() {
     return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
 }
 
+// ------------------------------------------------------------------- tooltip page
+
+[[nodiscard]] std::unique_ptr<Widget> tooltipPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto wrap = [](std::string label, std::string tipText, Tooltip::Placement placement,
+                   std::function<void(Tooltip&)> configure = {}) {
+        auto tip = std::make_unique<Tooltip>(
+            std::make_unique<Button>(std::move(label), [] {})
+        );
+        tip->content(std::move(tipText));
+        tip->placement(placement);
+        if (configure) {
+            configure(*tip);
+        }
+        return tip;
+    };
+
+    body->add(caption("placements: the bubble sits beside the control and the arrow points at it"));
+    {
+        auto placements = row(8.f);
+        placements->add(wrap("Top left", "Top Left tooltip text", Tooltip::Placement::TopStart));
+        placements->add(wrap("Top", "Top tooltip text", Tooltip::Placement::Top));
+        placements->add(wrap("Top right", "Top Right tooltip text", Tooltip::Placement::TopEnd));
+        placements->add(wrap("Bottom left", "Bottom Left tooltip text", Tooltip::Placement::BottomStart));
+        body->add(std::move(placements));
+    }
+    {
+        auto placements = row(8.f);
+        placements->add(wrap("Bottom", "Bottom tooltip text", Tooltip::Placement::Bottom));
+        placements->add(wrap("Bottom right", "Bottom Right tooltip text", Tooltip::Placement::BottomEnd));
+        placements->add(wrap("Left", "Left tooltip text", Tooltip::Placement::Left));
+        placements->add(wrap("Right", "Right tooltip text", Tooltip::Placement::Right));
+        body->add(std::move(placements));
+    }
+    {
+        auto placements = row(8.f);
+        placements->add(wrap("Left start", "Left Start tooltip text", Tooltip::Placement::LeftStart));
+        placements->add(wrap("Left end", "Left End tooltip text", Tooltip::Placement::LeftEnd));
+        placements->add(wrap("Right start", "Right Start tooltip text", Tooltip::Placement::RightStart));
+        placements->add(wrap("Right end", "Right End tooltip text", Tooltip::Placement::RightEnd));
+        body->add(std::move(placements));
+    }
+
+    body->add(caption("effects: dark (default) and light"));
+    {
+        auto effects = row(8.f);
+        effects->add(wrap("Dark", "Dark tooltip", Tooltip::Placement::Top));
+        effects->add(wrap("Light", "Light tooltip", Tooltip::Placement::Top, [](Tooltip& tip) {
+            tip.effect(Tooltip::Effect::Light);
+        }));
+        body->add(std::move(effects));
+    }
+
+    body->add(caption("delays, arrow and offset"));
+    {
+        auto options = row(8.f);
+        options->add(wrap("openDelay 0.3s", "Shown after 0.3 seconds", Tooltip::Placement::Top, [](Tooltip& tip) {
+            tip.openDelay(0.3f);
+        }));
+        options->add(wrap("hideAfter 1.5s", "Hides itself after 1.5 seconds", Tooltip::Placement::Top, [](Tooltip& tip) {
+            tip.hideAfter(1.5f);
+        }));
+        options->add(wrap("No arrow", "No arrow on this bubble", Tooltip::Placement::Top, [](Tooltip& tip) {
+            tip.showArrow(false);
+        }));
+        options->add(wrap("Offset 8", "Offset bubble", Tooltip::Placement::Top, [](Tooltip& tip) {
+            tip.offset(8.f);
+        }));
+        body->add(std::move(options));
+    }
+
+    body->add(caption("manual: hover does nothing; the buttons control visible()"));
+    {
+        auto manual = std::make_unique<Tooltip>(std::make_unique<Label>("Manual target"));
+        manual->content("Shown by the buttons below");
+        manual->placement(Tooltip::Placement::Top);
+        manual->manual(true);
+        Tooltip* raw = manual.get();
+        body->add(std::move(manual));
+
+        auto controls = row(8.f);
+        controls->add(std::make_unique<Button>("Show tooltip", [raw] { raw->visible(true); }));
+        controls->add(std::make_unique<Button>("Hide tooltip", [raw] { raw->hide(); }));
+        auto disabled = wrap("Disabled", "Never shows", Tooltip::Placement::Top, [](Tooltip& tip) {
+            tip.disabled(true);
+        });
+        controls->add(std::move(disabled));
+        body->add(std::move(controls));
+    }
+
+    body->add(caption("wrapping a control keeps its input: type in the field below"));
+    {
+        auto input = std::make_unique<Tooltip>(std::make_unique<Input>("type here"));
+        input->content("The input still receives clicks and typing through the wrapper");
+        input->placement(Tooltip::Placement::Top);
+        input->openDelay(0.2f);
+        body->add(std::move(input));
+    }
+
+    return page("Tooltip", "A text bubble shown beside a control on hover.", std::move(body), back);
+}
+
 // ------------------------------------------------------------------- navmenu page
 
 [[nodiscard]] std::unique_ptr<Widget> navMenuPage(std::function<void()> back) {
@@ -2051,6 +2156,7 @@ std::string ensureLocalDemoImage() {
     view->add(colorPickerPage(back));
     view->add(messageBoxPage(back));
     view->add(navMenuPage(back));
+    view->add(tooltipPage(back));
     return router;
 }
 

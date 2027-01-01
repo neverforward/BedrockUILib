@@ -211,6 +211,21 @@ Builder& Builder::navMenu(std::function<void(bul::NavMenu&)> configure) {
     return *this;
 }
 
+Builder& Builder::tooltip(
+    std::string                        triggerText,
+    std::string                        content,
+    std::function<void(bul::Tooltip&)> configure
+) {
+    auto trigger = std::make_unique<bul::Label>(std::move(triggerText));
+    auto widget  = std::make_unique<bul::Tooltip>(std::move(trigger));
+    widget->content(std::move(content));
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::input(std::string placeholder, std::string value, std::function<void(bul::Input&)> configure) {
     auto widget = std::make_unique<bul::Input>(std::move(value));
     if (!placeholder.empty()) {

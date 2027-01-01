@@ -89,6 +89,13 @@ public:
     );
     /// A navigation menu; `configure` adds items and may set mode, collapse and events.
     Builder& navMenu(std::function<void(bul::NavMenu&)> configure = {});
+    /// A label wrapped in a tooltip showing `content` on hover; `configure` may
+    /// set placement, effect, delays and the rest of the tooltip options.
+    Builder& tooltip(
+        std::string                        triggerText,
+        std::string                        content,
+        std::function<void(bul::Tooltip&)> configure = {}
+    );
     Builder&
     input(std::string placeholder = {}, std::string value = {}, std::function<void(bul::Input&)> configure = {});
     Builder& checkbox(std::string text, bool checked = false, std::function<void(bul::Checkbox&)> configure = {});

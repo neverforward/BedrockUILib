@@ -34,3 +34,4 @@
 | [颜色选择器](./color-picker.md) | 从面板里选一个颜色 | ![颜色选择器](/components/color_picker.webp) |
 | [消息框](./message-box.md) | 警告、确认和输入对话框 | ![消息框](/components/message_box.webp) |
 | [导航菜单](./nav-menu.md) | 纵向和横向导航菜单 | ![导航菜单](/components/nav_menu.webp) |
+| [文字提示](./tooltip.md) | 悬停在控件旁显示的文字气泡 | ![文字提示](/components/tooltip.webp) |
