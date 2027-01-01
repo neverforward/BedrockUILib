@@ -31,6 +31,16 @@ jobs:
       - run: |
           xmake f -a x64 -m release -p windows -v --target_type=client -y
 
+      # The link rule needs prelink.exe and bedrock_runtime_data, which are tool
+      # packages under LeviLamina's bedrockdata dependency. When the cached
+      # package set predates an upstream tool bump (or its copy is incomplete),
+      # xmake does not install the new tool by itself and the link fails. Install
+      # the pinned pair explicitly.
+      - name: Ensure link tools
+        shell: pwsh
+        run: |
+          xmake require -y "prelink v0.8.9" "bedrockdata v26.60.5-client.22"
+
       - run: |
           xmake -v -y
 

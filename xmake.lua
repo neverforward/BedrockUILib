@@ -29,8 +29,17 @@ set_version(bul_project_version)
 
 -- The client targets LeviLamina 26.60.x (Bedrock 1.26.60.x). Pinned to an exact
 -- version on purpose: xmake builds LeviLamina from its git source, so a wildcard
--- makes it clone the newest patch from GitHub on every fresh machine.
-add_requires("levilamina 26.60.*", {configs = {target_type = "client"}})
+-- makes it clone the newest patch from GitHub on every fresh machine. The patch
+-- also picks the bedrockdata/prelink tool versions the link step expects.
+add_requires("levilamina 26.60.14", {configs = {target_type = "client"}})
+
+-- The link rule needs prelink.exe and bedrock_runtime_data, which are
+-- transitive dependencies of LeviLamina. Naming them directly as well makes
+-- xmake install them even when a stale package cache already holds the
+-- LeviLamina package from an older dependency mapping; keep their versions in
+-- step with the pinned LeviLamina version above.
+add_requires("bedrockdata v26.60.5-client.22")
+add_requires("prelink v0.8.9")
 
 add_requires("levibuildscript")
 

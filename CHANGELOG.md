@@ -138,6 +138,11 @@ under `### Changed`.
 
 ### Fixed
 
+- CI: the build and release workflows install the pinned `prelink` and
+  `bedrockdata` tool packages explicitly, so the link step still finds
+  `prelink.exe` when the restored xmake package cache predates an upstream tool
+  bump. LeviLamina is pinned to `26.60.14` in `xmake.lua` so the matching tool
+  versions are fixed.
 - `setTheme` is per module now: each module has its own theme, and a window paints
   with the theme of the module that opened it, so one mod changing its theme no
   longer recolours another mod's window.
