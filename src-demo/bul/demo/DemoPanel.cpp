@@ -73,7 +73,8 @@ enum class Page : std::size_t {
     ColorPicker = 22,
     MessageBox  = 23,
     NavMenu     = 24,
-    Tooltip     = 25
+    Tooltip     = 25,
+    Tabs        = 26
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -288,6 +289,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
             {"NavMenu",    Page::NavMenu   },
             {"MessageBox", Page::MessageBox},
             {"Tooltip",    Page::Tooltip   },
+            {"Tabs",       Page::Tabs      },
     }
     );
     section(
@@ -1624,6 +1626,76 @@ std::string ensureLocalDemoImage() {
     );
 }
 
+// --------------------------------------------------------------------- tabs page
+
+[[nodiscard]] std::unique_ptr<Widget> tabsPage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto status = std::make_unique<Label>("last event: (none)");
+    status->muted();
+    Label* const statusLabel = status.get();
+
+    auto paneText = [](std::string text) { return std::make_unique<Label>(std::move(text), 0.9f); };
+
+    body->add(caption("plain, top: click a tab or use the arrow keys while the strip has focus"));
+    {
+        auto tabs = std::make_unique<Tabs>();
+        tabs->pane("user", "User", paneText("User settings and profile."));
+        tabs->pane("config", "Config", paneText("General configuration."));
+        tabs->pane("role", "Role", paneText("Roles and permissions."));
+        tabs->pane("task", "Task", paneText("Background tasks."));
+        tabs->onTabClick([statusLabel](std::string const& name) { statusLabel->text("tab-click: " + name); });
+        tabs->onTabChange([statusLabel](std::string const& name) { statusLabel->text("tab-change: " + name); });
+        body->add(std::move(tabs));
+    }
+
+    body->add(caption("card, editable: add with +, close with x"));
+    {
+        auto tabs = std::make_unique<Tabs>();
+        tabs->type(Tabs::Type::Card);
+        tabs->editable(true);
+        tabs->pane("tab1", "Tab 1", paneText("First tab content."));
+        tabs->pane("tab2", "Tab 2", paneText("Second tab content."));
+        tabs->onTabAdd([statusLabel](std::string const& name) { statusLabel->text("tab-add: " + name); });
+        tabs->onTabRemove([statusLabel](std::string const& name) { statusLabel->text("tab-remove: " + name); });
+        tabs->onEdit([statusLabel](std::string const& name, Tabs::Edit edit) {
+            statusLabel->text(std::string{edit == Tabs::Edit::Add ? "edit(add): " : "edit(remove): "} + name);
+        });
+        body->add(std::move(tabs));
+    }
+
+    body->add(caption("vertical tabs on the left; one tab is disabled"));
+    {
+        auto tabs = std::make_unique<Tabs>();
+        tabs->tabPosition(Tabs::Position::Left);
+        tabs->pane("user", "User", paneText("The left strip stacks tabs and marks the active one with a bar."));
+        tabs->pane("config", "Config", paneText("Disabled tabs ignore clicks and arrow keys skip them."), true);
+        tabs->pane("role", "Role", paneText("Third pane."));
+        tabs->pane("task", "Task", paneText("Fourth pane."));
+        body->add(std::move(tabs));
+    }
+
+    body->add(caption("stretched card tabs on the bottom, and a border-card"));
+    {
+        auto stretched = std::make_unique<Tabs>();
+        stretched->type(Tabs::Type::Card);
+        stretched->tabPosition(Tabs::Position::Bottom);
+        stretched->stretch(true);
+        stretched->pane("left", "Left", paneText("Stretched to half of the header each."));
+        stretched->pane("right", "Right", paneText("Second stretched tab."));
+        body->add(std::move(stretched));
+
+        auto border = std::make_unique<Tabs>();
+        border->type(Tabs::Type::BorderCard);
+        border->pane("overview", "Overview", paneText("Border-card style: a framed bar above the pane."));
+        border->pane("details", "Details", paneText("Second border-card pane."));
+        body->add(std::move(border));
+    }
+
+    body->add(std::move(status));
+    return page("Tabs", "Tabbed panes: plain, card and border-card, on any side.", std::move(body), back);
+}
+
 // ------------------------------------------------------------------- tooltip page
 
 [[nodiscard]] std::unique_ptr<Widget> tooltipPage(std::function<void()> back) {
@@ -2212,6 +2284,7 @@ std::string ensureLocalDemoImage() {
     view->add(messageBoxPage(back));
     view->add(navMenuPage(back));
     view->add(tooltipPage(back));
+    view->add(tabsPage(back));
     return router;
 }
 

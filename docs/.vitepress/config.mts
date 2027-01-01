@@ -77,6 +77,7 @@ export default defineConfig({
               { text: 'NavMenu', link: '/components/nav-menu' },
               { text: 'MessageBox', link: '/components/message-box' },
               { text: 'Tooltip', link: '/components/tooltip' },
+          { text: 'Tabs', link: '/components/tabs' },
             ],
           },
           {
@@ -165,6 +166,7 @@ export default defineConfig({
                   { text: '导航菜单', link: '/zh/components/nav-menu' },
                   { text: '消息框', link: '/zh/components/message-box' },
                   { text: '文字提示', link: '/zh/components/tooltip' },
+              { text: '标签页', link: '/zh/components/tabs' },
                 ],
               },
               {

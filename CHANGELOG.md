@@ -115,6 +115,14 @@ under `### Changed`.
   `hideAfter`, `enterable`, `manual`, `disabled`, `visible` / `show` / `hide`,
   and a builder `ui.tooltip(triggerText, content, configure)`.
 - 13 tests for the tooltip (359 total).
+- `Tabs`: a tabbed container with `Default`, `Card` and `BorderCard` styles on
+  any side (`Top` / `Right` / `Bottom` / `Left`), `stretch`, closeable tabs
+  (`closable`, per-pane `closable`), addable / `editable` tabs with the auto
+  `New Tab` pane, `defaultValue`, `beforeLeave`, `tabindex`, keyboard
+  navigation, and `onTabClick` / `onTabChange` / `onTabRemove` / `onTabAdd` /
+  `onEdit` events. Only the active pane is live; lazy panes build their content
+  on first activation. Joins the builder's `ui.tabs(configure)`.
+- 13 tests for the tabs (373 total).
 
 ### Changed
 

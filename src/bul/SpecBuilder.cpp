@@ -207,6 +207,15 @@ Builder& Builder::navMenu(std::function<void(bul::NavMenu&)> configure) {
     return *this;
 }
 
+Builder& Builder::tabs(std::function<void(bul::Tabs&)> configure) {
+    auto widget = std::make_unique<bul::Tabs>();
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::tooltip(std::string triggerText, std::string content, std::function<void(bul::Tooltip&)> configure) {
     auto trigger = std::make_unique<bul::Label>(std::move(triggerText));
     auto widget  = std::make_unique<bul::Tooltip>(std::move(trigger));

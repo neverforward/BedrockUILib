@@ -31,6 +31,7 @@
 | [NavMenu](./nav-menu.md)   | Vertical and horizontal navigation menus | ![NavMenu](/components/nav_menu.webp) |
 | [MessageBox](./message-box.md) | Alert, confirm and prompt dialogs | ![MessageBox](/components/message_box.webp) |
 | [Tooltip](./tooltip.md)    | A text bubble shown beside a control on hover | ![Tooltip](/components/tooltip.webp) |
+| [Tabs](./tabs.md) | Tabbed panes with plain, card and border-card styles | ![Tabs](/components/tabs.webp) |
 
 ## Layout & reference
 

@@ -29,5 +29,6 @@
 #include "bul/widget/Stack.h"
 #include "bul/widget/Switch.h"
 #include "bul/widget/Table.h"
+#include "bul/widget/Tabs.h"
 #include "bul/widget/Tooltip.h"
 #include "bul/widget/Widget.h"

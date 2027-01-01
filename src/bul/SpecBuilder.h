@@ -86,6 +86,8 @@ public:
     Builder& colorPicker(Rgba value = Rgba::fromRgb(0x409EFF), std::function<void(bul::ColorPicker&)> configure = {});
     /// A navigation menu; `configure` adds items and may set mode, collapse and events.
     Builder& navMenu(std::function<void(bul::NavMenu&)> configure = {});
+    /// A tabbed container; `configure` adds panes and sets type, position and events.
+    Builder& tabs(std::function<void(bul::Tabs&)> configure = {});
     /// A label wrapped in a tooltip showing `content` on hover; `configure` may
     /// set placement, effect, delays and the rest of the tooltip options.
     Builder& tooltip(std::string triggerText, std::string content, std::function<void(bul::Tooltip&)> configure = {});

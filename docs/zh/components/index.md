@@ -31,6 +31,7 @@
 | [导航菜单](./nav-menu.md)  | 纵向和横向导航菜单 | ![导航菜单](/components/nav_menu.webp)  |
 | [消息框](./message-box.md) | 警告、确认和输入对话框 | ![消息框](/components/message_box.webp) |
 | [文字提示](./tooltip.md)   | 悬停在控件旁显示的文字气泡 | ![文字提示](/components/tooltip.webp) |
+| [标签页](./tabs.md) | 可切换面板的标签页，支持普通/卡片/带边框卡片风格 | ![标签页](/components/tabs.webp) |
 
 ## 布局与参考
 
