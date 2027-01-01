@@ -10,11 +10,11 @@ namespace bul {
 
 namespace {
 
-constexpr float kPadX        = 8.f;
-constexpr float kPadY        = 6.f;
-constexpr float kGap         = 6.f;
-constexpr float kArrowDepth  = 5.f;
-constexpr float kArrowWidth  = 7.f;
+constexpr float kPadX         = 8.f;
+constexpr float kPadY         = 6.f;
+constexpr float kGap          = 6.f;
+constexpr float kArrowDepth   = 5.f;
+constexpr float kArrowWidth   = 7.f;
 constexpr float kMaxTextWidth = 200.f;
 
 [[nodiscard]] std::size_t nextCodePoint(std::string_view text, std::size_t index) noexcept {
@@ -167,7 +167,8 @@ void fillArrow(Canvas& canvas, Rect const& rect, bool down, bool up, bool right,
 Tooltip::Tooltip(std::unique_ptr<Widget> trigger) : Composite(std::move(trigger)) {}
 
 Tooltip::Tooltip(std::string text, std::unique_ptr<Widget> trigger)
-    : Composite(std::move(trigger)), mText(std::move(text)) {}
+: Composite(std::move(trigger)),
+  mText(std::move(text)) {}
 
 Tooltip& Tooltip::content(std::string text) {
     mText = std::move(text);
@@ -285,8 +286,8 @@ void Tooltip::layout(Rect const& outer, Theme const& theme, Canvas const& canvas
 
 void Tooltip::updateBubble(Theme const& theme, Canvas const& canvas) {
     mTextLines.clear();
-    mBubble = {};
-    mArrow  = {};
+    mBubble     = {};
+    mArrow      = {};
     mLineHeight = canvas.lineHeight(theme.fontScale);
     if (mText.empty()) {
         return;
@@ -304,10 +305,10 @@ void Tooltip::updateBubble(Theme const& theme, Canvas const& canvas) {
     float const width  = contentWidth + 2.f * kPadX;
     float const height = static_cast<float>(mTextLines.size()) * mLineHeight + 2.f * kPadY;
 
-    Rect const anchor = Composite::content() != nullptr ? Composite::content()->bounds() : mBounds;
-    float const gap   = kGap + mOffset;
-    float       x     = 0.f;
-    float       y     = 0.f;
+    Rect const  anchor = Composite::content() != nullptr ? Composite::content()->bounds() : mBounds;
+    float const gap    = kGap + mOffset;
+    float       x      = 0.f;
+    float       y      = 0.f;
     if (isTopFamily(mPlacement) || isBottomFamily(mPlacement)) {
         y = isTopFamily(mPlacement) ? anchor.y - gap - height : anchor.bottom() + gap;
         if (mPlacement == Placement::Top || mPlacement == Placement::Bottom) {
@@ -430,7 +431,7 @@ void Tooltip::setHovered(bool hovered) {
 }
 
 void Tooltip::setPointer(Point point) {
-    mPointer = point;
+    mPointer             = point;
     bool const overChild = mBounds.contains(point);
     if (Composite::content() != nullptr) {
         if (overChild != mChildHovered) {
@@ -499,7 +500,9 @@ void Tooltip::activateAt(Point point) {
     }
 }
 
-bool Tooltip::focusable() const noexcept { return Composite::content() != nullptr && Composite::content()->focusable(); }
+bool Tooltip::focusable() const noexcept {
+    return Composite::content() != nullptr && Composite::content()->focusable();
+}
 
 void Tooltip::setFocused(bool focused) {
     if (Composite::content() != nullptr) {
@@ -507,7 +510,9 @@ void Tooltip::setFocused(bool focused) {
     }
 }
 
-bool Tooltip::acceptsTextInput() const noexcept { return Composite::content() != nullptr && Composite::content()->acceptsTextInput(); }
+bool Tooltip::acceptsTextInput() const noexcept {
+    return Composite::content() != nullptr && Composite::content()->acceptsTextInput();
+}
 
 void Tooltip::textInput(std::string_view text) {
     if (Composite::content() != nullptr) {
@@ -515,8 +520,12 @@ void Tooltip::textInput(std::string_view text) {
     }
 }
 
-bool Tooltip::key(KeyStroke const& stroke) { return Composite::content() != nullptr && Composite::content()->key(stroke); }
+bool Tooltip::key(KeyStroke const& stroke) {
+    return Composite::content() != nullptr && Composite::content()->key(stroke);
+}
 
-bool Tooltip::interactive() const noexcept { return Composite::content() != nullptr && Composite::content()->interactive(); }
+bool Tooltip::interactive() const noexcept {
+    return Composite::content() != nullptr && Composite::content()->interactive();
+}
 
 } // namespace bul

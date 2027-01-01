@@ -4,6 +4,7 @@
 // file pair per component; this header keeps `#include "bul/Widget.h"` working
 // for consumers that just want the whole kit.
 
+#include "bul/WidgetRegistry.h"
 #include "bul/widget/Badge.h"
 #include "bul/widget/Breadcrumb.h"
 #include "bul/widget/Button.h"
@@ -20,7 +21,6 @@
 #include "bul/widget/Link.h"
 #include "bul/widget/MessageBox.h"
 #include "bul/widget/NavMenu.h"
-#include "bul/widget/Tooltip.h"
 #include "bul/widget/RadioGroup.h"
 #include "bul/widget/Router.h"
 #include "bul/widget/ScrollView.h"
@@ -29,5 +29,5 @@
 #include "bul/widget/Stack.h"
 #include "bul/widget/Switch.h"
 #include "bul/widget/Table.h"
+#include "bul/widget/Tooltip.h"
 #include "bul/widget/Widget.h"
-#include "bul/WidgetRegistry.h"

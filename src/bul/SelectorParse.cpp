@@ -250,8 +250,8 @@ std::optional<Combinator> readCombinator(Cursor& cursor) noexcept {
 
 /// One selector: compounds separated by whitespace or an explicit combinator.
 std::optional<Selector> parseOneSelector(std::string_view text) {
-    Cursor    cursor{text};
-    Selector  selector;
+    Cursor     cursor{text};
+    Selector   selector;
     Combinator next = Combinator::Descendant;
 
     cursor.skipSpace();

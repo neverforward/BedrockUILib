@@ -62,8 +62,14 @@ public:
         mInner.outline(rect, color, thickness);
     }
 
-    void text(std::string_view text, Point topLeft, float boxWidth, Rgba color, float size, Align align = Align::Left)
-        override {
+    void text(
+        std::string_view text,
+        Point            topLeft,
+        float            boxWidth,
+        Rgba             color,
+        float            size,
+        Align            align = Align::Left
+    ) override {
         mInner.text(format::apply(text, mBold, mItalic, mObfuscated), topLeft, boxWidth, color, size, align);
     }
 

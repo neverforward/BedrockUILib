@@ -84,10 +84,10 @@ private:
     [[nodiscard]] float contentAreaWidth() const noexcept;
     [[nodiscard]] float contentAreaHeight() const noexcept;
     /// The vertical bar lane.
-    [[nodiscard]] Rect barRect() const noexcept;
+    [[nodiscard]] Rect          barRect() const noexcept;
     [[nodiscard]] layout::Thumb barThumb() const noexcept;
     /// The horizontal bar lane.
-    [[nodiscard]] Rect horizontalBarRect() const noexcept;
+    [[nodiscard]] Rect          horizontalBarRect() const noexcept;
     [[nodiscard]] layout::Thumb horizontalBarThumb() const noexcept;
     /// Maps the pointer to an offset while a bar is dragged.
     void applyDrag(Point point);

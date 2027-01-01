@@ -20,19 +20,19 @@ public:
     explicit Composite(std::unique_ptr<Widget> content);
 
     /// Replaces the widget tree this control is made of; nullptr clears it.
-    Composite& content(std::unique_ptr<Widget> child);
+    Composite&            content(std::unique_ptr<Widget> child);
     [[nodiscard]] Widget* content() const noexcept { return mContent.get(); }
 
     [[nodiscard]] std::vector<Widget*> children() const override;
-    [[nodiscard]] Size measureContent(float availableWidth, Theme const&, Canvas const&) const override;
-    void               layout(Rect const& outer, Theme const&, Canvas const&) override;
-    void               paintContent(Canvas&, Theme const&) const override;
-    [[nodiscard]] Widget* hitTest(Point point) override;
-    void               setControlState(ControlState const& state) override;
-    void               collectFocusables(std::vector<Widget*>& out) override;
-    void               collectOverlays(std::vector<Widget*>& out) override;
-    [[nodiscard]] bool wheel(Point point, float delta) override;
-    [[nodiscard]] bool wheelX(Point point, float delta) override;
+    [[nodiscard]] Size                 measureContent(float availableWidth, Theme const&, Canvas const&) const override;
+    void                               layout(Rect const& outer, Theme const&, Canvas const&) override;
+    void                               paintContent(Canvas&, Theme const&) const override;
+    [[nodiscard]] Widget*              hitTest(Point point) override;
+    void                               setControlState(ControlState const& state) override;
+    void                               collectFocusables(std::vector<Widget*>& out) override;
+    void                               collectOverlays(std::vector<Widget*>& out) override;
+    [[nodiscard]] bool                 wheel(Point point, float delta) override;
+    [[nodiscard]] bool                 wheelX(Point point, float delta) override;
 
 private:
     std::unique_ptr<Widget> mContent{};

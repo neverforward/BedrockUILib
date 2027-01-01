@@ -53,19 +53,16 @@ Size Stack::measureContent(float availableWidth, Theme const& theme, Canvas cons
         }
     }
     if (mDirection == Direction::Vertical) {
-        return {
-            cross + padding.horizontal() + mMargin.horizontal(),
-            main + padding.vertical() + mMargin.vertical()
-        };
+        return {cross + padding.horizontal() + mMargin.horizontal(), main + padding.vertical() + mMargin.vertical()};
     }
     return {main + padding.horizontal() + mMargin.horizontal(), cross + padding.vertical() + mMargin.vertical()};
 }
 
 void Stack::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) {
-    Theme const  resolved = resolvedTheme(theme);
-    mBounds               = contentRect(outer);
-    Insets const padding  = resolved.padding.value_or(Insets{});
-    float const  gap      = mGap >= 0.f ? mGap : resolved.gap;
+    Theme const resolved = resolvedTheme(theme);
+    mBounds              = contentRect(outer);
+    Insets const padding = resolved.padding.value_or(Insets{});
+    float const  gap     = mGap >= 0.f ? mGap : resolved.gap;
     if (mEntries.empty()) {
         return;
     }
@@ -83,10 +80,9 @@ void Stack::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) 
     std::vector<layout::Item> items;
     items.reserve(shown.size());
     for (Entry const* entry : shown) {
-        items.push_back(layout::Item{
-            entry->child->measure(mBounds.width - padding.horizontal(), resolved, canvas),
-            entry->stretch
-        });
+        items.push_back(
+            layout::Item{entry->child->measure(mBounds.width - padding.horizontal(), resolved, canvas), entry->stretch}
+        );
     }
 
     // A column stretches its children across the width (the usual full-width

@@ -39,7 +39,7 @@ public:
 
     /// Clears the bound colour (it becomes transparent black) and fires
     /// `onChange` unless disabled.
-    ColorPicker& clear();
+    ColorPicker&       clear();
     [[nodiscard]] bool empty() const noexcept { return mEmpty; }
 
     ColorPicker&       disabled(bool value);
@@ -80,22 +80,22 @@ public:
     ColorPicker& apply(spec::ColorPicker const& node);
 
     [[nodiscard]] bul::Size measureContent(float availableWidth, Theme const&, Canvas const&) const override;
-    void               layout(Rect const& outer, Theme const&, Canvas const&) override;
-    void               paintContent(Canvas&, Theme const&) const override;
-    void               setHovered(bool hovered) override { mHovered = hovered; }
-    void               setPointer(Point point) override { mPointer = point; }
-    void               activate() override;
-    void               activateAt(Point point) override;
-    [[nodiscard]] bool interactive() const noexcept override { return !disabled(); }
-    [[nodiscard]] bool focusable() const noexcept override { return !disabled(); }
-    void               setFocused(bool focused) override { mFocused = focused; }
-    [[nodiscard]] bool acceptsTextInput() const noexcept override { return mOpen && mEditing; }
-    void               textInput(std::string_view text) override;
-    bool               key(KeyStroke const& stroke) override;
-    [[nodiscard]] bool press(Point point) override;
-    void               drag(Point point) override;
-    void               release() override;
-    void               setControlState(ControlState const& state) override { mState = state; }
+    void                    layout(Rect const& outer, Theme const&, Canvas const&) override;
+    void                    paintContent(Canvas&, Theme const&) const override;
+    void                    setHovered(bool hovered) override { mHovered = hovered; }
+    void                    setPointer(Point point) override { mPointer = point; }
+    void                    activate() override;
+    void                    activateAt(Point point) override;
+    [[nodiscard]] bool      interactive() const noexcept override { return !disabled(); }
+    [[nodiscard]] bool      focusable() const noexcept override { return !disabled(); }
+    void                    setFocused(bool focused) override { mFocused = focused; }
+    [[nodiscard]] bool      acceptsTextInput() const noexcept override { return mOpen && mEditing; }
+    void                    textInput(std::string_view text) override;
+    bool                    key(KeyStroke const& stroke) override;
+    [[nodiscard]] bool      press(Point point) override;
+    void                    drag(Point point) override;
+    void                    release() override;
+    void                    setControlState(ControlState const& state) override { mState = state; }
 
     void                  collectOverlays(std::vector<Widget*>& out) override;
     void                  paintOverlayContent(Canvas&, Theme const&) const override;
@@ -119,18 +119,18 @@ private:
         float       rowHeight{};
     };
 
-    void                buildPanel(Theme const& theme, Canvas const& canvas);
-    [[nodiscard]] float triggerSide() const noexcept;
-    void                syncActiveFromValue();
-    void                applyActive();
-    void                commit();
-    void                cancel();
-    void                setOpen(bool value);
-    void                updateSaturationValue(Point point);
-    void                updateHue(Point point);
-    void                updateAlpha(Point point);
-    void                setActiveColor(Rgba color);
-    [[nodiscard]] int   swatchAt(Point point) const noexcept;
+    void                      buildPanel(Theme const& theme, Canvas const& canvas);
+    [[nodiscard]] float       triggerSide() const noexcept;
+    void                      syncActiveFromValue();
+    void                      applyActive();
+    void                      commit();
+    void                      cancel();
+    void                      setOpen(bool value);
+    void                      updateSaturationValue(Point point);
+    void                      updateHue(Point point);
+    void                      updateAlpha(Point point);
+    void                      setActiveColor(Rgba color);
+    [[nodiscard]] int         swatchAt(Point point) const noexcept;
     [[nodiscard]] std::string hexText() const;
     [[nodiscard]] bool        parseEditText();
     [[nodiscard]] Rgba        activeColor() const;

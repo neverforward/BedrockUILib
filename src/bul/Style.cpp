@@ -49,10 +49,10 @@ Style& Style::overlaidBy(Style const& over) noexcept {
 }
 
 bool Style::empty() const noexcept {
-    return !color && !backgroundColor && !borderColor && !borderWidth && !padding && !gap && !fontSize
-        && !accentColor && !margin && !width && !height && !minWidth && !minHeight && !maxWidth && !maxHeight
-        && !textAlign && !lineHeight && !visibility && !textTransform && !whiteSpace && !verticalAlign
-        && !display && !borderRadius && !opacity && !letterSpacing && !fontWeight && !fontStyle && !obfuscated;
+    return !color && !backgroundColor && !borderColor && !borderWidth && !padding && !gap && !fontSize && !accentColor
+        && !margin && !width && !height && !minWidth && !minHeight && !maxWidth && !maxHeight && !textAlign
+        && !lineHeight && !visibility && !textTransform && !whiteSpace && !verticalAlign && !display && !borderRadius
+        && !opacity && !letterSpacing && !fontWeight && !fontStyle && !obfuscated;
 }
 
 Theme applyStyle(Theme const& base, Style const& style) {

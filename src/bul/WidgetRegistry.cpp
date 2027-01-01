@@ -32,8 +32,8 @@ bool registerWidget(std::string_view name, WidgetFactory factory) {
     if (name.empty() || !factory) {
         return false;
     }
-    auto&                  registry = table();
-    std::lock_guard const  guard{registry.mutex};
+    auto&                 registry = table();
+    std::lock_guard const guard{registry.mutex};
     for (auto const& entry : registry.entries) {
         if (entry.name == name) {
             return false;

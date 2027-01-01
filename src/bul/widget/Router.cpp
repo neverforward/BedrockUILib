@@ -92,8 +92,8 @@ void Router::applyPending() const {
     if (!mPending && mPage) {
         return;
     }
-    Route const&      target     = mPending ? mPendingRoute : mRoute;
-    PageFactory const* factory   = findPage(target.path);
+    Route const&       target  = mPending ? mPendingRoute : mRoute;
+    PageFactory const* factory = findPage(target.path);
     if (factory == nullptr) {
         factory = &mFallback;
     }

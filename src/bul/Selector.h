@@ -39,12 +39,12 @@ struct BUL_API Pseudo {
 
 /// One simple selector, the part without combinators: `Button.danger#submit:hover`.
 struct BUL_API Compound {
-    bool                    universal{}; // an explicit `*`
-    std::string             type{};      // element name; empty matches any
-    std::string             className{};
-    std::string             id{};
-    std::vector<Attribute>  attributes{};
-    std::vector<Pseudo>     pseudos{};
+    bool                   universal{}; // an explicit `*`
+    std::string            type{};      // element name; empty matches any
+    std::string            className{};
+    std::string            id{};
+    std::vector<Attribute> attributes{};
+    std::vector<Pseudo>    pseudos{};
 
     /// CSS specificity of this compound: id 100, class / attribute / pseudo
     /// class 10, element 1.
@@ -88,8 +88,7 @@ struct BUL_API Selector {
 
     /// The same for a widget described by its three attributes: only a single
     /// compound is considered.
-    [[nodiscard]] bool
-    matches(std::string_view type, std::string_view className, std::string_view id) const noexcept;
+    [[nodiscard]] bool matches(std::string_view type, std::string_view className, std::string_view id) const noexcept;
 
     /// The selector written back as text, for logs and tests.
     [[nodiscard]] std::string text() const;

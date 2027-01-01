@@ -22,7 +22,7 @@ Grid& Grid::add(std::unique_ptr<Widget> child) {
 }
 
 Size Grid::measureContent(float availableWidth, Theme const& theme, Canvas const& canvas) const {
-    Insets const padding = theme.padding.value_or(Insets{});
+    Insets const         padding = theme.padding.value_or(Insets{});
     std::vector<Widget*> shown;
     for (auto const& child : mChildren) {
         if (child->displayed()) {
@@ -38,8 +38,8 @@ Size Grid::measureContent(float availableWidth, Theme const& theme, Canvas const
     // make the grid wider than the space it was given by every gap.
     float const gapTotal = gap * static_cast<float>(mColumns > 1 ? mColumns - 1 : 0);
     float const slot     = inner > 0.f ? std::max((inner - gapTotal) / static_cast<float>(mColumns), 1.f) : inner;
-    float       cellW = 0.f;
-    float       cellH = 0.f;
+    float       cellW    = 0.f;
+    float       cellH    = 0.f;
     for (Widget* child : shown) {
         Size const size = child->measure(slot, theme, canvas);
         cellW           = std::max(cellW, size.width);
@@ -48,17 +48,17 @@ Size Grid::measureContent(float availableWidth, Theme const& theme, Canvas const
     if (inner > 0.f) {
         cellW = std::min(cellW, std::max(slot, 1.f));
     }
-    std::size_t const rows = (shown.size() + mColumns - 1) / mColumns;
-    float const       width = cellW * static_cast<float>(mColumns) + gapTotal;
-    float const height = cellH * static_cast<float>(rows) + gap * static_cast<float>(rows - 1);
+    std::size_t const rows   = (shown.size() + mColumns - 1) / mColumns;
+    float const       width  = cellW * static_cast<float>(mColumns) + gapTotal;
+    float const       height = cellH * static_cast<float>(rows) + gap * static_cast<float>(rows - 1);
     return {width + padding.horizontal() + mMargin.horizontal(), height + padding.vertical() + mMargin.vertical()};
 }
 
 void Grid::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) {
-    Theme const  resolved = resolvedTheme(theme);
-    mBounds               = contentRect(outer);
-    Insets const padding  = resolved.padding.value_or(Insets{});
-    float const  gap      = mGap >= 0.f ? mGap : resolved.gap;
+    Theme const resolved         = resolvedTheme(theme);
+    mBounds                      = contentRect(outer);
+    Insets const         padding = resolved.padding.value_or(Insets{});
+    float const          gap     = mGap >= 0.f ? mGap : resolved.gap;
     std::vector<Widget*> shown;
     for (auto const& child : mChildren) {
         if (child->displayed()) {
@@ -76,8 +76,8 @@ void Grid::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) {
         std::max(mBounds.height - padding.vertical(), 0.f),
     };
 
-    float const gapTotal = gap * static_cast<float>(mColumns > 1 ? mColumns - 1 : 0);
-    float const slot     = std::max((inner.width - gapTotal) / static_cast<float>(mColumns), 1.f);
+    float const       gapTotal = gap * static_cast<float>(mColumns > 1 ? mColumns - 1 : 0);
+    float const       slot     = std::max((inner.width - gapTotal) / static_cast<float>(mColumns), 1.f);
     std::vector<Size> sizes;
     sizes.reserve(mChildren.size());
     for (Widget* child : shown) {

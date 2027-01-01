@@ -125,7 +125,7 @@ wrapParagraph(Canvas const& canvas, float size, std::string_view paragraph, floa
     if (transform == TextTransform::Uppercase || transform == TextTransform::Lowercase) {
         for (char& c : out) {
             auto const u = static_cast<unsigned char>(c);
-            c = static_cast<char>(transform == TextTransform::Uppercase ? std::toupper(u) : std::tolower(u));
+            c            = static_cast<char>(transform == TextTransform::Uppercase ? std::toupper(u) : std::tolower(u));
         }
         return out;
     }
@@ -194,7 +194,8 @@ struct TextLayout {
     std::vector<std::string> lines;
 
     for (std::string_view const paragraph : splitParagraphs(text)) {
-        bool const tooWide = maxWidth > 0.f && frameWidth(buildFrame(canvas, size, paragraph, letterSpacing)) > maxWidth;
+        bool const tooWide =
+            maxWidth > 0.f && frameWidth(buildFrame(canvas, size, paragraph, letterSpacing)) > maxWidth;
         if (wrap && tooWide) {
             std::vector<std::string> wrapped = wrapParagraph(canvas, size, paragraph, maxWidth);
             lines.insert(lines.end(), wrapped.begin(), wrapped.end());
@@ -317,9 +318,9 @@ void Label::paintContent(Canvas& canvas, Theme const& theme) const {
 
     // The same advance the layout used, so a line-height style moves both the
     // measured block and the painted lines.
-    float const lineHeight = theme.lineHeight && *theme.lineHeight > 0.f ? *theme.lineHeight : canvas.lineHeight(size);
-    float       y          = mBounds.y;
-    VAlign const vAlign = valignFor(theme, mVAlign);
+    float const  lineHeight = theme.lineHeight && *theme.lineHeight > 0.f ? *theme.lineHeight : canvas.lineHeight(size);
+    float        y          = mBounds.y;
+    VAlign const vAlign     = valignFor(theme, mVAlign);
     if (vAlign == VAlign::Center) {
         y += (mBounds.height - layout.height) / 2.f;
     } else if (vAlign == VAlign::Bottom) {
@@ -352,7 +353,6 @@ void Label::paintContent(Canvas& canvas, Theme const& theme) const {
                 color,
                 theme.letterSpacing
             );
-
         }
         y += lineHeight + spacing;
     }

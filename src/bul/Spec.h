@@ -192,17 +192,17 @@ struct Link {
 
 /// A colour picker: a trigger swatch that opens a panel for picking a colour.
 struct ColorPicker {
-    Common                       common{};
-    Rgba                         value{Rgba::fromRgb(0x409EFF)};
-    bool                         disabled{};
-    bul::ColorPicker::Size       size{bul::ColorPicker::Size::Medium};
-    bool                         showAlpha{};
-    bul::ColorPicker::Format     colorFormat{bul::ColorPicker::Format::Hex};
-    std::vector<Rgba>            predefine{};
-    std::optional<std::string>   clearText{};
-    std::optional<std::string>   confirmText{};
-    std::function<void(Rgba)>    onChange{};
-    std::function<void(Rgba)>    onActiveChange{};
+    Common                     common{};
+    Rgba                       value{Rgba::fromRgb(0x409EFF)};
+    bool                       disabled{};
+    bul::ColorPicker::Size     size{bul::ColorPicker::Size::Medium};
+    bool                       showAlpha{};
+    bul::ColorPicker::Format   colorFormat{bul::ColorPicker::Format::Hex};
+    std::vector<Rgba>          predefine{};
+    std::optional<std::string> clearText{};
+    std::optional<std::string> confirmText{};
+    std::function<void(Rgba)>  onChange{};
+    std::function<void(Rgba)>  onActiveChange{};
 
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };
@@ -210,23 +210,23 @@ struct ColorPicker {
 /// A navigation menu: a vertical list or a horizontal bar, with groups and
 /// submenus.
 struct NavMenu {
-    Common                       common{};
-    bul::NavMenu::Mode           mode{bul::NavMenu::Mode::Vertical};
-    bool                         collapse{};
-    std::optional<Rgba>          background{};
-    std::optional<Rgba>          textColor{};
-    std::optional<Rgba>          activeTextColor{};
-    std::string                  active{};
-    std::vector<std::string>     opened{};
-    bool                         uniqueOpened{};
-    bul::NavMenu::Trigger        trigger{bul::NavMenu::Trigger::Hover};
-    float                        hideDelay{0.3f};
-    bool                         router{};
-    bool                         collapseTransition{true};
+    Common                        common{};
+    bul::NavMenu::Mode            mode{bul::NavMenu::Mode::Vertical};
+    bool                          collapse{};
+    std::optional<Rgba>           background{};
+    std::optional<Rgba>           textColor{};
+    std::optional<Rgba>           activeTextColor{};
+    std::string                   active{};
+    std::vector<std::string>      opened{};
+    bool                          uniqueOpened{};
+    bul::NavMenu::Trigger         trigger{bul::NavMenu::Trigger::Hover};
+    float                         hideDelay{0.3f};
+    bool                          router{};
+    bool                          collapseTransition{true};
     std::vector<bul::NavMenuItem> items{};
-    bul::NavMenu::Event          onSelect{};
-    bul::NavMenu::Event          onOpen{};
-    bul::NavMenu::Event          onClose{};
+    bul::NavMenu::Event           onSelect{};
+    bul::NavMenu::Event           onOpen{};
+    bul::NavMenu::Event           onClose{};
 
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };
@@ -352,17 +352,17 @@ struct Switch {
 
 /// A horizontal slider for picking a number in a range.
 struct Slider {
-    Common                       common{};
-    std::string                  text{};
-    float                        minimum{};
-    float                        maximum{100.f};
-    float                        step{1.f};
-    float                        value{};
-    bool                         disabled{};
-    bool                         readOnly{};
-    bool                         invalid{};
-    bool                         required{};
-    std::function<void(float)>   onValueChange{};
+    Common                     common{};
+    std::string                text{};
+    float                      minimum{};
+    float                      maximum{100.f};
+    float                      step{1.f};
+    float                      value{};
+    bool                       disabled{};
+    bool                       readOnly{};
+    bool                       invalid{};
+    bool                       required{};
+    std::function<void(float)> onValueChange{};
 
     [[nodiscard]] BUL_API std::unique_ptr<Widget> buildContent() const;
 };

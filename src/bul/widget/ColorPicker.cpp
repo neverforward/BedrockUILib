@@ -14,18 +14,18 @@ namespace bul {
 
 namespace {
 
-constexpr float kPanelWidth  = 210.f;
-constexpr float kPanelPad    = 8.f;
-constexpr float kHueWidth    = 10.f;
-constexpr float kGap         = 8.f;
-constexpr float kSvHeight    = 112.f;
-constexpr float kAlphaHeight = 8.f;
-constexpr float kFieldPadX   = 6.f;
-constexpr float kSwatch      = 12.f;
-constexpr float kSwatchGap   = 4.f;
-constexpr float kPanelGap    = 4.f;
-constexpr float kActionGap   = 6.f;
-constexpr float kClearWidth  = 36.f;
+constexpr float kPanelWidth   = 210.f;
+constexpr float kPanelPad     = 8.f;
+constexpr float kHueWidth     = 10.f;
+constexpr float kGap          = 8.f;
+constexpr float kSvHeight     = 112.f;
+constexpr float kAlphaHeight  = 8.f;
+constexpr float kFieldPadX    = 6.f;
+constexpr float kSwatch       = 12.f;
+constexpr float kSwatchGap    = 4.f;
+constexpr float kPanelGap     = 4.f;
+constexpr float kActionGap    = 6.f;
+constexpr float kClearWidth   = 36.f;
 constexpr float kConfirmWidth = 44.f;
 
 [[nodiscard]] float clamp01(float value) noexcept { return std::clamp(value, 0.f, 1.f); }
@@ -54,9 +54,9 @@ void rgbToHsv(Rgba color, float& hue, float& saturation, float& value) noexcept 
 }
 
 [[nodiscard]] Rgba hsvToRgb(float hue, float saturation, float value, float alpha) noexcept {
-    hue        = std::fmod(std::fmod(hue, 360.f) + 360.f, 360.f);
-    saturation = clamp01(saturation);
-    value      = clamp01(value);
+    hue           = std::fmod(std::fmod(hue, 360.f) + 360.f, 360.f);
+    saturation    = clamp01(saturation);
+    value         = clamp01(value);
     float const c = value * saturation;
     float const x = c * (1.f - std::fabs(std::fmod(hue / 60.f, 2.f) - 1.f));
     float const m = value - c;
@@ -145,11 +145,7 @@ void fillCircle(Canvas& canvas, Point topLeft, float diameter, Rgba color, float
             if (dx * dx + dy * dy > radius * radius) {
                 continue;
             }
-            canvas.fill(
-                {topLeft.x + static_cast<float>(x), topLeft.y + static_cast<float>(y), 1.f, 1.f},
-                color,
-                alpha
-            );
+            canvas.fill({topLeft.x + static_cast<float>(x), topLeft.y + static_cast<float>(y), 1.f, 1.f}, color, alpha);
         }
     }
 }
@@ -279,9 +275,7 @@ void ColorPicker::syncActiveFromValue() {
     mActive = activeColor();
 }
 
-Rgba ColorPicker::activeColor() const {
-    return hsvToRgb(mHue, mSat, mVal, mShowAlpha ? mAlpha : 1.f);
-}
+Rgba ColorPicker::activeColor() const { return hsvToRgb(mHue, mSat, mVal, mShowAlpha ? mAlpha : 1.f); }
 
 void ColorPicker::applyActive() {
     Rgba const next = activeColor();
@@ -343,10 +337,10 @@ std::string ColorPicker::valueText() const {
         float s = 0.f;
         float l = 0.f;
         rgbToHsl(mValue, h, s, l);
-        std::string text = mShowAlpha ? "hsla(" : "hsl(";
-        text += std::to_string(static_cast<int>(std::lround(h))) + ", "
-              + std::to_string(static_cast<int>(std::lround(s * 100.f))) + "%, "
-              + std::to_string(static_cast<int>(std::lround(l * 100.f))) + "%";
+        std::string text  = mShowAlpha ? "hsla(" : "hsl(";
+        text             += std::to_string(static_cast<int>(std::lround(h))) + ", "
+                          + std::to_string(static_cast<int>(std::lround(s * 100.f))) + "%, "
+                          + std::to_string(static_cast<int>(std::lround(l * 100.f))) + "%";
         if (mShowAlpha) {
             text += ", " + formatAlpha(mValue.a);
         }
@@ -356,10 +350,10 @@ std::string ColorPicker::valueText() const {
     float s = 0.f;
     float v = 0.f;
     rgbToHsv(mValue, h, s, v);
-    std::string text = mShowAlpha ? "hsva(" : "hsv(";
-    text += std::to_string(static_cast<int>(std::lround(h))) + ", "
-          + std::to_string(static_cast<int>(std::lround(s * 100.f))) + "%, "
-          + std::to_string(static_cast<int>(std::lround(v * 100.f))) + "%";
+    std::string text  = mShowAlpha ? "hsva(" : "hsv(";
+    text             += std::to_string(static_cast<int>(std::lround(h))) + ", "
+                      + std::to_string(static_cast<int>(std::lround(s * 100.f))) + "%, "
+                      + std::to_string(static_cast<int>(std::lround(v * 100.f))) + "%";
     if (mShowAlpha) {
         text += ", " + formatAlpha(mValue.a);
     }
@@ -426,12 +420,13 @@ bul::Size ColorPicker::measureContent(float, Theme const&, Canvas const&) const 
 }
 
 void ColorPicker::buildPanel(Theme const& theme, Canvas const& canvas) {
-    mPanel            = Panel{};
+    mPanel                   = Panel{};
     float const contentWidth = kPanelWidth - 2.f * kPanelPad;
-    mPanel.rowHeight  = std::max(19.f, canvas.lineHeight(theme.fontScale) + 10.f);
-    mPanel.swatch     = kSwatch;
-    mPanel.swatchGap  = kSwatchGap;
-    mPanel.columns    = std::max<std::size_t>(1, static_cast<std::size_t>((contentWidth + kSwatchGap) / (kSwatch + kSwatchGap)));
+    mPanel.rowHeight         = std::max(19.f, canvas.lineHeight(theme.fontScale) + 10.f);
+    mPanel.swatch            = kSwatch;
+    mPanel.swatchGap         = kSwatchGap;
+    mPanel.columns =
+        std::max<std::size_t>(1, static_cast<std::size_t>((contentWidth + kSwatchGap) / (kSwatch + kSwatchGap)));
 
     float       preHeight = 0.f;
     float const preY      = mPopup.y + kPanelPad;
@@ -452,11 +447,11 @@ void ColorPicker::buildPanel(Theme const& theme, Canvas const& canvas) {
         bottom       = mPanel.alpha.bottom();
     }
 
-    float const rowY = bottom + 6.f;
+    float const rowY   = bottom + 6.f;
     float const fieldW = contentWidth - kConfirmWidth - kClearWidth - 2.f * kActionGap;
-    mPanel.field   = {mPopup.x + kPanelPad, rowY, fieldW, mPanel.rowHeight};
-    mPanel.clear   = {mPanel.field.right() + kActionGap, rowY, kClearWidth, mPanel.rowHeight};
-    mPanel.confirm = {mPanel.clear.right() + kActionGap, rowY, kConfirmWidth, mPanel.rowHeight};
+    mPanel.field       = {mPopup.x + kPanelPad, rowY, fieldW, mPanel.rowHeight};
+    mPanel.clear       = {mPanel.field.right() + kActionGap, rowY, kClearWidth, mPanel.rowHeight};
+    mPanel.confirm     = {mPanel.clear.right() + kActionGap, rowY, kConfirmWidth, mPanel.rowHeight};
 }
 
 void ColorPicker::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) {
@@ -466,10 +461,8 @@ void ColorPicker::layout(Rect const& outer, Theme const& theme, Canvas const& ca
     float const rowHeight    = std::max(19.f, canvas.lineHeight(theme.fontScale) + 10.f);
     float       preHeight    = 0.f;
     if (!mPredefine.empty()) {
-        std::size_t const columns = std::max<std::size_t>(
-            1,
-            static_cast<std::size_t>((contentWidth + kSwatchGap) / (kSwatch + kSwatchGap))
-        );
+        std::size_t const columns =
+            std::max<std::size_t>(1, static_cast<std::size_t>((contentWidth + kSwatchGap) / (kSwatch + kSwatchGap)));
         std::size_t const rows = (mPredefine.size() + columns - 1) / columns;
         preHeight              = static_cast<float>(rows) * kSwatch + static_cast<float>(rows - 1) * kSwatchGap + 6.f;
     }
@@ -480,7 +473,7 @@ void ColorPicker::layout(Rect const& outer, Theme const& theme, Canvas const& ca
 }
 
 void ColorPicker::paintContent(Canvas& canvas, Theme const& theme) const {
-    float const fade  = disabled() ? 0.5f : 1.f;
+    float const fade    = disabled() ? 0.5f : 1.f;
     Rgba        surface = (mFocused || mOpen || (mHovered && !disabled())) ? theme.buttonHover : theme.button;
     Rgba        border  = (mFocused || mOpen) ? theme.accent : theme.panelBorder;
     if (theme.background) {
@@ -504,7 +497,8 @@ void ColorPicker::paintContent(Canvas& canvas, Theme const& theme) const {
     }
 
     // A small downward chevron centred on the swatch, in a contrasting colour.
-    Rgba const  ink = mEmpty ? theme.textMuted : (luminance(mValue) > 0.55f ? Rgba::fromRgb(0x1F2329) : Rgba{1.f, 1.f, 1.f, 1.f});
+    Rgba const ink =
+        mEmpty ? theme.textMuted : (luminance(mValue) > 0.55f ? Rgba::fromRgb(0x1F2329) : Rgba{1.f, 1.f, 1.f, 1.f});
     float const side = std::min(swatch.width, swatch.height);
     float const cx   = swatch.x + swatch.width * 0.5f;
     float const cy   = swatch.y + swatch.height * 0.5f;
@@ -552,7 +546,10 @@ void ColorPicker::paintOverlayContent(Canvas& canvas, Theme const& theme) const 
                 float const s = (static_cast<float>(col) + 0.5f) / static_cast<float>(kCols);
                 float const v = 1.f - (static_cast<float>(row) + 0.5f) / static_cast<float>(kRows);
                 canvas.fill(
-                    {p.sv.x + static_cast<float>(col) * cw, p.sv.y + static_cast<float>(row) * ch, cw + 0.5f, ch + 0.5f},
+                    {p.sv.x + static_cast<float>(col) * cw,
+                     p.sv.y + static_cast<float>(row) * ch,
+                     cw + 0.5f,
+                     ch + 0.5f},
                     hsvToRgb(mHue, s, v, 1.f),
                     1.f
                 );
@@ -569,7 +566,11 @@ void ColorPicker::paintOverlayContent(Canvas& canvas, Theme const& theme) const 
         float const   bh     = p.hue.height / static_cast<float>(kBands);
         for (int i = 0; i < kBands; ++i) {
             float const hue = (static_cast<float>(i) + 0.5f) / static_cast<float>(kBands) * 360.f;
-            canvas.fill({p.hue.x, p.hue.y + static_cast<float>(i) * bh, p.hue.width, bh + 0.5f}, hsvToRgb(hue, 1.f, 1.f, 1.f), 1.f);
+            canvas.fill(
+                {p.hue.x, p.hue.y + static_cast<float>(i) * bh, p.hue.width, bh + 0.5f},
+                hsvToRgb(hue, 1.f, 1.f, 1.f),
+                1.f
+            );
         }
         float const y = p.hue.y + (mHue / 360.f) * p.hue.height;
         canvas.fill({p.hue.x - 2.f, y - 1.5f, p.hue.width + 4.f, 3.f}, Rgba{1.f, 1.f, 1.f, 1.f}, 1.f);
@@ -582,7 +583,11 @@ void ColorPicker::paintOverlayContent(Canvas& canvas, Theme const& theme) const 
         Rgba const    base   = hsvToRgb(mHue, mSat, mVal, 1.f);
         for (int i = 0; i < kBands; ++i) {
             float const t = (static_cast<float>(i) + 0.5f) / static_cast<float>(kBands);
-            canvas.fill({p.alpha.x + static_cast<float>(i) * bw, p.alpha.y, bw + 0.5f, p.alpha.height}, base.withAlpha(t), 1.f);
+            canvas.fill(
+                {p.alpha.x + static_cast<float>(i) * bw, p.alpha.y, bw + 0.5f, p.alpha.height},
+                base.withAlpha(t),
+                1.f
+            );
         }
         Widget::paintBorder(canvas, p.alpha, 0.f, theme.panelBorder, 1.f, 1.f);
         float const x = p.alpha.x + mAlpha * p.alpha.width;
@@ -596,7 +601,7 @@ void ColorPicker::paintOverlayContent(Canvas& canvas, Theme const& theme) const 
     Widget::paintBorder(canvas, p.field, theme.borderRadius, mEditing ? theme.accent : theme.inputBorder, 1.f, 1.f);
     // The field follows the colour shown in the panel while dragging, not the
     // committed value; editing shows the typed text.
-    std::string const text = mEditing ? mEditText : (mEmpty ? std::string{} : hexFor(mActive, mShowAlpha));
+    std::string const text  = mEditing ? mEditText : (mEmpty ? std::string{} : hexFor(mActive, mShowAlpha));
     float const       textY = p.field.y + (p.field.height - lineHeight) * 0.5f;
     if (!text.empty()) {
         canvas.text(text, {p.field.x + kFieldPadX, textY}, 0.f, theme.text, scale, Align::Left);
@@ -607,8 +612,15 @@ void ColorPicker::paintOverlayContent(Canvas& canvas, Theme const& theme) const 
     }
 
     // Clear: a text-only button. OK: a filled primary button.
-    canvas.text(mClearText, {p.clear.x, p.clear.y + (p.clear.height - lineHeight) * 0.5f}, p.clear.width, theme.accent, scale, Align::Center);
-    bool const okHover = p.confirm.contains(mPointer);
+    canvas.text(
+        mClearText,
+        {p.clear.x, p.clear.y + (p.clear.height - lineHeight) * 0.5f},
+        p.clear.width,
+        theme.accent,
+        scale,
+        Align::Center
+    );
+    bool const okHover   = p.confirm.contains(mPointer);
     Rgba const okSurface = okHover ? theme.primaryHover : theme.primary;
     Widget::paintBox(canvas, p.confirm, theme.borderRadius, okSurface, 1.f, 1.f);
     Widget::paintBorder(canvas, p.confirm, theme.borderRadius, okSurface, 1.f, 1.f);

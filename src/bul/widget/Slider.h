@@ -93,10 +93,10 @@ public:
     void               setControlState(ControlState const& state) override { mState = state; }
 
 private:
-    [[nodiscard]] float       clampValue(float raw) const noexcept;
-    [[nodiscard]] float       valueAt(Point point) const noexcept;
-    void                      setFromInput(float raw);
-    void                      stepBy(float delta);
+    [[nodiscard]] float clampValue(float raw) const noexcept;
+    [[nodiscard]] float valueAt(Point point) const noexcept;
+    void                setFromInput(float raw);
+    void                stepBy(float delta);
 
     std::string                mText{};
     std::function<void(float)> mOnValueChange{};

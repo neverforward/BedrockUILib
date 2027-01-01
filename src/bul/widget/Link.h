@@ -33,7 +33,7 @@ public:
     }
 
     /// Font scale relative to the theme's base text size (1 by default).
-    Link&              size(float scale) noexcept {
+    Link& size(float scale) noexcept {
         mScale = scale;
         return *this;
     }

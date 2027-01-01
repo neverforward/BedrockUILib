@@ -160,11 +160,25 @@ inline void drawFragment(
         float const x     = origin.x + prefix[index];
         float const width = prefix[runEnd] - prefix[index];
         if (letterSpacing == 0.f) {
-            canvas.text(slice(text, offsets[index], offsets[runEnd]), {x, origin.y}, width + 2.f, color, scale, Align::Left);
+            canvas.text(
+                slice(text, offsets[index], offsets[runEnd]),
+                {x, origin.y},
+                width + 2.f,
+                color,
+                scale,
+                Align::Left
+            );
         } else {
             // Letterspaced runs go one glyph at a time, at their own advance.
             for (std::size_t i = index; i < runEnd; ++i) {
-                canvas.text(slice(text, offsets[i], offsets[i + 1]), {origin.x + prefix[i], origin.y}, 0.f, color, scale, Align::Left);
+                canvas.text(
+                    slice(text, offsets[i], offsets[i + 1]),
+                    {origin.x + prefix[i], origin.y},
+                    0.f,
+                    color,
+                    scale,
+                    Align::Left
+                );
             }
         }
         index = runEnd;

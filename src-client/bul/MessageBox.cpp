@@ -26,7 +26,7 @@ bool installBoxLocked(std::unique_ptr<MessageBox> box) {
         detail::hovered->notifyHover(false);
         detail::hovered = nullptr;
     }
-    detail::captured = nullptr;
+    detail::captured   = nullptr;
     detail::messageBox = std::move(box);
     detail::setFocus(detail::messageBox.get());
     return true;
@@ -36,8 +36,8 @@ bool installBoxLocked(std::unique_ptr<MessageBox> box) {
 
 bool showMessageBox(MessageBoxOptions options) {
     // The caller's module owns the dialog, the same way it owns a window.
-    void* const owner = detail::moduleOfAddress(_ReturnAddress());
-    auto        box   = std::make_unique<MessageBox>(std::move(options));
+    void* const owner      = detail::moduleOfAddress(_ReturnAddress());
+    auto        box        = std::make_unique<MessageBox>(std::move(options));
     bool        needWindow = false;
     {
         std::lock_guard lock{detail::mutex};
@@ -57,10 +57,10 @@ bool showMessageBox(MessageBoxOptions options) {
 }
 
 bool alert(MessageBoxOptions options) {
-    options.showCancelButton  = false;
+    options.showCancelButton   = false;
     options.closeOnClickModal  = false;
     options.closeOnPressEscape = false;
-    options.showInput         = false;
+    options.showInput          = false;
     return showMessageBox(std::move(options));
 }
 

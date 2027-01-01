@@ -115,8 +115,8 @@ NavMenu& NavMenu::opened(std::vector<std::string> indices) {
     mPopupPath.clear();
     if (mMode != Mode::Vertical || mCollapse) {
         for (auto const& index : mOpened) {
-            bool         found = false;
-            auto const   path  = findPathOf(index, found);
+            bool       found = false;
+            auto const path  = findPathOf(index, found);
             if (found && !path.empty()) {
                 mPopupPath = path;
                 break;
@@ -235,7 +235,7 @@ NavMenuItem const* NavMenu::findItemByPath(std::vector<std::string> const& path)
 
 std::vector<std::string> NavMenu::findPathOf(std::string const& index, bool& found) const {
     std::vector<std::string> path;
-    found = false;
+    found                                                     = false;
     std::function<bool(std::vector<NavMenuItem> const&)> walk = [&](std::vector<NavMenuItem> const& items) -> bool {
         for (auto const& item : items) {
             bool const pushed = !item.index.empty();
@@ -277,30 +277,30 @@ float NavMenu::verticalWidth(Theme const& theme, Canvas const& canvas) const {
     if (mCollapse) {
         return kCollapsedW;
     }
-    float widest = 0.f;
-    std::function<void(std::vector<NavMenuItem> const&, int)> walk =
-        [&](std::vector<NavMenuItem> const& items, int depth) {
-            for (auto const& item : items) {
-                if (item.isGroup()) {
-                    float const w = kPadX * 2.f + static_cast<float>(depth) * kIndent
-                                  + canvas.textWidth(item.title, theme.fontScale * 0.85f);
-                    widest = std::max(widest, w);
-                    walk(item.children, depth + 1);
-                    continue;
-                }
-                float const w =
-                    kPadX * 2.f + static_cast<float>(depth) * kIndent + itemContentWidth(item, theme, canvas);
-                widest = std::max(widest, w);
-                if (item.isSubMenu()) {
-                    walk(item.children, depth + 1);
-                }
+    float                                                     widest = 0.f;
+    std::function<void(std::vector<NavMenuItem> const&, int)> walk   = [&](std::vector<NavMenuItem> const& items,
+                                                                           int                             depth) {
+        for (auto const& item : items) {
+            if (item.isGroup()) {
+                float const w = kPadX * 2.f + static_cast<float>(depth) * kIndent
+                              + canvas.textWidth(item.title, theme.fontScale * 0.85f);
+                widest        = std::max(widest, w);
+                walk(item.children, depth + 1);
+                continue;
             }
-        };
+            float const w = kPadX * 2.f + static_cast<float>(depth) * kIndent + itemContentWidth(item, theme, canvas);
+            widest        = std::max(widest, w);
+            if (item.isSubMenu()) {
+                walk(item.children, depth + 1);
+            }
+        }
+    };
     walk(mItems, 0);
     return widest;
 }
 
 float NavMenu::verticalHeight(Theme const& theme, Canvas const& canvas) const {
+    (void)theme;
     (void)canvas;
     if (mCollapse) {
         float height = 0.f;
@@ -311,8 +311,8 @@ float NavMenu::verticalHeight(Theme const& theme, Canvas const& canvas) const {
         }
         return height;
     }
-    float height = 0.f;
-    std::function<void(std::vector<NavMenuItem> const&)> walk = [&](std::vector<NavMenuItem> const& items) {
+    float                                                height = 0.f;
+    std::function<void(std::vector<NavMenuItem> const&)> walk   = [&](std::vector<NavMenuItem> const& items) {
         for (auto const& item : items) {
             if (item.isGroup()) {
                 height += kGroupHeight;
@@ -330,8 +330,8 @@ float NavMenu::verticalHeight(Theme const& theme, Canvas const& canvas) const {
 }
 
 float NavMenu::horizontalWidth(Theme const& theme, Canvas const& canvas) const {
-    float width = 0.f;
-    std::function<void(std::vector<NavMenuItem> const&)> walk = [&](std::vector<NavMenuItem> const& items) {
+    float                                                width = 0.f;
+    std::function<void(std::vector<NavMenuItem> const&)> walk  = [&](std::vector<NavMenuItem> const& items) {
         for (auto const& item : items) {
             if (item.isGroup()) {
                 walk(item.children);
@@ -366,30 +366,30 @@ void NavMenu::layout(Rect const& outer, Theme const& theme, Canvas const& canvas
 void NavMenu::buildRows(Theme const& theme, Canvas const& canvas) {
     mRows.clear();
     if (mMode == Mode::Horizontal) {
-        float const rowHeight = mBounds.height > 0.f ? mBounds.height : kRowHeight;
-        float       x         = mBounds.x;
+        float const                    rowHeight = mBounds.height > 0.f ? mBounds.height : kRowHeight;
+        float                          x         = mBounds.x;
         std::vector<std::string> const emptyPrefix{};
         std::function<void(NavMenuItem const&, std::vector<std::string> const&)> const addItem =
             [&](NavMenuItem const& item, std::vector<std::string> const& prefix) {
-            if (item.isGroup()) {
-                for (auto const& child : item.children) {
-                    addItem(child, prefix);
+                if (item.isGroup()) {
+                    for (auto const& child : item.children) {
+                        addItem(child, prefix);
+                    }
+                    return;
                 }
-                return;
-            }
-            Row row;
-            row.index    = item.index;
-            row.title    = item.title;
-            row.icon     = item.icon;
-            row.path     = prefix;
-            row.path.push_back(item.index);
-            row.submenu  = item.isSubMenu();
-            row.disabled = item.disabled;
-            row.active   = item.index == mActive && !item.isSubMenu();
-            row.expanded = row.submenu && contains(mPopupPath, item.index);
-            row.rect     = {x, mBounds.y, kHPadX * 2.f + itemContentWidth(item, theme, canvas), rowHeight};
-            x += row.rect.width;
-            mRows.push_back(std::move(row));
+                Row row;
+                row.index = item.index;
+                row.title = item.title;
+                row.icon  = item.icon;
+                row.path  = prefix;
+                row.path.push_back(item.index);
+                row.submenu   = item.isSubMenu();
+                row.disabled  = item.disabled;
+                row.active    = item.index == mActive && !item.isSubMenu();
+                row.expanded  = row.submenu && contains(mPopupPath, item.index);
+                row.rect      = {x, mBounds.y, kHPadX * 2.f + itemContentWidth(item, theme, canvas), rowHeight};
+                x            += row.rect.width;
+                mRows.push_back(std::move(row));
             };
         for (auto const& item : mItems) {
             addItem(item, emptyPrefix);
@@ -404,16 +404,16 @@ void NavMenu::buildRows(Theme const& theme, Canvas const& canvas) {
                 continue;
             }
             Row row;
-            row.index    = item.index;
-            row.title    = item.title;
-            row.icon     = item.icon;
-            row.path     = {item.index};
-            row.submenu  = item.isSubMenu();
-            row.disabled = item.disabled;
-            row.active   = item.index == mActive;
-            row.expanded = row.submenu && contains(mPopupPath, item.index);
-            row.rect     = {mBounds.x, y, mBounds.width, kCollapsedRow};
-            y += kCollapsedRow;
+            row.index     = item.index;
+            row.title     = item.title;
+            row.icon      = item.icon;
+            row.path      = {item.index};
+            row.submenu   = item.isSubMenu();
+            row.disabled  = item.disabled;
+            row.active    = item.index == mActive;
+            row.expanded  = row.submenu && contains(mPopupPath, item.index);
+            row.rect      = {mBounds.x, y, mBounds.width, kCollapsedRow};
+            y            += kCollapsedRow;
             mRows.push_back(std::move(row));
         }
         return;
@@ -424,28 +424,28 @@ void NavMenu::buildRows(Theme const& theme, Canvas const& canvas) {
             for (auto const& item : items) {
                 if (item.isGroup()) {
                     Row row;
-                    row.group = true;
-                    row.title = item.title;
-                    row.depth = depth;
-                    row.rect  = {mBounds.x, y, mBounds.width, kGroupHeight};
-                    y += kGroupHeight;
+                    row.group  = true;
+                    row.title  = item.title;
+                    row.depth  = depth;
+                    row.rect   = {mBounds.x, y, mBounds.width, kGroupHeight};
+                    y         += kGroupHeight;
                     mRows.push_back(std::move(row));
                     walk(item.children, depth + 1, prefix);
                     continue;
                 }
                 Row row;
-                row.index    = item.index;
-                row.title    = item.title;
-                row.icon     = item.icon;
-                row.path     = prefix;
+                row.index = item.index;
+                row.title = item.title;
+                row.icon  = item.icon;
+                row.path  = prefix;
                 row.path.push_back(item.index);
-                row.submenu  = item.isSubMenu();
-                row.disabled = item.disabled;
-                row.active   = item.index == mActive && !item.isSubMenu();
-                row.expanded = row.submenu && contains(mOpened, item.index);
-                row.depth    = depth;
-                row.rect     = {mBounds.x, y, mBounds.width, kRowHeight};
-                y += kRowHeight;
+                row.submenu   = item.isSubMenu();
+                row.disabled  = item.disabled;
+                row.active    = item.index == mActive && !item.isSubMenu();
+                row.expanded  = row.submenu && contains(mOpened, item.index);
+                row.depth     = depth;
+                row.rect      = {mBounds.x, y, mBounds.width, kRowHeight};
+                y            += kRowHeight;
                 mRows.push_back(std::move(row));
                 if (item.isSubMenu() && row.expanded) {
                     walk(item.children, depth + 1, row.path);
@@ -467,36 +467,36 @@ void NavMenu::buildPopups(Theme const& theme, Canvas const& canvas) {
         if (submenu == nullptr || !submenu->isSubMenu()) {
             break;
         }
-        std::vector<Row> rows;
-        float            contentWidth = 0.f;
-        float            height       = kPopupPadY * 2.f;
+        std::vector<Row>                                                                      rows;
+        float                                                                                 contentWidth = 0.f;
+        float                                                                                 height = kPopupPadY * 2.f;
         std::function<void(std::vector<NavMenuItem> const&, std::vector<std::string> const&)> walk =
             [&](std::vector<NavMenuItem> const& items, std::vector<std::string> const& parentPath) {
                 for (auto const& item : items) {
                     if (item.isGroup()) {
                         Row row;
-                        row.group = true;
-                        row.title = item.title;
-                        row.rect  = {0.f, 0.f, 0.f, kGroupHeight};
-                        contentWidth = std::max(contentWidth, canvas.textWidth(item.title, theme.fontScale * 0.85f));
-                        height += kGroupHeight;
+                        row.group     = true;
+                        row.title     = item.title;
+                        row.rect      = {0.f, 0.f, 0.f, kGroupHeight};
+                        contentWidth  = std::max(contentWidth, canvas.textWidth(item.title, theme.fontScale * 0.85f));
+                        height       += kGroupHeight;
                         rows.push_back(std::move(row));
                         walk(item.children, parentPath);
                         continue;
                     }
                     Row row;
-                    row.index    = item.index;
-                    row.title    = item.title;
-                    row.icon     = item.icon;
-                    row.path     = parentPath;
+                    row.index = item.index;
+                    row.title = item.title;
+                    row.icon  = item.icon;
+                    row.path  = parentPath;
                     row.path.push_back(item.index);
-                    row.submenu  = item.isSubMenu();
-                    row.disabled = item.disabled;
-                    row.active   = item.index == mActive && !item.isSubMenu();
-                    row.expanded = false;
-                    row.rect     = {0.f, 0.f, 0.f, kRowHeight};
-                    contentWidth = std::max(contentWidth, itemContentWidth(item, theme, canvas));
-                    height += kRowHeight;
+                    row.submenu   = item.isSubMenu();
+                    row.disabled  = item.disabled;
+                    row.active    = item.index == mActive && !item.isSubMenu();
+                    row.expanded  = false;
+                    row.rect      = {0.f, 0.f, 0.f, kRowHeight};
+                    contentWidth  = std::max(contentWidth, itemContentWidth(item, theme, canvas));
+                    height       += kRowHeight;
                     rows.push_back(std::move(row));
                 }
             };
@@ -528,7 +528,7 @@ void NavMenu::buildPopups(Theme const& theme, Canvas const& canvas) {
                 };
             }
         } else {
-            Popup const& parent = mPopups.back();
+            Popup const& parent    = mPopups.back();
             Row const*   parentRow = nullptr;
             for (auto const& row : parent.rows) {
                 if (row.index == mPopupPath[depth]) {
@@ -545,8 +545,8 @@ void NavMenu::buildPopups(Theme const& theme, Canvas const& canvas) {
         }
         float y = rect.y + kPopupPadY;
         for (auto& row : rows) {
-            row.rect = {rect.x, y, rect.width, row.group ? kGroupHeight : kRowHeight};
-            y += row.rect.height;
+            row.rect  = {rect.x, y, rect.width, row.group ? kGroupHeight : kRowHeight};
+            y        += row.rect.height;
         }
         mPopups.push_back(Popup{rect, std::move(rows), prefix});
     }
@@ -631,8 +631,8 @@ void NavMenu::setPointer(Point point) {
         clearPendingClose();
         return;
     }
-    bool const extends = desired.size() > mPopupPath.size()
-                      && std::equal(mPopupPath.begin(), mPopupPath.end(), desired.begin());
+    bool const extends =
+        desired.size() > mPopupPath.size() && std::equal(mPopupPath.begin(), mPopupPath.end(), desired.begin());
     if (onMenuRow || extends) {
         // Pointing at a menu item (switching submenus) or opening a deeper level
         // applies at once.
@@ -652,7 +652,8 @@ void NavMenu::setPointer(Point point) {
         mPendingClose = true;
         mPendingPath  = desired;
         mPendingDeadline =
-            now + std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<float>(mHideDelay));
+            now
+            + std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<float>(mHideDelay));
     }
     if (now >= mPendingDeadline) {
         clearPendingClose();
@@ -700,8 +701,8 @@ void NavMenu::toggleInline(std::string const& index, std::vector<std::string> co
         std::vector<std::string> const others = mOpened;
         mOpened.clear();
         for (auto const& other : others) {
-            bool               found = false;
-            auto const         otherPath = findPathOf(other, found);
+            bool       found     = false;
+            auto const otherPath = findPathOf(other, found);
             if (found && mOnClose) {
                 mOnClose(other, otherPath);
             }
@@ -809,8 +810,8 @@ NavMenu& NavMenu::open(std::string const& index) {
     if (item == nullptr || !item->isSubMenu() || item->disabled) {
         return *this;
     }
-    bool                    found = false;
-    std::vector<std::string> const path = findPathOf(index, found);
+    bool                           found = false;
+    std::vector<std::string> const path  = findPathOf(index, found);
     if (!found) {
         return *this;
     }
@@ -839,8 +840,8 @@ NavMenu& NavMenu::open(std::string const& index) {
 }
 
 NavMenu& NavMenu::close(std::string const& index) {
-    bool               found = false;
-    auto const         path  = findPathOf(index, found);
+    bool       found = false;
+    auto const path  = findPathOf(index, found);
     if (!found) {
         return *this;
     }
@@ -932,7 +933,7 @@ void NavMenu::paintRow(Canvas& canvas, Theme const& theme, NavMenu::Row const& r
             float const ax = x + canvas.textWidth(row.title, scale) + kArrowGap;
             drawArrow(canvas, ink, {ax + kArrowW / 2.f, row.rect.y + row.rect.height / 2.f}, row.expanded);
         } else {
-            float const ax = row.rect.right() - kPadX - kArrowW;
+            float const ax   = row.rect.right() - kPadX - kArrowW;
             bool const  down = row.expanded && !popupRow;
             drawArrow(canvas, ink, {ax + kArrowW / 2.f, row.rect.y + row.rect.height / 2.f}, down);
         }

@@ -14,16 +14,16 @@ namespace bul {
 
 namespace {
 
-constexpr float            kHeight      = 20.f;
-constexpr float            kPadX        = 8.f;
-constexpr float            kMinWidth    = 60.f;
-constexpr float            kThumbWidth  = 5.f;
-constexpr float            kThumbInset  = 1.f;
-constexpr float            kThumbRadius = 2.f;
-constexpr float            kTrackRadius = 2.f;
-constexpr float            kBorder      = 1.f;
-constexpr float            kDisabled    = 0.5f;
-constexpr float            kInvalidCast = 0.45f;
+constexpr float kHeight      = 20.f;
+constexpr float kPadX        = 8.f;
+constexpr float kMinWidth    = 60.f;
+constexpr float kThumbWidth  = 5.f;
+constexpr float kThumbInset  = 1.f;
+constexpr float kThumbRadius = 2.f;
+constexpr float kTrackRadius = 2.f;
+constexpr float kBorder      = 1.f;
+constexpr float kDisabled    = 0.5f;
+constexpr float kInvalidCast = 0.45f;
 
 } // namespace
 

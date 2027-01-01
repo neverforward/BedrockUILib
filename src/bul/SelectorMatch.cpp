@@ -179,8 +179,7 @@ bool matchesNth(long index, std::string_view expression) {
     }
 
     std::string_view const aText = trim(expression.substr(0, n));
-    long const             a =
-        aText.empty() || aText == "+" ? 1 : aText == "-" ? -1 : std::atol(std::string{aText}.c_str());
+    long const a = aText.empty() || aText == "+" ? 1 : aText == "-" ? -1 : std::atol(std::string{aText}.c_str());
     std::string_view const bText = trim(expression.substr(n + 1));
     long const             b     = bText.empty() ? 0 : std::atol(std::string{bText}.c_str());
     if (a == 0) {

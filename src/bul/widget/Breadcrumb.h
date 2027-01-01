@@ -37,13 +37,13 @@ public:
     /// last item (the current page).
     Breadcrumb& item(std::string text, std::function<void()> onClick = {});
     /// The divider drawn between items; "/" by default.
-    Breadcrumb& separator(std::string value);
+    Breadcrumb&                      separator(std::string value);
     [[nodiscard]] std::string const& separator() const noexcept { return mSeparator; }
     /// Replaces the handler of the item at `index`; does nothing out of range.
-    Breadcrumb& onItemClick(std::size_t index, std::function<void()> callback);
+    Breadcrumb&                            onItemClick(std::size_t index, std::function<void()> callback);
     [[nodiscard]] std::vector<Item> const& items() const noexcept { return mItems; }
-    [[nodiscard]] std::size_t             count() const noexcept { return mItems.size(); }
-    void                                  clear() noexcept;
+    [[nodiscard]] std::size_t              count() const noexcept { return mItems.size(); }
+    void                                   clear() noexcept;
 
     /// Whether the item at `index` is clickable: it has a handler and is not the
     /// current page.
@@ -51,10 +51,10 @@ public:
     [[nodiscard]] bool interactive() const noexcept override;
 
     [[nodiscard]] std::vector<Widget*> children() const override;
-    [[nodiscard]] Size measureContent(float availableWidth, Theme const&, Canvas const&) const override;
-    void               layout(Rect const& outer, Theme const&, Canvas const&) override;
-    void               paintContent(Canvas&, Theme const&) const override;
-    [[nodiscard]] Widget* hitTest(Point point) override;
+    [[nodiscard]] Size                 measureContent(float availableWidth, Theme const&, Canvas const&) const override;
+    void                               layout(Rect const& outer, Theme const&, Canvas const&) override;
+    void                               paintContent(Canvas&, Theme const&) const override;
+    [[nodiscard]] Widget*              hitTest(Point point) override;
 
 private:
     /// Rebuilds the row of `Link` and `Label` children when the trail changed.

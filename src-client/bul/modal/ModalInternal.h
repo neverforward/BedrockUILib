@@ -49,8 +49,8 @@ extern bool                             loggedWindow;
 extern bool                             loggedPushResult;
 /// The module (HMODULE as an opaque pointer) that opened the current window; the
 /// window paints with that module's theme. Null when no window is open.
-extern void* windowOwner;
-extern Widget*                          hovered;
+extern void*   windowOwner;
+extern Widget* hovered;
 /// Widget that captured the pointer (a drag in progress), or nullptr.
 extern Widget* captured;
 /// Widget that owns the keyboard, or nullptr. Guarded by `mutex`.

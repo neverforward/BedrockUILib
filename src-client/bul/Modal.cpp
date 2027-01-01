@@ -29,9 +29,9 @@ bool openWindow(std::unique_ptr<Widget> windowRoot, void* owner) {
         if (state != Modality::Closed || scene) {
             return false;
         }
-        hovered         = nullptr; // never keep a pointer into the previous tree
-        focused         = nullptr;
-        windowOwner     = owner;
+        hovered     = nullptr; // never keep a pointer into the previous tree
+        focused     = nullptr;
+        windowOwner = owner;
         messageBox.reset();
         messageBoxFocus = nullptr;
         root            = std::move(windowRoot);
@@ -46,8 +46,8 @@ bool openWindow(std::unique_ptr<Widget> windowRoot, void* owner) {
 }
 
 void processMessageBox() {
-    MessageBoxAction action{};
-    std::string      input;
+    MessageBoxAction                                          action{};
+    std::string                                               input;
     std::function<bool(MessageBoxAction, std::string const&)> beforeClose;
     std::function<void(MessageBoxAction, std::string const&)> callback;
     {
@@ -68,9 +68,8 @@ void processMessageBox() {
         if (!messageBox) {
             return;
         }
-        Widget* const restore =
-            messageBoxFocus != nullptr && inTree(messageBoxFocus) ? messageBoxFocus : nullptr;
-        messageBoxFocus = nullptr;
+        Widget* const restore = messageBoxFocus != nullptr && inTree(messageBoxFocus) ? messageBoxFocus : nullptr;
+        messageBoxFocus       = nullptr;
         // Move focus off the box while it is still alive: setFocus notifies the
         // old owner, and notifying a freed widget crashes.
         setFocus(restore);

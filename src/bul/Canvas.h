@@ -92,9 +92,9 @@ public:
         // outline as the straight sides, instead of poking half a pixel out.
         // A small radius needs only a few steps; cutting the samples keeps
         // rounded borders cheap to draw every frame.
-        float const   arcRadius = std::max(limit - thickness / 2.f, 0.f);
-        int const     samples   = std::max(2, static_cast<int>(limit));
-        float const   half      = thickness / 2.f;
+        float const arcRadius = std::max(limit - thickness / 2.f, 0.f);
+        int const   samples   = std::max(2, static_cast<int>(limit));
+        float const half      = thickness / 2.f;
         for (int i = 0; i <= samples; ++i) {
             float const angle = (static_cast<float>(i) / static_cast<float>(samples)) * 1.5707963f;
             float const dx    = arcRadius * std::cos(angle);

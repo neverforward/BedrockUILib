@@ -37,9 +37,8 @@ void Widget::paint(Canvas& canvas, Theme const& theme) const {
     AlphaCanvas  alpha{canvas, resolved.opacity};
     Canvas&      faded = resolved.opacity < 1.f ? static_cast<Canvas&>(alpha) : canvas;
     FormatCanvas formatted{faded, resolved.bold, resolved.italic, resolved.obfuscated};
-    Canvas&      target = format::active(resolved.bold, resolved.italic, resolved.obfuscated)
-                             ? static_cast<Canvas&>(formatted)
-                             : faded;
+    Canvas&      target =
+        format::active(resolved.bold, resolved.italic, resolved.obfuscated) ? static_cast<Canvas&>(formatted) : faded;
     paintContent(target, resolved);
 }
 
@@ -51,9 +50,8 @@ void Widget::paintOverlay(Canvas& canvas, Theme const& theme) const {
     AlphaCanvas  alpha{canvas, resolved.opacity};
     Canvas&      faded = resolved.opacity < 1.f ? static_cast<Canvas&>(alpha) : canvas;
     FormatCanvas formatted{faded, resolved.bold, resolved.italic, resolved.obfuscated};
-    Canvas&      target = format::active(resolved.bold, resolved.italic, resolved.obfuscated)
-                             ? static_cast<Canvas&>(formatted)
-                             : faded;
+    Canvas&      target =
+        format::active(resolved.bold, resolved.italic, resolved.obfuscated) ? static_cast<Canvas&>(formatted) : faded;
     paintOverlayContent(target, resolved);
 }
 
@@ -83,14 +81,7 @@ void Widget::paintBox(Canvas& canvas, Rect const& rect, float radius, Rgba color
     }
 }
 
-void Widget::paintBorder(
-    Canvas&     canvas,
-    Rect const& rect,
-    float       radius,
-    Rgba        color,
-    float       thickness,
-    float       alpha
-) {
+void Widget::paintBorder(Canvas& canvas, Rect const& rect, float radius, Rgba color, float thickness, float alpha) {
     if (radius > 0.f) {
         canvas.outlineRounded(rect, radius, color.withAlpha(color.a * alpha), thickness);
     } else {

@@ -48,28 +48,28 @@ ll::event::ListenerPtr gJoinListener;
 [[nodiscard]] ll::io::Logger& log() { return BedrockUILib::getInstance().getSelf().getLogger(); }
 
 enum class Page : std::size_t {
-    Home     = 0,
-    Buttons  = 1,
-    Input    = 2,
-    Select   = 3,
-    Checkbox = 4,
-    Radio    = 5,
-    Text     = 6,
-    Widget   = 7,
-    Switch   = 8,
-    Spec     = 9,
-    Style    = 10,
-    Grid     = 11,
-    Table    = 12,
-    Scroll   = 13,
-    Badge    = 14,
-    FormField = 15,
-    Slider   = 16,
-    Image    = 17,
-    Custom   = 18,
-    Router   = 19,
-    Breadcrumb = 20,
-    Link     = 21,
+    Home        = 0,
+    Buttons     = 1,
+    Input       = 2,
+    Select      = 3,
+    Checkbox    = 4,
+    Radio       = 5,
+    Text        = 6,
+    Widget      = 7,
+    Switch      = 8,
+    Spec        = 9,
+    Style       = 10,
+    Grid        = 11,
+    Table       = 12,
+    Scroll      = 13,
+    Badge       = 14,
+    FormField   = 15,
+    Slider      = 16,
+    Image       = 17,
+    Custom      = 18,
+    Router      = 19,
+    Breadcrumb  = 20,
+    Link        = 21,
     ColorPicker = 22,
     MessageBox  = 23,
     NavMenu     = 24,
@@ -238,7 +238,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
 // --------------------------------------------------------------------- home page
 
 [[nodiscard]] std::unique_ptr<Widget> homePage(std::function<void(std::size_t)> navigate) {
-    auto body = column(8.f);
+    auto body        = column(8.f);
     auto entryButton = [&navigate](char const* text, Page target) {
         auto button =
             std::make_unique<Button>(text, [navigate, target] { navigate(static_cast<std::size_t>(target)); });
@@ -258,47 +258,47 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     section(
         "Form controls",
         {
-            {"Input", Page::Input},
-            {"Field", Page::FormField},
-            {"Select", Page::Select},
-            {"Checkbox", Page::Checkbox},
-            {"Radio", Page::Radio},
-            {"Switch", Page::Switch},
-            {"Slider", Page::Slider},
+            {"Input",       Page::Input      },
+            {"Field",       Page::FormField  },
+            {"Select",      Page::Select     },
+            {"Checkbox",    Page::Checkbox   },
+            {"Radio",       Page::Radio      },
+            {"Switch",      Page::Switch     },
+            {"Slider",      Page::Slider     },
             {"ColorPicker", Page::ColorPicker},
-        }
+    }
     );
     section(
         "Display",
         {
             {"Buttons", Page::Buttons},
-            {"Badge", Page::Badge},
-            {"Label", Page::Text},
-            {"Image", Page::Image},
-            {"Widget", Page::Widget},
-            {"Custom", Page::Custom},
-        }
+            {"Badge",   Page::Badge  },
+            {"Label",   Page::Text   },
+            {"Image",   Page::Image  },
+            {"Widget",  Page::Widget },
+            {"Custom",  Page::Custom },
+    }
     );
     section(
         "Navigation & overlays",
         {
-            {"Router", Page::Router},
+            {"Router",     Page::Router    },
             {"Breadcrumb", Page::Breadcrumb},
-            {"Link", Page::Link},
-            {"NavMenu", Page::NavMenu},
+            {"Link",       Page::Link      },
+            {"NavMenu",    Page::NavMenu   },
             {"MessageBox", Page::MessageBox},
-            {"Tooltip", Page::Tooltip},
-        }
+            {"Tooltip",    Page::Tooltip   },
+    }
     );
     section(
         "Reference",
         {
-            {"Spec", Page::Spec},
-            {"Style", Page::Style},
-            {"Grid", Page::Grid},
-            {"Table", Page::Table},
+            {"Spec",   Page::Spec  },
+            {"Style",  Page::Style },
+            {"Grid",   Page::Grid  },
+            {"Table",  Page::Table },
             {"Scroll", Page::Scroll},
-        }
+    }
     );
     return page("BedrockUILib", "A native widget kit. Pick a component.", std::move(body), {});
 }
@@ -764,7 +764,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
         limited->add(std::move(paragraph));
     }
 
-    auto tail = row(10.f);
+    auto tail   = row(10.f);
     auto elided = column(6.f);
     elided->add(caption("elide: one line, cut with an ellipsis"));
     {
@@ -794,10 +794,10 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
     tail->add(std::move(elided), 1.f);
     tail->add(std::move(spaced), 1.f);
 
-    auto boxes = row(8.f);
+    auto boxes     = row(8.f);
     auto addValign = [&boxes](char const* text, VAlign value) {
         auto box = std::make_unique<Stack>(Stack::Direction::Vertical);
-        box->style({.backgroundColor = Rgba::fromRgb(0x1A1D24), .borderRadius = 4.f, .padding = Padding::all(4.f)});
+        box->style({.backgroundColor = Rgba::fromRgb(0x1A1D24), .padding = Padding::all(4.f), .borderRadius = 4.f});
         box->fixedSize(150.f, 46.f);
         auto label = std::make_unique<Label>(text, 0.9f);
         label->verticalAlign(value);
@@ -920,7 +920,11 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
             .checkbox("Accept terms")
             .add(std::make_unique<Divider>())
             .button("Built by a builder", [] { log().debug("demo: spec button pressed"); })
-            .button("Button with styles", [] {}, [](bul::Button& btn) { btn.style({.backgroundColor = Rgba(0x007700)}); });
+            .button(
+                "Button with styles",
+                [] {},
+                [](bul::Button& btn) { btn.style({.backgroundColor = Rgba(0x007700)}); }
+            );
     });
 
     auto body = column(8.f);
@@ -1051,13 +1055,13 @@ void installStyleRules() {
         .backgroundColor = Rgba::fromRgb(0x161B24),
         .borderColor     = Rgba::fromRgb(0x2E3A4C),
         .borderWidth     = 1.f,
-        .borderRadius    = 10.f,
         .padding         = Padding::all(8.f),
+        .borderRadius    = 10.f,
     });
 
     sheet.type("Label").className("big").set({.fontSize = 1.6_em});
     sheet.type("Label").className("spaced").set({.letterSpacing = 2.f});
-    sheet.type("Label").className("emph").set({.fontWeight = FontWeight::Bold, .color = Rgba::fromRgb(0xFFD479)});
+    sheet.type("Label").className("emph").set({.color = Rgba::fromRgb(0xFFD479), .fontWeight = FontWeight::Bold});
     sheet.type("Label").className("quote").set({.fontStyle = FontStyle::Italic});
     sheet.type("Label").className("glitch").set({.obfuscated = true});
     sheet.type("Label").className("upper").set({.textTransform = TextTransform::Uppercase});
@@ -1070,12 +1074,14 @@ void installStyleRules() {
     sheet.type("Stack").className("rows").type("Label").pseudo("first-child").set({.color = Rgba::fromRgb(0x59A9FF)});
 
     // Attribute selector.
-    sheet.type("Badge").attr("badge", "beta").set({
-        .backgroundColor = Rgba::fromRgb(0x23324A),
-        .color           = Rgba::fromRgb(0x8CC4FF),
-        .padding         = Padding::all(3.f),
-        .borderRadius    = 4.f,
-    });
+    sheet.type("Badge")
+        .attr("badge", "beta")
+        .set({
+            .color           = Rgba::fromRgb(0x8CC4FF),
+            .backgroundColor = Rgba::fromRgb(0x23324A),
+            .padding         = Padding::all(3.f),
+            .borderRadius    = 4.f,
+        });
 
     // Components: surface, hover state, field padding and rounded corners.
     sheet.type("Button").className("danger").set({
@@ -1115,7 +1121,7 @@ void clearStyleRules() { setStyleSheet({}); }
         box->checked(true);
         group->add(std::move(box));
         auto styledButton = std::make_unique<Button>("Styled button");
-        styledButton->style({.backgroundColor = Rgba::fromRgb(0x46A758), .color = Rgba::fromRgb(0x0E1116)});
+        styledButton->style({.color = Rgba::fromRgb(0x0E1116), .backgroundColor = Rgba::fromRgb(0x46A758)});
         group->add(std::move(styledButton));
         body->add(std::move(group));
     }
@@ -1253,8 +1259,8 @@ void clearStyleRules() { setStyleSheet({}); }
 void installBadgeRule() {
     StyleSheet sheet;
     sheet.type("Badge").className("pill").set({
-        .backgroundColor = Rgba::fromRgb(0x23324A),
         .color           = Rgba::fromRgb(0x8CC4FF),
+        .backgroundColor = Rgba::fromRgb(0x23324A),
         .borderColor     = Rgba::fromRgb(0x8CC4FF),
         .padding         = Padding::symmetric(10.f, 2.f),
         .borderRadius    = 9.f,
@@ -1430,7 +1436,7 @@ void installBadgeRule() {
 
     body->add(caption("readOnly and disabled"));
     {
-        auto states = row(8.f);
+        auto states   = row(8.f);
         auto readOnly = std::make_unique<Slider>();
         readOnly->text("Read only: 40%");
         readOnly->value(40.f);
@@ -1465,7 +1471,12 @@ void installBadgeRule() {
         body->add(std::move(field));
     }
 
-    return page("Slider", "Pick a number in a range; the label is plain text, the handle shows the value.", std::move(body), back);
+    return page(
+        "Slider",
+        "Pick a number in a range; the label is plain text, the handle shows the value.",
+        std::move(body),
+        back
+    );
 }
 
 // -------------------------------------------------------------------- image page
@@ -1475,15 +1486,15 @@ void installBadgeRule() {
 std::string ensureLocalDemoImage() {
     static unsigned char const kPng[] = {
         0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00,
-        0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0xF3, 0xFF, 0x61, 0x00, 0x00,
-        0x00, 0x01, 0x73, 0x52, 0x47, 0x42, 0x00, 0xAE, 0xCE, 0x1C, 0xE9, 0x00, 0x00, 0x00, 0x04, 0x67, 0x41, 0x4D,
-        0x41, 0x00, 0x00, 0xB1, 0x8F, 0x0B, 0xFC, 0x61, 0x05, 0x00, 0x00, 0x00, 0x09, 0x70, 0x48, 0x59, 0x73, 0x00,
-        0x00, 0x0E, 0xC3, 0x00, 0x00, 0x0E, 0xC3, 0x01, 0xC7, 0x6F, 0xA8, 0x64, 0x00, 0x00, 0x00, 0x39, 0x49, 0x44,
-        0x41, 0x54, 0x38, 0x4F, 0x63, 0x88, 0x5C, 0xF9, 0xFF, 0x3F, 0x32, 0x96, 0xD3, 0xB0, 0x40, 0xC1, 0x84, 0xE4,
-        0x19, 0x08, 0x29, 0x20, 0x24, 0x3F, 0x08, 0x0C, 0x40, 0x17, 0x20, 0xA4, 0x01, 0x5D, 0x7E, 0x38, 0x18, 0x80,
-        0x2E, 0x40, 0x48, 0x03, 0xBA, 0xFC, 0x70, 0x30, 0x00, 0x5D, 0x80, 0x90, 0x06, 0x74, 0xF9, 0x61, 0x60, 0x00,
-        0x00, 0xFD, 0x93, 0x3E, 0x9F, 0x84, 0xCC, 0x30, 0x22, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE,
-        0x42, 0x60, 0x82,
+        0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0xF3, 0xFF, 0x61, 0x00,
+        0x00, 0x00, 0x01, 0x73, 0x52, 0x47, 0x42, 0x00, 0xAE, 0xCE, 0x1C, 0xE9, 0x00, 0x00, 0x00, 0x04, 0x67,
+        0x41, 0x4D, 0x41, 0x00, 0x00, 0xB1, 0x8F, 0x0B, 0xFC, 0x61, 0x05, 0x00, 0x00, 0x00, 0x09, 0x70, 0x48,
+        0x59, 0x73, 0x00, 0x00, 0x0E, 0xC3, 0x00, 0x00, 0x0E, 0xC3, 0x01, 0xC7, 0x6F, 0xA8, 0x64, 0x00, 0x00,
+        0x00, 0x39, 0x49, 0x44, 0x41, 0x54, 0x38, 0x4F, 0x63, 0x88, 0x5C, 0xF9, 0xFF, 0x3F, 0x32, 0x96, 0xD3,
+        0xB0, 0x40, 0xC1, 0x84, 0xE4, 0x19, 0x08, 0x29, 0x20, 0x24, 0x3F, 0x08, 0x0C, 0x40, 0x17, 0x20, 0xA4,
+        0x01, 0x5D, 0x7E, 0x38, 0x18, 0x80, 0x2E, 0x40, 0x48, 0x03, 0xBA, 0xFC, 0x70, 0x30, 0x00, 0x5D, 0x80,
+        0x90, 0x06, 0x74, 0xF9, 0x61, 0x60, 0x00, 0x00, 0xFD, 0x93, 0x3E, 0x9F, 0x84, 0xCC, 0x30, 0x22, 0x00,
+        0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
     };
     std::string const path = (std::filesystem::temp_directory_path() / "bedrockuilib_demo.png").string();
     std::ofstream     out{path, std::ios::binary};
@@ -1508,7 +1519,7 @@ std::string ensureLocalDemoImage() {
 
     body->add(caption("fit modes in a 64 x 24 box: contain, cover, stretch"));
     {
-        auto fits = row(8.f);
+        auto fits    = row(8.f);
         auto contain = std::make_unique<Image>("textures/ui/heart");
         contain->fixedSize(64.f, 24.f);
         contain->fit(Image::Fit::Contain);
@@ -1527,7 +1538,7 @@ std::string ensureLocalDemoImage() {
     body->add(caption("fixedSize scales the picture; tint multiplies its colours"));
     {
         auto scaled = row(8.f);
-        auto big = std::make_unique<Image>("textures/ui/heart");
+        auto big    = std::make_unique<Image>("textures/ui/heart");
         big->fixedSize(48.f, 48.f);
         big->fit(Image::Fit::Stretch);
         scaled->add(std::move(big));
@@ -1605,7 +1616,12 @@ std::string ensureLocalDemoImage() {
         body->add(std::move(buttons));
     }
 
-    return page("Custom", "Inherit Widget to write a control; register it to create it by name.", std::move(body), back);
+    return page(
+        "Custom",
+        "Inherit Widget to write a control; register it to create it by name.",
+        std::move(body),
+        back
+    );
 }
 
 // ------------------------------------------------------------------- tooltip page
@@ -1613,11 +1629,11 @@ std::string ensureLocalDemoImage() {
 [[nodiscard]] std::unique_ptr<Widget> tooltipPage(std::function<void()> back) {
     auto body = column(8.f);
 
-    auto wrap = [](std::string label, std::string tipText, Tooltip::Placement placement,
+    auto wrap = [](std::string                   label,
+                   std::string                   tipText,
+                   Tooltip::Placement            placement,
                    std::function<void(Tooltip&)> configure = {}) {
-        auto tip = std::make_unique<Tooltip>(
-            std::make_unique<Button>(std::move(label), [] {})
-        );
+        auto tip = std::make_unique<Tooltip>(std::make_unique<Button>(std::move(label), [] {}));
         tip->content(std::move(tipText));
         tip->placement(placement);
         if (configure) {
@@ -1668,15 +1684,15 @@ std::string ensureLocalDemoImage() {
         options->add(wrap("openDelay 0.3s", "Shown after 0.3 seconds", Tooltip::Placement::Top, [](Tooltip& tip) {
             tip.openDelay(0.3f);
         }));
-        options->add(wrap("hideAfter 1.5s", "Hides itself after 1.5 seconds", Tooltip::Placement::Top, [](Tooltip& tip) {
-            tip.hideAfter(1.5f);
-        }));
+        options->add(
+            wrap("hideAfter 1.5s", "Hides itself after 1.5 seconds", Tooltip::Placement::Top, [](Tooltip& tip) {
+                tip.hideAfter(1.5f);
+            })
+        );
         options->add(wrap("No arrow", "No arrow on this bubble", Tooltip::Placement::Top, [](Tooltip& tip) {
             tip.showArrow(false);
         }));
-        options->add(wrap("Offset 8", "Offset bubble", Tooltip::Placement::Top, [](Tooltip& tip) {
-            tip.offset(8.f);
-        }));
+        options->add(wrap("Offset 8", "Offset bubble", Tooltip::Placement::Top, [](Tooltip& tip) { tip.offset(8.f); }));
         body->add(std::move(options));
     }
 
@@ -1692,9 +1708,8 @@ std::string ensureLocalDemoImage() {
         auto controls = row(8.f);
         controls->add(std::make_unique<Button>("Show tooltip", [raw] { raw->visible(true); }));
         controls->add(std::make_unique<Button>("Hide tooltip", [raw] { raw->hide(); }));
-        auto disabled = wrap("Disabled", "Never shows", Tooltip::Placement::Top, [](Tooltip& tip) {
-            tip.disabled(true);
-        });
+        auto disabled =
+            wrap("Disabled", "Never shows", Tooltip::Placement::Top, [](Tooltip& tip) { tip.disabled(true); });
         controls->add(std::move(disabled));
         body->add(std::move(controls));
     }
@@ -1839,9 +1854,9 @@ std::string ensureLocalDemoImage() {
     Label* const statusLabel = status.get();
 
     auto report = [statusLabel](char const* kind, MessageBoxAction action, std::string const& input) {
-        char const* name = action == MessageBoxAction::Confirm  ? "confirm"
-                         : action == MessageBoxAction::Cancel   ? "cancel"
-                                                                 : "close";
+        char const* name = action == MessageBoxAction::Confirm ? "confirm"
+                         : action == MessageBoxAction::Cancel  ? "cancel"
+                                                               : "close";
         std::string text = std::string{kind} + ": " + name;
         if (!input.empty()) {
             text += " (input: " + input + ")";
@@ -2095,18 +2110,26 @@ std::string ensureLocalDemoImage() {
     current->muted();
     Label* const routeLabel = current.get();
 
-    auto router    = std::make_unique<Router>();
-    Router* const nav = router.get();
+    auto          router = std::make_unique<Router>();
+    Router* const nav    = router.get();
 
-    body->add(caption("click a link: navigate(path, section, query) selects the page, scrolls to the id and carries data"));
+    body->add(
+        caption("click a link: navigate(path, section, query) selects the page, scrolls to the id and carries data")
+    );
     {
         auto links = row(6.f);
-        links->add(std::make_unique<Button>("overview", [nav] { nav->navigate("overview"); }));
-        links->add(std::make_unique<Button>("settings/audio", [nav] { nav->navigate("settings/audio"); }));
+        links->add(std::make_unique<Button>("overview", [nav] { (void)nav->navigate("overview"); }));
+        links->add(std::make_unique<Button>("settings/audio", [nav] { (void)nav->navigate("settings/audio"); }));
         links->add(std::make_unique<Button>("audio + volume + tab=2", [nav] {
-            nav->navigate("settings/audio", "volume", {{"tab", "2"}});
+            (void)nav->navigate(
+                "settings/audio",
+                "volume",
+                {
+                    {"tab", "2"}
+            }
+            );
         }));
-        links->add(std::make_unique<Button>("missing/path", [nav] { nav->navigate("missing/path"); }));
+        links->add(std::make_unique<Button>("missing/path", [nav] { (void)nav->navigate("missing/path"); }));
         body->add(std::move(links));
     }
     body->add(std::move(current));
@@ -2132,7 +2155,9 @@ std::string ensureLocalDemoImage() {
         scroll->content(std::move(content));
         auto page = column(6.f);
         page->add(std::move(scroll));
-        page->add(caption("navigating with path settings/audio, section volume and query tab=2 scrolls this list to the Volume line"));
+        page->add(caption(
+            "navigating with path settings/audio, section volume and query tab=2 scrolls this list to the Volume line"
+        ));
         return page;
     });
     router->fallback([](Route const& route) {
@@ -2142,7 +2167,7 @@ std::string ensureLocalDemoImage() {
         return page;
     });
     router->onRouteChange([routeLabel](Route const& route) { routeLabel->text("route: " + route.toString()); });
-    router->navigate("overview");
+    (void)router->navigate("overview");
 
     body->add(std::move(router));
     return page(
@@ -2206,7 +2231,7 @@ void install() {
     if (gKeyListener) {
         return;
     }
-    registerWidget<Gauge>("Gauge");
+    (void)registerWidget<Gauge>("Gauge");
     auto& bus    = ll::event::EventBus::getInstance();
     auto& logger = BedrockUILib::getInstance().getSelf().getLogger();
     gKeyListener = bus.emplaceListener<ll::event::input::KeyInputEvent>([](ll::event::input::KeyInputEvent& event) {
@@ -2223,7 +2248,7 @@ void install() {
 }
 
 void uninstall() {
-    unregisterWidget("Gauge");
+    (void)unregisterWidget("Gauge");
     auto& bus = ll::event::EventBus::getInstance();
     for (auto* listener : {&gKeyListener, &gJoinListener}) {
         if (*listener) {

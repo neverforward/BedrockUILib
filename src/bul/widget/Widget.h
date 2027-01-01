@@ -97,7 +97,7 @@ public:
     /// An attribute a stylesheet rule can select on, like the `data-*`
     /// attributes of an element: `.attr("kind", "danger")` matches
     /// `[kind=danger]`. `type`, `class` and `id` are answered automatically.
-    Widget& attr(std::string name, std::string value);
+    Widget&                                  attr(std::string name, std::string value);
     [[nodiscard]] std::optional<std::string> attribute(std::string_view name) const;
 
     /// The container this widget was added to, or nullptr for a root.
@@ -287,16 +287,16 @@ protected:
         };
     }
 
-    Rect        mBounds{};
-    Insets      mMargin{};
+    Rect   mBounds{};
+    Insets mMargin{};
     /// The margin the last measure resolved (style margin, else mMargin).
-    mutable Insets mEffectiveMargin{};
-    Style       mStyle{};
-    std::string mClassName{};
-    std::string mId{};
-    Widget*     mParent{};
-    bool        mHoveredState{};
-    bool        mFocusedState{};
+    mutable Insets                                   mEffectiveMargin{};
+    Style                                            mStyle{};
+    std::string                                      mClassName{};
+    std::string                                      mId{};
+    Widget*                                          mParent{};
+    bool                                             mHoveredState{};
+    bool                                             mFocusedState{};
     std::vector<std::pair<std::string, std::string>> mAttributes{};
 
     std::function<void()>     mOnClick;

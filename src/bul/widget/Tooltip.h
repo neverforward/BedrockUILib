@@ -48,22 +48,22 @@ public:
     Tooltip&                         content(std::string text);
     [[nodiscard]] std::string const& contentText() const noexcept { return mText; }
 
-    Tooltip&               effect(Effect value) noexcept;
-    [[nodiscard]] Effect   effect() const noexcept { return mEffect; }
+    Tooltip&             effect(Effect value) noexcept;
+    [[nodiscard]] Effect effect() const noexcept { return mEffect; }
 
-    Tooltip&                 placement(Placement value) noexcept;
-    [[nodiscard]] Placement  placement() const noexcept { return mPlacement; }
+    Tooltip&                placement(Placement value) noexcept;
+    [[nodiscard]] Placement placement() const noexcept { return mPlacement; }
 
     /// A disabled tooltip never shows, by hover or by `visible(true)`.
-    Tooltip&            disabled(bool value) noexcept;
-    [[nodiscard]] bool  disabled() const noexcept { return mDisabled; }
+    Tooltip&           disabled(bool value) noexcept;
+    [[nodiscard]] bool disabled() const noexcept { return mDisabled; }
 
     /// Extra distance between the trigger and the bubble.
     Tooltip&            offset(float value) noexcept;
     [[nodiscard]] float offset() const noexcept { return mOffset; }
 
-    Tooltip&            showArrow(bool value) noexcept;
-    [[nodiscard]] bool  showArrow() const noexcept { return mShowArrow; }
+    Tooltip&           showArrow(bool value) noexcept;
+    [[nodiscard]] bool showArrow() const noexcept { return mShowArrow; }
 
     /// Seconds to wait after hover before the bubble appears (0 = immediately).
     Tooltip&            openDelay(float seconds) noexcept;
@@ -76,18 +76,18 @@ public:
     [[nodiscard]] float hideAfter() const noexcept { return mHideAfter; }
 
     /// Whether the pointer may move into the bubble to keep the tooltip open.
-    Tooltip&            enterable(bool value) noexcept;
-    [[nodiscard]] bool  enterable() const noexcept { return mEnterable; }
+    Tooltip&           enterable(bool value) noexcept;
+    [[nodiscard]] bool enterable() const noexcept { return mEnterable; }
 
     /// Manual mode: hover does not show or hide the bubble; use `visible`.
-    Tooltip&            manual(bool value) noexcept;
-    [[nodiscard]] bool  manual() const noexcept { return mManual; }
+    Tooltip&           manual(bool value) noexcept;
+    [[nodiscard]] bool manual() const noexcept { return mManual; }
 
     /// Shows or hides the bubble programmatically (`value` / `v-model`).
-    Tooltip&            visible(bool value);
-    [[nodiscard]] bool  visible() const noexcept { return mVisible; }
-    Tooltip&            show();
-    Tooltip&            hide();
+    Tooltip&           visible(bool value);
+    [[nodiscard]] bool visible() const noexcept { return mVisible; }
+    Tooltip&           show();
+    Tooltip&           hide();
 
     /// Geometry of the bubble and its arrow after the last layout.
     [[nodiscard]] Rect bubbleRect() const noexcept { return mBubble; }
@@ -116,33 +116,33 @@ public:
 private:
     enum class ArrowDirection { Down, Up, Left, Right };
 
-    void showNow();
-    void hideNow() noexcept;
-    void updateBubble(Theme const& theme, Canvas const& canvas);
+    void                         showNow();
+    void                         hideNow() noexcept;
+    void                         updateBubble(Theme const& theme, Canvas const& canvas);
     [[nodiscard]] ArrowDirection arrowDirection() const noexcept;
 
-    std::string              mText{};
-    Effect                   mEffect{Effect::Dark};
-    Placement                mPlacement{Placement::Bottom};
-    bool                     mDisabled{};
-    float                    mOffset{};
-    bool                     mShowArrow{true};
-    float                    mOpenDelay{};
-    float                    mHideAfter{};
-    bool                     mEnterable{true};
-    bool                     mManual{};
-    bool                     mVisible{};
-    bool                     mHovered{};
-    bool                     mChildHovered{};
-    bool                     mOpenPending{};
-    bool                     mSuppressed{};
+    std::string                           mText{};
+    Effect                                mEffect{Effect::Dark};
+    Placement                             mPlacement{Placement::Bottom};
+    bool                                  mDisabled{};
+    float                                 mOffset{};
+    bool                                  mShowArrow{true};
+    float                                 mOpenDelay{};
+    float                                 mHideAfter{};
+    bool                                  mEnterable{true};
+    bool                                  mManual{};
+    bool                                  mVisible{};
+    bool                                  mHovered{};
+    bool                                  mChildHovered{};
+    bool                                  mOpenPending{};
+    bool                                  mSuppressed{};
     std::chrono::steady_clock::time_point mOpenDeadline{};
     std::chrono::steady_clock::time_point mShownAt{};
-    Point                    mPointer{};
-    Rect                     mBubble{};
-    Rect                     mArrow{};
-    std::vector<std::string> mTextLines{};
-    float                    mLineHeight{};
+    Point                                 mPointer{};
+    Rect                                  mBubble{};
+    Rect                                  mArrow{};
+    std::vector<std::string>              mTextLines{};
+    float                                 mLineHeight{};
 };
 
 } // namespace bul

@@ -56,28 +56,28 @@ public:
 
     /// The route asked for last (the pending one when a navigation is waiting
     /// for the next measure or layout).
-    [[nodiscard]] Route const& route() const noexcept { return mPending ? mPendingRoute : mRoute; }
+    [[nodiscard]] Route const&       route() const noexcept { return mPending ? mPendingRoute : mRoute; }
     [[nodiscard]] std::string const& currentPath() const noexcept { return route().path; }
-    [[nodiscard]] Widget*           currentPage() const noexcept { return mPage.get(); }
+    [[nodiscard]] Widget*            currentPage() const noexcept { return mPage.get(); }
 
-    [[nodiscard]] bool                       hasPage(std::string_view path) const;
-    [[nodiscard]] std::vector<std::string>   paths() const;
-    [[nodiscard]] bool                       hasFallback() const noexcept { return mFallback != nullptr; }
+    [[nodiscard]] bool                     hasPage(std::string_view path) const;
+    [[nodiscard]] std::vector<std::string> paths() const;
+    [[nodiscard]] bool                     hasFallback() const noexcept { return mFallback != nullptr; }
 
     /// Runs after a page is built and swapped to; the new route is passed in.
     Router& onRouteChange(std::function<void(Route const& route)> callback);
 
     [[nodiscard]] std::vector<Widget*> children() const override;
 
-    [[nodiscard]] Size measureContent(float availableWidth, Theme const&, Canvas const&) const override;
-    void               layout(Rect const& outer, Theme const&, Canvas const&) override;
-    void               paintContent(Canvas&, Theme const&) const override;
+    [[nodiscard]] Size    measureContent(float availableWidth, Theme const&, Canvas const&) const override;
+    void                  layout(Rect const& outer, Theme const&, Canvas const&) override;
+    void                  paintContent(Canvas&, Theme const&) const override;
     [[nodiscard]] Widget* hitTest(Point point) override;
-    void               setControlState(ControlState const& state) override;
-    void               collectFocusables(std::vector<Widget*>& out) override;
-    void               collectOverlays(std::vector<Widget*>& out) override;
-    [[nodiscard]] bool     wheel(Point point, float delta) override;
-    [[nodiscard]] bool     wheelX(Point point, float delta) override;
+    void                  setControlState(ControlState const& state) override;
+    void                  collectFocusables(std::vector<Widget*>& out) override;
+    void                  collectOverlays(std::vector<Widget*>& out) override;
+    [[nodiscard]] bool    wheel(Point point, float delta) override;
+    [[nodiscard]] bool    wheelX(Point point, float delta) override;
 
 private:
     struct Entry {
@@ -91,14 +91,14 @@ private:
     /// Scrolls the scroll views above the widget named by the section.
     void scrollToSection() const;
 
-    std::vector<Entry>                                 mPages{};
-    PageFactory                                        mFallback{};
-    std::vector<std::function<void(Route const&)>>     mCallbacks{};
-    mutable std::unique_ptr<Widget>                    mPage{};
-    mutable Route                                      mRoute{};
-    mutable Route                                      mPendingRoute{};
-    mutable bool                                       mPending{};
-    mutable bool                                       mSectionPending{};
+    std::vector<Entry>                             mPages{};
+    PageFactory                                    mFallback{};
+    std::vector<std::function<void(Route const&)>> mCallbacks{};
+    mutable std::unique_ptr<Widget>                mPage{};
+    mutable Route                                  mRoute{};
+    mutable Route                                  mPendingRoute{};
+    mutable bool                                   mPending{};
+    mutable bool                                   mSectionPending{};
 };
 
 } // namespace bul

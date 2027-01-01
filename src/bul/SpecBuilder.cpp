@@ -180,11 +180,7 @@ Builder& Builder::breadcrumb(std::vector<std::string> trail, std::function<void(
     return *this;
 }
 
-Builder& Builder::link(
-    std::string                       text,
-    std::function<void()>             onClick,
-    std::function<void(bul::Link&)>   configure
-) {
+Builder& Builder::link(std::string text, std::function<void()> onClick, std::function<void(bul::Link&)> configure) {
     auto widget = std::make_unique<bul::Link>(std::move(text), std::move(onClick));
     if (configure) {
         configure(*widget);
@@ -211,11 +207,7 @@ Builder& Builder::navMenu(std::function<void(bul::NavMenu&)> configure) {
     return *this;
 }
 
-Builder& Builder::tooltip(
-    std::string                        triggerText,
-    std::string                        content,
-    std::function<void(bul::Tooltip&)> configure
-) {
+Builder& Builder::tooltip(std::string triggerText, std::string content, std::function<void(bul::Tooltip&)> configure) {
     auto trigger = std::make_unique<bul::Label>(std::move(triggerText));
     auto widget  = std::make_unique<bul::Tooltip>(std::move(trigger));
     widget->content(std::move(content));

@@ -230,9 +230,9 @@ void Select::paintContent(Canvas& canvas, Theme const& theme) const {
 
     // While the popup is open the pointer is claimed by the overlay, so the
     // trigger must not read "hovered" and light up for the whole screen.
-    bool const lit    = mHovered && !mOpen && !disabled();
-    Rgba       surface = theme.background.value_or(lit ? theme.inputHover : theme.input);
-    float const radius = theme.borderRadius;
+    bool const  lit     = mHovered && !mOpen && !disabled();
+    Rgba        surface = theme.background.value_or(lit ? theme.inputHover : theme.input);
+    float const radius  = theme.borderRadius;
     Widget::paintBox(canvas, mBounds, radius, surface, fade, theme.borderWidth.value_or(kBorder));
 
     float const textX = mBounds.x + kBorder + kPadX;

@@ -224,8 +224,11 @@ void Field::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) 
         mDescription->layout({mBounds.x, leftY, leftWidth, descriptionSize.height}, resolved, canvas);
     }
     if (mControl) {
-        mControl
-            ->layout({controlX, centerY - controlSize.height / 2.f, controlWidth, controlSize.height}, resolved, canvas);
+        mControl->layout(
+            {controlX, centerY - controlSize.height / 2.f, controlWidth, controlSize.height},
+            resolved,
+            canvas
+        );
     }
 }
 

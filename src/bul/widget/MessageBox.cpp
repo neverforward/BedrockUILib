@@ -101,7 +101,7 @@ std::vector<std::string> wrapText(Canvas const& canvas, std::string_view text, f
     auto const splitLongWord = [&](std::string& target, std::string const& source) {
         std::string chunk;
         for (std::size_t i = 0; i < source.size();) {
-            std::size_t const next = nextCodePoint(source, i);
+            std::size_t const next      = nextCodePoint(source, i);
             std::string       candidate = chunk;
             candidate.append(source, i, next - i);
             if (!chunk.empty() && canvas.textWidth(candidate, scale) > maxWidth) {
@@ -246,21 +246,22 @@ void MessageBox::layout(Rect const& outer, Theme const& theme, Canvas const& can
 }
 
 void MessageBox::relayout(Theme const& theme, Canvas const& canvas) {
-    mTitleScale = theme.fontScale * 1.35f;
-    mLineHeight = canvas.lineHeight(theme.fontScale);
+    mTitleScale         = theme.fontScale * 1.35f;
+    mLineHeight         = canvas.lineHeight(theme.fontScale);
     float const screenW = mBounds.width;
     float const screenH = mBounds.height;
 
-    float const titleH = canvas.lineHeight(mTitleScale);
-    mTitleWidth        = mOptions.title.empty() ? 0.f : canvas.textWidth(mOptions.title, mTitleScale);
+    float const titleH  = canvas.lineHeight(mTitleScale);
+    mTitleWidth         = mOptions.title.empty() ? 0.f : canvas.textWidth(mOptions.title, mTitleScale);
     bool const  hasIcon = mOptions.type != MessageBoxType::None;
     float const icon    = hasIcon ? kIconSize : 0.f;
     float const iconGap = hasIcon ? kIconGap : 0.f;
     float const inputH  = mLineHeight + 2.f * kInputPad;
     float const errorH  = (mOptions.showInput && mOptions.inputValidator) ? kErrorGap + mLineHeight : 0.f;
-    float const cancelW = mOptions.showCancelButton
-                              ? std::max(48.f, canvas.textWidth(mOptions.cancelButtonText, theme.fontScale) + 2.f * kButtonPadX)
-                              : 0.f;
+    float const cancelW =
+        mOptions.showCancelButton
+            ? std::max(48.f, canvas.textWidth(mOptions.cancelButtonText, theme.fontScale) + 2.f * kButtonPadX)
+            : 0.f;
     float const confirmW =
         mOptions.showConfirmButton
             ? std::max(48.f, canvas.textWidth(mOptions.confirmButtonText, theme.fontScale) + 2.f * kButtonPadX)
@@ -274,22 +275,21 @@ void MessageBox::relayout(Theme const& theme, Canvas const& canvas) {
     mHasMessage            = !mOptions.message.empty();
     mHasButtons            = cancelW > 0.f || confirmW > 0.f;
 
-    float const desired = std::max({
+    float const desired  = std::max({
         mTitleWidth + (mOptions.showClose ? 20.f : 0.f),
         messageW + icon + iconGap,
         buttonsW,
         mOptions.showInput ? 220.f : 0.f,
     });
-    float width = std::clamp(desired + 2.f * kPadX, kMinWidth, maxDialogW);
-    width       = std::min(width, std::max(screenW - 16.f, 120.f));
+    float       width    = std::clamp(desired + 2.f * kPadX, kMinWidth, maxDialogW);
+    width                = std::min(width, std::max(screenW - 16.f, 120.f));
     float const contentW = width - 2.f * kPadX;
     mMessageTextWidth    = std::max(contentW - icon - iconGap, 40.f);
     mMessageLines.clear();
     if (mHasMessage) {
         mMessageLines = wrapText(canvas, mOptions.message, mMessageTextWidth, theme.fontScale);
     }
-    float const messageH =
-        mMessageLines.empty() ? 0.f : static_cast<float>(mMessageLines.size()) * mLineHeight;
+    float const messageH = mMessageLines.empty() ? 0.f : static_cast<float>(mMessageLines.size()) * mLineHeight;
 
     float height = kPadY + (mOptions.title.empty() ? 0.f : titleH)
                  + (mHasMessage ? (mOptions.title.empty() ? 0.f : kTitleGap) + messageH : 0.f)
@@ -316,22 +316,22 @@ void MessageBox::relayout(Theme const& theme, Canvas const& canvas) {
     mIconRect  = {};
     mInputRect = {};
     if (mHasMessage) {
-        y += mOptions.title.empty() ? 0.f : kTitleGap;
-        mMessageStartY = y;
+        y              += mOptions.title.empty() ? 0.f : kTitleGap;
+        mMessageStartY  = y;
         if (hasIcon) {
-            mIconRect      = {mDialog.x + kPadX, y + std::max((mLineHeight - kIconSize) / 2.f, 0.f), kIconSize, kIconSize};
-            mMessageTextX  = mDialog.x + kPadX + kIconSize + kIconGap;
+            mIconRect = {mDialog.x + kPadX, y + std::max((mLineHeight - kIconSize) / 2.f, 0.f), kIconSize, kIconSize};
+            mMessageTextX = mDialog.x + kPadX + kIconSize + kIconGap;
         } else {
             mMessageTextX = mDialog.x + kPadX;
         }
         y += messageH;
     }
     if (mOptions.showInput) {
-        y += kInputGap;
-        mInputRect   = {mDialog.x + kPadX, y, contentW, inputH};
-        y           += inputH;
-        mInputErrorY = y + kErrorGap;
-        y           += errorH;
+        y            += kInputGap;
+        mInputRect    = {mDialog.x + kPadX, y, contentW, inputH};
+        y            += inputH;
+        mInputErrorY  = y + kErrorGap;
+        y            += errorH;
     } else {
         mInputErrorY = 0.f;
     }
@@ -339,11 +339,11 @@ void MessageBox::relayout(Theme const& theme, Canvas const& canvas) {
     mConfirmRect = {};
     if (mHasButtons) {
         y += kButtonGap;
-        float bx = mOptions.center ? mDialog.x + kPadX + (contentW - buttonsW) / 2.f
-                                   : mDialog.right() - kPadX - buttonsW;
+        float bx =
+            mOptions.center ? mDialog.x + kPadX + (contentW - buttonsW) / 2.f : mDialog.right() - kPadX - buttonsW;
         if (mOptions.showCancelButton) {
-            mCancelRect = {bx, y, cancelW, kButtonHeight};
-            bx += cancelW + bothW;
+            mCancelRect  = {bx, y, cancelW, kButtonHeight};
+            bx          += cancelW + bothW;
         }
         if (mOptions.showConfirmButton) {
             mConfirmRect = {bx, y, confirmW, kButtonHeight};
@@ -379,8 +379,8 @@ void MessageBox::paintContent(Canvas& canvas, Theme const& theme) const {
     }
 
     if (mOptions.showClose) {
-        bool const hot = mCloseRect.contains(mPointer);
-        Rgba const ink = hot ? theme.accent : theme.textMuted;
+        bool const  hot = mCloseRect.contains(mPointer);
+        Rgba const  ink = hot ? theme.accent : theme.textMuted;
         Point const c{mCloseRect.x + mCloseRect.width / 2.f, mCloseRect.y + mCloseRect.height / 2.f};
         float const r = mCloseRect.width * 0.32f;
         drawStroke(canvas, {c.x - r, c.y - r}, {c.x + r, c.y + r}, 1.5f, ink);
@@ -462,20 +462,14 @@ void MessageBox::paintContent(Canvas& canvas, Theme const& theme) const {
         if (rect.width <= 0.f || rect.height <= 0.f) {
             return;
         }
-        bool const hot     = rect.contains(mPointer);
-        Rgba const fill    = primary ? (hot ? theme.primaryHover : theme.primary) : (hot ? theme.buttonHover : theme.button);
-        Rgba const edge    = primary ? fill : theme.panelBorder;
-        Rgba const ink     = primary ? theme.primaryText : theme.text;
+        bool const hot = rect.contains(mPointer);
+        Rgba const fill =
+            primary ? (hot ? theme.primaryHover : theme.primary) : (hot ? theme.buttonHover : theme.button);
+        Rgba const edge = primary ? fill : theme.panelBorder;
+        Rgba const ink  = primary ? theme.primaryText : theme.text;
         Widget::paintBox(canvas, rect, theme.borderRadius, fill, 1.f, 1.f);
         Widget::paintBorder(canvas, rect, theme.borderRadius, edge, 1.f, 1.f);
-        canvas.text(
-            label,
-            {rect.x, rect.y + (rect.height - lineHeight) / 2.f},
-            rect.width,
-            ink,
-            scale,
-            Align::Center
-        );
+        canvas.text(label, {rect.x, rect.y + (rect.height - lineHeight) / 2.f}, rect.width, ink, scale, Align::Center);
     };
     if (mOptions.showCancelButton) {
         drawButton(mCancelRect, mOptions.cancelButtonText, false);

@@ -31,7 +31,9 @@ public:
 
     [[nodiscard]] std::string_view typeName() const noexcept override { return kTypeName; }
 
-    [[nodiscard]] bool state(std::string_view name) const override { return name == "disabled" ? disabled() : name == "invalid" ? invalid() : Widget::state(name); }
+    [[nodiscard]] bool state(std::string_view name) const override {
+        return name == "disabled" ? disabled() : name == "invalid" ? invalid() : Widget::state(name);
+    }
 
     /// Applies a spec node; the spec layer calls this so the mapping lives here.
     Input& apply(spec::Input const& node);

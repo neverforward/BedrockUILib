@@ -12,20 +12,22 @@ namespace bul {
 /// receive it as their canvas, and the factor composes.
 class AlphaCanvas final : public Canvas {
 public:
-    AlphaCanvas(Canvas& inner, float opacity)
-    : mInner(inner),
-      mOpacity(std::clamp(opacity, 0.f, 1.f)) {}
+    AlphaCanvas(Canvas& inner, float opacity) : mInner(inner), mOpacity(std::clamp(opacity, 0.f, 1.f)) {}
 
-    void fill(Rect const& rect, Rgba color, float alpha = 1.f) override {
-        mInner.fill(rect, color, alpha * mOpacity);
-    }
+    void fill(Rect const& rect, Rgba color, float alpha = 1.f) override { mInner.fill(rect, color, alpha * mOpacity); }
 
     void outline(Rect const& rect, Rgba color, float thickness = 1.f) override {
         mInner.outline(rect, color.withAlpha(color.a * mOpacity), thickness);
     }
 
-    void text(std::string_view text, Point topLeft, float boxWidth, Rgba color, float size, Align align = Align::Left)
-        override {
+    void text(
+        std::string_view text,
+        Point            topLeft,
+        float            boxWidth,
+        Rgba             color,
+        float            size,
+        Align            align = Align::Left
+    ) override {
         mInner.text(text, topLeft, boxWidth, color.withAlpha(color.a * mOpacity), size, align);
     }
 

@@ -247,9 +247,9 @@ void Input::paintContent(Canvas& canvas, Theme const& theme) const {
     if (theme.border) {
         border = *theme.border;
     }
-    bool const lit     = mHovered && !disabled();
-    Rgba       surface = theme.background.value_or(lit ? theme.inputHover : theme.input);
-    float const radius = theme.borderRadius;
+    bool const  lit     = mHovered && !disabled();
+    Rgba        surface = theme.background.value_or(lit ? theme.inputHover : theme.input);
+    float const radius  = theme.borderRadius;
     Widget::paintBox(canvas, mBounds, radius, surface, fade, theme.borderWidth.value_or(kBorder));
     if (mKind == Kind::File) {
         paintFile(canvas, theme, metrics, fade);

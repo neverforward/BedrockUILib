@@ -16,9 +16,7 @@ namespace bul {
 // compound; every accessor mutates that selector and returns the builder so the
 // calls chain into `set`.
 
-StyleSheet::Builder::Builder(StyleSheet& sheet, Selector selector)
-: mSheet(sheet),
-  mSelector(std::move(selector)) {}
+StyleSheet::Builder::Builder(StyleSheet& sheet, Selector selector) : mSheet(sheet), mSelector(std::move(selector)) {}
 
 StyleSheet::Builder& StyleSheet::Builder::next(Combinator combinator) {
     mNext = combinator;
@@ -176,9 +174,7 @@ Style StyleSheet::styleFor(Widget const& widget) const {
 }
 
 Style StyleSheet::styleFor(std::string_view type, std::string_view className, std::string_view id) const {
-    return resolveRules(mRules, [&](Selector const& selector) {
-        return selector.matches(type, className, id);
-    });
+    return resolveRules(mRules, [&](Selector const& selector) { return selector.matches(type, className, id); });
 }
 
 // ------------------------------------------------------------------ the sheet

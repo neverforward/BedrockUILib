@@ -29,7 +29,12 @@ public:
 
     [[nodiscard]] std::vector<Widget*> children() const override;
 
-    [[nodiscard]] bool state(std::string_view name) const override { return name == "disabled" ? disabled() : name == "invalid" ? invalid() : name == "read-only" ? readOnly() : Widget::state(name); }
+    [[nodiscard]] bool state(std::string_view name) const override {
+        return name == "disabled"  ? disabled()
+             : name == "invalid"   ? invalid()
+             : name == "read-only" ? readOnly()
+                                   : Widget::state(name);
+    }
 
     /// Applies a spec node; the spec layer calls this so the mapping lives here.
     RadioGroup& apply(spec::RadioGroup const& node);

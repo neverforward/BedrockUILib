@@ -18,11 +18,8 @@ struct Length {
 
     constexpr Length() noexcept = default;
     /// A bare number is a GUI unit.
-    constexpr Length(float value) noexcept
-    : value(value) {}
-    constexpr Length(float value, Unit unit) noexcept
-    : value(value),
-      unit(unit) {}
+    constexpr Length(float value) noexcept : value(value) {}
+    constexpr Length(float value, Unit unit) noexcept : value(value), unit(unit) {}
 
     /// The length in GUI units, given the base font height to resolve relative
     /// units against.

@@ -129,10 +129,10 @@ uploadLocalTexture(MinecraftUIRenderContext const& context, std::string const& p
     if (entry.location != nullptr) {
         return entry.location;
     }
-    int         width    = 0;
-    int         height   = 0;
-    int         channels = 0;
-    stbi_uc*    pixels   = stbi_load(path.c_str(), &width, &height, &channels, 4);
+    int      width    = 0;
+    int      height   = 0;
+    int      channels = 0;
+    stbi_uc* pixels   = stbi_load(path.c_str(), &width, &height, &channels, 4);
     if (pixels == nullptr || width <= 0 || height <= 0) {
         if (pixels != nullptr) {
             stbi_image_free(pixels);
@@ -152,14 +152,16 @@ uploadLocalTexture(MinecraftUIRenderContext const& context, std::string const& p
         mce::ImageUsage::SRGB
     );
     image.mAlphaUsage = mce::AlphaUsage::Transparent;
-    image.setRawImage(mce::Blob(
-        reinterpret_cast<std::uint8_t const*>(pixels),
-        static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4
-    ));
+    image.setRawImage(
+        mce::Blob(
+            reinterpret_cast<std::uint8_t const*>(pixels),
+            static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4
+        )
+    );
     stbi_image_free(pixels);
 
-    static std::size_t nextId = 0;
-    std::string const  id     = "bedrockuilib/local/" + std::to_string(nextId++);
+    static std::size_t nextId   = 0;
+    std::string const  id       = "bedrockuilib/local/" + std::to_string(nextId++);
     auto const*        location = new ResourceLocation(Core::PathView(id), ResourceFileSystem::Raw);
     group->uploadTexture(*location, cg::ImageBuffer(std::move(image)));
     entry.location = location;
@@ -351,7 +353,7 @@ float Painter::textWidth(std::string_view text, float scale) const {
             return it->second;
         }
     }
-    float const width = static_cast<float>(mContext.getLineLength(mFont, std::string{text}, scale, false));
+    float const     width = static_cast<float>(mContext.getLineLength(mFont, std::string{text}, scale, false));
     std::lock_guard guard{mutex};
     if (cache.size() >= 8192u) {
         cache.clear();

@@ -83,19 +83,12 @@ public:
     /// A text-only link that runs `onClick` when clicked.
     Builder& link(std::string text, std::function<void()> onClick = {}, std::function<void(bul::Link&)> configure = {});
     /// A colour picker; `configure` may set size, alpha, format, predefine and events.
-    Builder& colorPicker(
-        Rgba                               value     = Rgba::fromRgb(0x409EFF),
-        std::function<void(bul::ColorPicker&)> configure = {}
-    );
+    Builder& colorPicker(Rgba value = Rgba::fromRgb(0x409EFF), std::function<void(bul::ColorPicker&)> configure = {});
     /// A navigation menu; `configure` adds items and may set mode, collapse and events.
     Builder& navMenu(std::function<void(bul::NavMenu&)> configure = {});
     /// A label wrapped in a tooltip showing `content` on hover; `configure` may
     /// set placement, effect, delays and the rest of the tooltip options.
-    Builder& tooltip(
-        std::string                        triggerText,
-        std::string                        content,
-        std::function<void(bul::Tooltip&)> configure = {}
-    );
+    Builder& tooltip(std::string triggerText, std::string content, std::function<void(bul::Tooltip&)> configure = {});
     Builder&
     input(std::string placeholder = {}, std::string value = {}, std::function<void(bul::Input&)> configure = {});
     Builder& checkbox(std::string text, bool checked = false, std::function<void(bul::Checkbox&)> configure = {});

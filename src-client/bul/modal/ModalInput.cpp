@@ -331,8 +331,7 @@ void installInput() {
                         // Shift+wheel scrolls sideways (wheelX).
                         constexpr float kWheelDelta = 120.f;
                         float const     delta       = -static_cast<float>(event.buttonData()) / kWheelDelta;
-                        bool const      consumed =
-                            isDown(VK_SHIFT) ? root->wheelX(point, delta) : root->wheel(point, delta);
+                        bool const consumed = isDown(VK_SHIFT) ? root->wheelX(point, delta) : root->wheel(point, delta);
                         log().debug(
                             "bul: wheel at ({:.0f}, {:.0f}) data {} delta {:.2f} consumed {}",
                             point.x,

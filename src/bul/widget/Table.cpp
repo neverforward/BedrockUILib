@@ -100,8 +100,7 @@ Size Table::measureContent(float availableWidth, Theme const& theme, Canvas cons
 }
 
 void Table::layout(Rect const& outer, Theme const& theme, Canvas const& canvas) {
-    Theme const resolved = resolvedTheme(theme);
-    mBounds              = contentRect(outer);
+    mBounds = contentRect(outer);
     if (mColumns.empty() || mRows.empty()) {
         return;
     }

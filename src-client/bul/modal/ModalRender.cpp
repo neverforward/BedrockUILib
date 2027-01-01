@@ -22,7 +22,7 @@ namespace {
 void drawModal(MinecraftUIRenderContext& context) {
     // A window paints with the theme of the module that opened it, so another
     // module changing its own theme does not recolour this window.
-    Theme const     theme   = themeOfModule(windowOwner);
+    Theme const     theme = themeOfModule(windowOwner);
     gfx::GameCanvas canvas{context};
     Rect const      screen = canvas.screen();
     canvas.fill(screen, Rgba{0.f, 0.f, 0.f, 1.f}, theme.scrim);
@@ -46,12 +46,12 @@ void drawModal(MinecraftUIRenderContext& context) {
         // The window is the content size plus its own padding: measuring the tree
         // gives the children only, so shrinking the frame by the padding used to clip
         // the last child (the button) outside it.
-        float const padding    = theme.windowPadding;
-        float const maxWidth   = std::min(screen.width * 0.7f, 360.f);
-        Size const  wanted     = root->measure(std::max(maxWidth - 2.f * padding, 40.f), theme, canvas);
-        width                  = std::min(wanted.width + 2.f * padding, maxWidth);
-        height                 = std::min(wanted.height + 2.f * padding, screen.height * 0.85f);
-        window                 = Rect::fromCenterSize({screen.width / 2.f, screen.height / 2.f}, width, height);
+        float const padding  = theme.windowPadding;
+        float const maxWidth = std::min(screen.width * 0.7f, 360.f);
+        Size const  wanted   = root->measure(std::max(maxWidth - 2.f * padding, 40.f), theme, canvas);
+        width                = std::min(wanted.width + 2.f * padding, maxWidth);
+        height               = std::min(wanted.height + 2.f * padding, screen.height * 0.85f);
+        window               = Rect::fromCenterSize({screen.width / 2.f, screen.height / 2.f}, width, height);
         root->layout(window.inset(padding, padding), theme, canvas);
         // The layout may have swapped a Router's page (destroying the old page);
         // clear pointers into it before hover handling touches them.

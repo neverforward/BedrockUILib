@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 During 0.x only source compatibility is promised. Breaking changes are listed
 under `### Changed`.
 
-## [Unreleased]
+## [26.60.3] - 2027-01-01
 
 ### Added
 
@@ -118,6 +118,10 @@ under `### Changed`.
 
 ### Changed
 
+- `lip.toml` follows the current LeviLamina mod template: the client variant now
+  depends on the bare `github.com/LiteLDev/LeviLamina` (`>26.60.6 <26.61.0`)
+  instead of the old `#client` form, and the bug report form matches the
+  template's fields.
 - Documentation: the component sidebar and overview are grouped into Form
   controls, Display, Navigation & overlays and Layout & reference, matching the
   demo gallery's home page.

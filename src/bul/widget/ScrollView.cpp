@@ -38,8 +38,8 @@ float ScrollView::contentAreaHeight() const noexcept {
 ScrollView& ScrollView::scrollTo(float value) {
     // Before the first layout there is no content size to clamp against, so the
     // request is kept and clamped when the content is laid out.
-    mOffset = mContentHeight > 0.f ? layout::clampScroll(value, {mContentHeight, contentAreaHeight()})
-                                   : std::max(value, 0.f);
+    mOffset =
+        mContentHeight > 0.f ? layout::clampScroll(value, {mContentHeight, contentAreaHeight()}) : std::max(value, 0.f);
     return *this;
 }
 
@@ -80,9 +80,9 @@ void ScrollView::layout(Rect const& outer, Theme const& theme, Canvas const& can
     bool  showHorizontal{};
     Size  contentSize{};
     for (int pass = 0; pass < 3; ++pass) {
-        contentSize    = mContent->measure(availWidth, resolved, canvas);
-        showVertical   = mScrollbar && contentSize.height > availHeight;
-        showHorizontal = mScrollbar && contentSize.width > availWidth;
+        contentSize            = mContent->measure(availWidth, resolved, canvas);
+        showVertical           = mScrollbar && contentSize.height > availHeight;
+        showHorizontal         = mScrollbar && contentSize.width > availWidth;
         float const nextWidth  = std::max(mBounds.width - (showVertical ? kLane : 0.f), 0.f);
         float const nextHeight = std::max(mBounds.height - (showHorizontal ? kLane : 0.f), 0.f);
         if (nextWidth == availWidth && nextHeight == availHeight) {
