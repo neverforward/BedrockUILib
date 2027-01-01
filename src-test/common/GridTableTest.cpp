@@ -73,6 +73,24 @@ TEST(Grid, MeasureIsTheCellsOfTheLargestChild) {
     EXPECT_EQ(size.height, 24.f); // 2 * 10 + 4
 }
 
+TEST(Grid, MeasureFitsTheAvailableWidthIncludingGaps) {
+    bul::test::FakeCanvas canvas;
+    bul::Theme const      theme = testTheme();
+
+    bul::Grid grid{4};
+    grid.gap(8.f);
+    for (int i = 0; i < 4; ++i) {
+        grid.add(std::make_unique<Fixed>(200.f, 10.f));
+    }
+    bul::Size const size = grid.measure(336.f, theme, canvas);
+    EXPECT_LE(size.width, 336.f); // cells plus gaps never exceed the available width
+    EXPECT_EQ(size.width, 336.f);
+
+    // Without a constraint the natural cell width is used, gaps included.
+    bul::Size const natural = grid.measure(0.f, theme, canvas);
+    EXPECT_EQ(natural.width, 200.f * 4.f + 8.f * 3.f);
+}
+
 TEST(Grid, HitTestFindsTheChildUnderThePoint) {
     bul::test::FakeCanvas canvas;
     bul::Theme const      theme = testTheme();

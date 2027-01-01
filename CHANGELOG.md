@@ -118,6 +118,12 @@ under `### Changed`.
 
 ### Changed
 
+- Documentation: the component sidebar and overview are grouped into Form
+  controls, Display, Navigation & overlays and Layout & reference, matching the
+  demo gallery's home page.
+- `Grid`: measuring no longer adds the column gaps on top of the available width,
+  so a grid that fills its space does not make a surrounding `ScrollView` scroll
+  horizontally.
 - `NavMenu`: hover popups now wait `hideDelay` (0.3 s by default) before closing,
   so the pointer can cross the gap between an item and its popup or nested
   submenu; `hideDelay(0)` closes at once.

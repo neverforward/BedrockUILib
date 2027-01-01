@@ -238,39 +238,69 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
 // --------------------------------------------------------------------- home page
 
 [[nodiscard]] std::unique_ptr<Widget> homePage(std::function<void(std::size_t)> navigate) {
-    auto menu  = column(6.f);
-    auto entry = [&menu, &navigate](char const* text, Page target) {
+    auto body = column(8.f);
+    auto entryButton = [&navigate](char const* text, Page target) {
         auto button =
             std::make_unique<Button>(text, [navigate, target] { navigate(static_cast<std::size_t>(target)); });
         button->type(Button::Type::Outline);
-        menu->add(std::move(button));
+        return button;
     };
-    entry("Buttons", Page::Buttons);
-    entry("Badge", Page::Badge);
-    entry("Input", Page::Input);
-    entry("Field", Page::FormField);
-    entry("Select", Page::Select);
-    entry("Checkbox", Page::Checkbox);
-    entry("Radio", Page::Radio);
-    entry("Label", Page::Text);
-    entry("Widget", Page::Widget);
-    entry("Switch", Page::Switch);
-    entry("Slider", Page::Slider);
-    entry("Image", Page::Image);
-    entry("Custom", Page::Custom);
-    entry("Router", Page::Router);
-    entry("Breadcrumb", Page::Breadcrumb);
-    entry("Link", Page::Link);
-    entry("ColorPicker", Page::ColorPicker);
-    entry("MessageBox", Page::MessageBox);
-    entry("NavMenu", Page::NavMenu);
-    entry("Tooltip", Page::Tooltip);
-    entry("Spec", Page::Spec);
-    entry("Style", Page::Style);
-    entry("Grid", Page::Grid);
-    entry("Table", Page::Table);
-    entry("Scroll", Page::Scroll);
-    return page("BedrockUILib", "A native widget kit. Pick a component.", std::move(menu), {});
+    auto section = [&body, &entryButton](char const* title, std::vector<std::pair<char const*, Page>> const& entries) {
+        body->add(caption(title));
+        auto grid = std::make_unique<Grid>(4);
+        grid->gap(8.f);
+        for (auto const& [text, target] : entries) {
+            grid->add(entryButton(text, target));
+        }
+        body->add(std::move(grid));
+    };
+
+    section(
+        "Form controls",
+        {
+            {"Input", Page::Input},
+            {"Field", Page::FormField},
+            {"Select", Page::Select},
+            {"Checkbox", Page::Checkbox},
+            {"Radio", Page::Radio},
+            {"Switch", Page::Switch},
+            {"Slider", Page::Slider},
+            {"ColorPicker", Page::ColorPicker},
+        }
+    );
+    section(
+        "Display",
+        {
+            {"Buttons", Page::Buttons},
+            {"Badge", Page::Badge},
+            {"Label", Page::Text},
+            {"Image", Page::Image},
+            {"Widget", Page::Widget},
+            {"Custom", Page::Custom},
+        }
+    );
+    section(
+        "Navigation & overlays",
+        {
+            {"Router", Page::Router},
+            {"Breadcrumb", Page::Breadcrumb},
+            {"Link", Page::Link},
+            {"NavMenu", Page::NavMenu},
+            {"MessageBox", Page::MessageBox},
+            {"Tooltip", Page::Tooltip},
+        }
+    );
+    section(
+        "Reference",
+        {
+            {"Spec", Page::Spec},
+            {"Style", Page::Style},
+            {"Grid", Page::Grid},
+            {"Table", Page::Table},
+            {"Scroll", Page::Scroll},
+        }
+    );
+    return page("BedrockUILib", "A native widget kit. Pick a component.", std::move(body), {});
 }
 
 // ------------------------------------------------------------------- button page
