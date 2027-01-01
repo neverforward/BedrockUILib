@@ -113,6 +113,7 @@ public:
     void               paintContent(Canvas&, Theme const&) const override;
     [[nodiscard]] Widget* hitTest(Point point) override;
     void               setPointer(Point point) override;
+    void               setHovered(bool hovered) override;
     void               activateAt(Point point) override;
     bool               key(KeyStroke const& stroke) override;
     [[nodiscard]] bool focusable() const noexcept override { return true; }

@@ -324,6 +324,32 @@ TEST(Tabs, StretchSharesTheHeaderWidth) {
     EXPECT_EQ(tabs.active(), "user");
 }
 
+TEST(Tabs, HoverClearsWhenPointerLeavesForPaneContent) {
+    bul::test::FakeCanvas canvas;
+    bul::Theme const      theme = testTheme();
+
+    bul::Tabs tabs;
+    addThreeTabs(tabs);
+    tabs.layout({0.f, 0.f, 300.f, 160.f}, theme, canvas);
+
+    // Config starts at x = 52 and is 64 wide; hovering it accents its label.
+    tabs.notifyHover(true);
+    tabs.setPointer({70.f, 10.f});
+    bul::test::FakeCanvas hovered;
+    tabs.paint(hovered, theme);
+    auto const* hoverTitle = findText(hovered, "Config");
+    ASSERT_NE(hoverTitle, nullptr);
+    EXPECT_EQ(hoverTitle->color, theme.accent);
+
+    // Moving onto a Label in the active pane drops hover without setPointer.
+    tabs.notifyHover(false);
+    bul::test::FakeCanvas left;
+    tabs.paint(left, theme);
+    auto const* leftTitle = findText(left, "Config");
+    ASSERT_NE(leftTitle, nullptr);
+    EXPECT_EQ(leftTitle->color, theme.text);
+}
+
 TEST(Tabs, DefaultValueAndProgrammaticActiveDoNotFireChange) {
     bul::test::FakeCanvas canvas;
     bul::Theme const      theme = testTheme();

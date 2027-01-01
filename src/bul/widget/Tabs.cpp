@@ -557,6 +557,14 @@ void Tabs::setPointer(Point point) {
     mPointerSet = true;
 }
 
+void Tabs::setHovered(bool hovered) {
+    // Moving onto a non-interactive widget in the active pane makes the host
+    // stop calling setPointer here; drop the stored pointer so tab hover ends.
+    if (!hovered) {
+        mPointerSet = false;
+    }
+}
+
 Widget* Tabs::hitTest(Point point) {
     if (!displayed() || !mBounds.contains(point)) {
         return nullptr;

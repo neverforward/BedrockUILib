@@ -216,6 +216,15 @@ Builder& Builder::tabs(std::function<void(bul::Tabs&)> configure) {
     return *this;
 }
 
+Builder& Builder::collapse(std::function<void(bul::Collapse&)> configure) {
+    auto widget = std::make_unique<bul::Collapse>();
+    if (configure) {
+        configure(*widget);
+    }
+    emit(std::move(widget));
+    return *this;
+}
+
 Builder& Builder::tooltip(std::string triggerText, std::string content, std::function<void(bul::Tooltip&)> configure) {
     auto trigger = std::make_unique<bul::Label>(std::move(triggerText));
     auto widget  = std::make_unique<bul::Tooltip>(std::move(trigger));

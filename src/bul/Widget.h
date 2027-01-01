@@ -10,6 +10,7 @@
 #include "bul/widget/Button.h"
 #include "bul/widget/Checkbox.h"
 #include "bul/widget/ColorPicker.h"
+#include "bul/widget/Collapse.h"
 #include "bul/widget/Composite.h"
 #include "bul/widget/Field.h"
 #include "bul/widget/FieldDescription.h"

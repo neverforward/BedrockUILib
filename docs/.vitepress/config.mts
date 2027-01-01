@@ -65,6 +65,7 @@ export default defineConfig({
             items: [
               { text: 'Text', link: '/components/text' },
               { text: 'Image', link: '/components/image' },
+              { text: 'Collapse', link: '/components/collapse' },
             ],
           },
           {
@@ -76,8 +77,8 @@ export default defineConfig({
               { text: 'Link', link: '/components/link' },
               { text: 'NavMenu', link: '/components/nav-menu' },
               { text: 'MessageBox', link: '/components/message-box' },
-              { text: 'Tooltip', link: '/components/tooltip' },
-          { text: 'Tabs', link: '/components/tabs' },
+          { text: 'Tooltip', link: '/components/tooltip' },
+              { text: 'Tabs', link: '/components/tabs' },
             ],
           },
           {
@@ -154,6 +155,7 @@ export default defineConfig({
                 items: [
                   { text: '文本', link: '/zh/components/text' },
                   { text: '图片', link: '/zh/components/image' },
+                  { text: '折叠面板', link: '/zh/components/collapse' },
                 ],
               },
               {
@@ -165,8 +167,8 @@ export default defineConfig({
                   { text: '链接', link: '/zh/components/link' },
                   { text: '导航菜单', link: '/zh/components/nav-menu' },
                   { text: '消息框', link: '/zh/components/message-box' },
-                  { text: '文字提示', link: '/zh/components/tooltip' },
-              { text: '标签页', link: '/zh/components/tabs' },
+              { text: '文字提示', link: '/zh/components/tooltip' },
+                  { text: '标签页', link: '/zh/components/tabs' },
                 ],
               },
               {

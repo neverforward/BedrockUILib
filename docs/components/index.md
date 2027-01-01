@@ -20,6 +20,7 @@
 | -------------------------- | ------------------------ | ---------------------------------------------- |
 | [Text](./text)             | The basic block of text  | ![Text](/components/lable.webp)                |
 | [Image](./image.md)        | A picture from the game's resources | ![Image](/components/image.webp)    |
+| [Collapse](./collapse.md)  | Collapsible panels that show content on demand | ![Collapse](/components/collapse.webp) |
 
 ## Navigation & overlays
 

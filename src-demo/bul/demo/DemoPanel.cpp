@@ -74,7 +74,8 @@ enum class Page : std::size_t {
     MessageBox  = 23,
     NavMenu     = 24,
     Tooltip     = 25,
-    Tabs        = 26
+    Tabs        = 26,
+    Collapse    = 27
 };
 
 /// The gallery's router: one page is live at a time and the widget protocol is
@@ -278,6 +279,7 @@ page(std::string title, std::string intro, std::unique_ptr<Widget> body, std::fu
             {"Image",   Page::Image  },
             {"Widget",  Page::Widget },
             {"Custom",  Page::Custom },
+            {"Collapse", Page::Collapse},
     }
     );
     section(
@@ -1696,6 +1698,89 @@ std::string ensureLocalDemoImage() {
     return page("Tabs", "Tabbed panes: plain, card and border-card, on any side.", std::move(body), back);
 }
 
+// ----------------------------------------------------------------- collapse page
+
+[[nodiscard]] std::unique_ptr<Widget> collapsePage(std::function<void()> back) {
+    auto body = column(8.f);
+
+    auto status = std::make_unique<Label>("last event: (none)");
+    status->muted();
+    Label* const statusLabel = status.get();
+
+    auto namesText = [](std::vector<std::string> const& names) {
+        if (names.empty()) {
+            return std::string{"[]"};
+        }
+        std::string text = "[";
+        for (std::size_t i = 0; i < names.size(); ++i) {
+            if (i > 0) {
+                text += ", ";
+            }
+            text += names[i];
+        }
+        text += "]";
+        return text;
+    };
+    auto onCollapseChange = [statusLabel, namesText](std::vector<std::string> const& names) {
+        statusLabel->text("change: " + namesText(names));
+    };
+    auto bodyLabel = [](std::string text) {
+        auto label = std::make_unique<Label>(std::move(text), 0.9f);
+        label->wrap(true);
+        return label;
+    };
+
+    body->add(caption("basic: click a header to expand or collapse its panel"));
+    {
+        auto collapse = std::make_unique<Collapse>();
+        collapse->item(
+            "consistency",
+            "Consistency",
+            bodyLabel("Consistent with real life and consistent within the interface: the same style, icons and wording in every place.")
+        );
+        collapse->item(
+            "feedback",
+            "Feedback",
+            bodyLabel("Operation feedback and visual feedback: show the result of every action through style updates and interactive effects.")
+        );
+        collapse->item("efficiency", "Efficiency", bodyLabel("Efficiency: keep the steps short and the layout clear."));
+        collapse->item("controllability", "Controllability", bodyLabel("Controllability: the user stays in charge of every change."));
+        collapse->onChange(onCollapseChange);
+        body->add(std::move(collapse));
+    }
+
+    body->add(caption("accordion: only one panel is open at a time"));
+    {
+        auto collapse = std::make_unique<Collapse>();
+        collapse->accordion(true);
+        collapse->activeNames({"accordion-1"});
+        collapse->item("accordion-1", "Expanded by default", bodyLabel("The active names were set before layout."));
+        collapse->item("accordion-2", "Second panel", bodyLabel("Opening this one closes the first."));
+        collapse->item("accordion-3", "Disabled panel", bodyLabel("This panel cannot be opened."), true);
+        collapse->onChange(onCollapseChange);
+        body->add(std::move(collapse));
+    }
+
+    body->add(caption("expand icon on the left, a custom text icon, and a disabled item"));
+    {
+        auto collapse = std::make_unique<Collapse>();
+        collapse->expandIconPosition(Collapse::IconPosition::Left);
+        collapse->item("left-1", "Icon on the left", bodyLabel("The chevron sits before the title."));
+        collapse->item("left-2", "Custom icon", bodyLabel("An item can replace the chevron with its own icon text."));
+        collapse->icon("left-2", "+");
+        collapse->item("left-3", "Disabled", bodyLabel("Disabled items ignore clicks and keyboard navigation."), true);
+        body->add(std::move(collapse));
+    }
+
+    body->add(std::move(status));
+    return page(
+        "Collapse",
+        "Collapsible panels: basic, accordion, and the expand icon on the left.",
+        std::move(body),
+        back
+    );
+}
+
 // ------------------------------------------------------------------- tooltip page
 
 [[nodiscard]] std::unique_ptr<Widget> tooltipPage(std::function<void()> back) {
@@ -2285,6 +2370,7 @@ std::string ensureLocalDemoImage() {
     view->add(navMenuPage(back));
     view->add(tooltipPage(back));
     view->add(tabsPage(back));
+    view->add(collapsePage(back));
     return router;
 }
 

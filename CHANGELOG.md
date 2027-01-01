@@ -123,6 +123,20 @@ under `### Changed`.
   `onEdit` events. Only the active pane is live; lazy panes build their content
   on first activation. Joins the builder's `ui.tabs(configure)`.
 - 13 tests for the tabs (373 total).
+- `Collapse`: a collapsible panel list with multi-open and `accordion` modes,
+  `expandIconPosition` (`Left` / `Right`), `activeNames` / `setActiveNames`,
+  `beforeCollapse`, `onChange`, items with `name`, `title`, `content`, custom
+  `icon` text and `disabled`, keyboard navigation, and a builder
+  `ui.collapse(configure)`. Expanded items mount their content widget; collapsed
+  items detach it from the widget tree.
+- 14 tests for the collapse (387 total).
+- A hover-leave regression test for `Collapse` and `Tabs`: moving the pointer
+  onto a non-interactive child in the content clears the header highlight (388
+  total).
+- `Collapse`: clicking a header no longer leaves a persistent focus highlight
+  on the first item; the pointer click clears the focus highlight and moves the
+  keyboard focus to the clicked header, and the highlight only returns when the
+  keyboard is used (389 total).
 
 ### Changed
 

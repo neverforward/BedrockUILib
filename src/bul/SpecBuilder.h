@@ -88,6 +88,8 @@ public:
     Builder& navMenu(std::function<void(bul::NavMenu&)> configure = {});
     /// A tabbed container; `configure` adds panes and sets type, position and events.
     Builder& tabs(std::function<void(bul::Tabs&)> configure = {});
+    /// A collapsible panel list; `configure` adds items and sets accordion, icon position and events.
+    Builder& collapse(std::function<void(bul::Collapse&)> configure = {});
     /// A label wrapped in a tooltip showing `content` on hover; `configure` may
     /// set placement, effect, delays and the rest of the tooltip options.
     Builder& tooltip(std::string triggerText, std::string content, std::function<void(bul::Tooltip&)> configure = {});
