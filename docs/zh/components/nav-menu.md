@@ -43,6 +43,31 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+或用脚本：
+
+```js
+ui.open({
+  root: {
+    type: "navmenu",
+    id: "menu",
+    mode: "horizontal",
+    trigger: "hover",
+    active: "home",
+    items: [
+      { index: "home", title: "Processing" },
+      { index: "work", title: "My work", children: [
+        { index: "work-1", title: "Option 1" },
+        { index: "work-2", title: "Option 2" }
+      ]},
+      { index: "messages", title: "Messages", disabled: true }
+    ]
+  }
+});
+```
+
+选中菜单项会上报 `{ type: "select", id: "menu", value: "work-1", path: ["work", "work-1"] }`；
+子菜单展开/收起上报 `submenu-open` / `submenu-close`，同样带 `value` 和 `path`。
+
 ## 图片
 
 ![带子菜单的横向与纵向导航菜单](/components/nav_menu.webp)

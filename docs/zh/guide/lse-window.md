@@ -32,7 +32,14 @@ ui.open({
 | `checkbox` | `text`、`checked`、`indeterminate`、`readOnly`、`disabled`、`invalid`、`required` |
 | `switch`（`toggle`） | `text`、`checked`、`readOnly`、`disabled`、`invalid`、`required` |
 | `select`（`dropdown`） | `placeholder`、`value`、`items: [{ value, label?, disabled? }]`、`disabled`、`required`、`open` |
+| `slider`（`range`） | `text`（按原样显示的标签）、`min`、`max`、`step`、`value`、`disabled`、`readOnly`、`invalid`、`required` |
 | `radio`（`radiogroup`） | `value`、`options: [{ value, text?, disabled? }]`、`direction`（`horizontal` / `vertical`）、`gap`、`disabled`、`readOnly`、`invalid`、`required` |
+| `image` | `source`（纹理路径或本地文件）、`fit`（`contain` / `cover` / `stretch`）、`tint` |
+| `link` | `text`、`size` |
+| `breadcrumb` | `separator`、`items: [字符串 \| { text, value?, clickable? }]`（最后一项是当前页） |
+| `colorpicker`（`color-picker`） | `value`、`disabled`、`size`（`medium` / `small` / `mini`）、`showAlpha`、`colorFormat`（`hex` / `rgb` / `hsl` / `hsv`）、`predefine`、`clearText`、`confirmText` |
+| `navmenu`（`nav-menu`） | `mode`（`vertical` / `horizontal`）、`collapse`、`background`、`textColor`、`activeTextColor`、`active`、`opened`、`uniqueOpened`、`trigger`（`hover` / `click`）、`hideDelay`、`router`、`collapseTransition`、`items: [{ index, title, icon, route, disabled, children }]` |
+| `tooltip` | `content`、`placement`、`effect`（`dark` / `light`）、`offset`、`showArrow`、`openDelay`、`hideAfter`、`enterable`、`manual`、`disabled`、`visible`，以及被包裹的 `trigger` 节点 |
 | `row` / `column`（`hstack` / `vstack` / `stack`） | 同轴排列的子节点：`gap`、`children`；子节点的 `stretch` 分走剩余空间 |
 | `grid` | 等宽单元格：`columns`、`gap`、`children` |
 | `scroll`（`scrollview`） | `viewport`、`wheelStep`、`scrollbar`，以及 `content`（单个节点）或 `children` |

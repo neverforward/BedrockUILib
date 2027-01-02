@@ -19,9 +19,9 @@
 | `ui.close()` | 关闭窗口(Esc 效果相同) |
 | `ui.isOpen()` | 当前是否有窗口 |
 | `ui.pollEvent()` / `ui.pollEvents()` | 取一个事件,或取走队列里全部事件 |
-| `ui.setText(id, text)` | 标签、按钮、徽章、输入框的值 |
+| `ui.setText(id, text)` | 标签、按钮、徽章、输入框、链接、滑块的值 |
 | `ui.getText(id)` | 当前文本 |
-| `ui.setValue(id, value)` | 输入框、下拉框、单选组 |
+| `ui.setValue(id, value)` | 输入框、下拉框、单选组、颜色选择器、滑块 |
 | `ui.getValue(id)` | 它的值;开关返回 `"true"` / `"false"` |
 | `ui.setChecked(id, checked)` | 复选框、开关 |
 | `ui.getChecked(id)` | 复选框 / 开关是否打开 |

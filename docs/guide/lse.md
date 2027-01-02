@@ -19,9 +19,9 @@ This section is for a supporting mod
 | `ui.close()` | Close the window (same effect as Esc) |
 | `ui.isOpen()` | Check if a window is currently open |
 | `ui.pollEvent()` / `ui.pollEvents()` | Retrieve a single event or all events from the queue |
-| `ui.setText(id, text)` | Values of labels, buttons, badges, and text fields |
+| `ui.setText(id, text)` | Values of labels, buttons, badges, text fields, links and sliders |
 | `ui.getText(id)` | Current text |
-| `ui.setValue(id, value)` | Text fields, drop-down lists, and radio button groups |
+| `ui.setValue(id, value)` | Text fields, drop-down lists, radio button groups, colour pickers and sliders |
 | `ui.getValue(id)` | Its value; toggles return `"true"` / `"false"` |
 | `ui.setChecked(id, checked)` | Checkboxes, toggles |
 | `ui.getChecked(id)` | Whether the checkbox or toggle is enabled |

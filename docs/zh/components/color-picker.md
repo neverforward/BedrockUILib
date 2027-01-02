@@ -31,6 +31,25 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+或用脚本：
+
+```js
+ui.open({
+  root: {
+    type: "colorpicker",
+    id: "accent",
+    value: "#409EFF",
+    size: "small",
+    showAlpha: true,
+    colorFormat: "hex",
+    predefine: ["#409EFF", "#67C23A", "#E6A23C"]
+  }
+});
+```
+
+确认颜色后上报 `{ type: "change", id: "accent", value: "#59A9FFFF" }`；
+`ui.setValue` 和 `ui.getValue` 使用同样的 `#RRGGBB` / `#AARRGGBB` 文本。
+
 ## 图片
 
 ![颜色选择器面板、色相条与数值框](/components/color_picker.webp)

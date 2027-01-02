@@ -24,6 +24,25 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+Or use a script:
+
+```js
+ui.open({
+  root: {
+    type: "breadcrumb",
+    id: "trail",
+    separator: ">",
+    items: [
+      { text: "Home", value: "home", clickable: true },
+      { text: "Settings", value: "settings", clickable: true },
+      { text: "Audio" }
+    ]
+  }
+});
+```
+
+Clicking a linked item reports `{ type: "click", id: "trail", value: "home" }`.
+
 ## Preview
 
 ![A breadcrumb trail](/components/breadcrumb.webp)

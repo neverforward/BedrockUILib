@@ -28,6 +28,23 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+或用脚本：
+
+```js
+ui.open({
+  root: {
+    type: "tooltip",
+    id: "tip",
+    content: "Top Start 提示文字",
+    placement: "top-start",
+    effect: "dark",
+    openDelay: 0.2,
+    hideAfter: 1.5,
+    trigger: { type: "button", id: "hover-me", text: "悬停我" }
+  }
+});
+```
+
 ## 图片
 
 ![显示在控件上方的文字提示气泡](/components/tooltip.webp)

@@ -20,6 +20,16 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+或用脚本：
+
+```js
+ui.open({
+  root: { type: "link", id: "settings", text: "Open settings", size: 1 }
+});
+```
+
+点击链接会上报 `{ type: "click", id: "settings" }`。
+
 ## 图片
 
 ![纯文字链接](/components/link.webp)

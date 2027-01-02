@@ -33,13 +33,13 @@ id 就是文档里给的那个（没给的控件是 `auto-N`）。
 
 | 调用 | 参数 | 返回 |
 | --- | --- | --- |
-| `ui.setText(id, text)` | id、字符串 | `true` 表示是 label / button / badge / input |
+| `ui.setText(id, text)` | id、字符串 | `true` 表示是 label / button / badge / input / link / slider |
 | `ui.getText(id)` | id | 当前文本，id 不存在时为 `""` |
-| `ui.setValue(id, value)` | id、字符串 | `true` 表示是 input / select / radio |
-| `ui.getValue(id)` | id | 值；复选框和开关返回 `"true"` / `"false"` |
+| `ui.setValue(id, value)` | id、字符串 | `true` 表示是 input / select / radio / colorpicker（`#RRGGBB` / `#AARRGGBB`）；slider 传数字字符串 |
+| `ui.getValue(id)` | id | 值；复选框和开关返回 `"true"` / `"false"`，颜色选择器返回 `#RRGGBB` / `#AARRGGBB`，slider 返回数字字符串，link 返回文本，navmenu 返回当前 active 的 index |
 | `ui.setChecked(id, checked)` | id、布尔 | `true` 表示是复选框或开关 |
 | `ui.getChecked(id)` | id | 是否打开，不存在时为 `false` |
-| `ui.setEnabled(id, enabled)` | id、布尔 | `true` 表示是 button / input / checkbox / switch / select / radio / field |
+| `ui.setEnabled(id, enabled)` | id、布尔 | `true` 表示是 button / input / checkbox / switch / slider / select / radio / field / colorpicker / tooltip |
 | `ui.exists(id)` | id | id 是否在已开窗口里 |
 | `ui.ids()` | - | 已开窗口的全部 id，已排序 |
 

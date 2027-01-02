@@ -30,6 +30,23 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+Or use a script:
+
+```js
+ui.open({
+  root: {
+    type: "tooltip",
+    id: "tip",
+    content: "Top Start tooltip text",
+    placement: "top-start",
+    effect: "dark",
+    openDelay: 0.2,
+    hideAfter: 1.5,
+    trigger: { type: "button", id: "hover-me", text: "Hover me" }
+  }
+});
+```
+
 ## Preview
 
 ![A tooltip bubble shown above a control](/components/tooltip.webp)

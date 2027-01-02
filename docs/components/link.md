@@ -20,6 +20,16 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+Or use a script:
+
+```js
+ui.open({
+  root: { type: "link", id: "settings", text: "Open settings", size: 1 }
+});
+```
+
+Clicking the link reports `{ type: "click", id: "settings" }`.
+
 ## Preview
 
 ![A text-only link](/components/link.webp)

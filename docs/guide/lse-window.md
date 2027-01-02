@@ -34,7 +34,14 @@ short form for a simple stack.
 | `checkbox` | `text`, `checked`, `indeterminate`, `readOnly`, `disabled`, `invalid`, `required` |
 | `switch` (`toggle`) | `text`, `checked`, `readOnly`, `disabled`, `invalid`, `required` |
 | `select` (`dropdown`) | `placeholder`, `value`, `items: [{ value, label?, disabled? }]`, `disabled`, `required`, `open` |
+| `slider` (`range`) | `text` (plain label), `min`, `max`, `step`, `value`, `disabled`, `readOnly`, `invalid`, `required` |
 | `radio` (`radiogroup`) | `value`, `options: [{ value, text?, disabled? }]`, `direction` (`horizontal` / `vertical`), `gap`, `disabled`, `readOnly`, `invalid`, `required` |
+| `image` | `source` (texture path or local file), `fit` (`contain` / `cover` / `stretch`), `tint` |
+| `link` | `text`, `size` |
+| `breadcrumb` | `separator`, `items: [string \| { text, value?, clickable? }]` (the last item is the current page) |
+| `colorpicker` (`color-picker`) | `value`, `disabled`, `size` (`medium` / `small` / `mini`), `showAlpha`, `colorFormat` (`hex` / `rgb` / `hsl` / `hsv`), `predefine`, `clearText`, `confirmText` |
+| `navmenu` (`nav-menu`) | `mode` (`vertical` / `horizontal`), `collapse`, `background`, `textColor`, `activeTextColor`, `active`, `opened`, `uniqueOpened`, `trigger` (`hover` / `click`), `hideDelay`, `router`, `collapseTransition`, `items: [{ index, title, icon, route, disabled, children }]` |
+| `tooltip` | `content`, `placement`, `effect` (`dark` / `light`), `offset`, `showArrow`, `openDelay`, `hideAfter`, `enterable`, `manual`, `disabled`, `visible`, and the wrapped `trigger` node |
 | `row` / `column` (`hstack` / `vstack` / `stack`) | Children on one axis: `gap`, `children`; a child's `stretch` shares the leftover space |
 | `grid` | Equal cells: `columns`, `gap`, `children` |
 | `scroll` (`scrollview`) | `viewport`, `wheelStep`, `scrollbar`, and either `content` (one node) or `children` |

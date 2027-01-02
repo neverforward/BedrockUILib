@@ -26,8 +26,10 @@ function handle(event) {
 
 | `type` | 谁来报 | `id` | `text` | `value` |
 | --- | --- | --- | --- | --- |
-| `click` | `button`，或任何带 `clickable: true` 的节点 | 控件 | - | - |
-| `change` | `input`、`select`、`radio`（字符串 `value`）；`checkbox`、`switch`（布尔 `value`） | 控件 | - | 新值 |
+| `click` | `button`、任何带 `clickable: true` 的节点、`link`、`breadcrumb` 的链接项 | 控件（面包屑项用面包屑的 id） | - | 适用时是链接文本 / 面包屑项的 `value` |
+| `change` | `input`、`select`、`radio`、`colorpicker`（字符串 `value`）；`checkbox`、`switch`（布尔 `value`）；`slider`（数字 `value`） | 控件 | - | 新值 |
+| `select` | `navmenu` 的叶子项 | 菜单 | - | 项目 index；`path` 是 index 路径 |
+| `submenu-open` / `submenu-close` | `navmenu` 的子菜单 | 菜单 | - | 子菜单 index；`path` 是 index 路径 |
 | `submit` | 在 `input` 里回车 | 控件 | 文本 | - |
 | `close` | 窗口没了：`ui.close()`、Esc，或宿主关闭了模态 | 根节点（有 id 时） | - | - |
 
@@ -37,6 +39,9 @@ function handle(event) {
 { type: "click",  id: "ok" }
 { type: "change", id: "nick",  value: "Steve" }
 { type: "change", id: "remember", value: true }   // 复选框 / 开关
+{ type: "change", id: "volume", value: 55 }       // slider
+{ type: "change", id: "accent", value: "#59A9FFFF" } // colorpicker
+{ type: "select", id: "menu", value: "work-1", path: ["work", "work-1"] } // navmenu
 { type: "submit", id: "nick",  text: "Steve" }
 { type: "close",  id: "" }
 ```

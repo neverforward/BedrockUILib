@@ -29,6 +29,22 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+Or use a script:
+
+```js
+ui.open({
+  root: {
+    type: "image",
+    id: "heart",
+    source: "textures/ui/heart",
+    fit: "stretch",
+    tint: "#59A9FF",
+    width: 32,
+    height: 32
+  }
+});
+```
+
 ## Preview
 
 ![A picture from the game's resources or a local image file](/components/image.webp)

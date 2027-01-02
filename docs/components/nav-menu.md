@@ -45,6 +45,31 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+Or use a script:
+
+```js
+ui.open({
+  root: {
+    type: "navmenu",
+    id: "menu",
+    mode: "horizontal",
+    trigger: "hover",
+    active: "home",
+    items: [
+      { index: "home", title: "Processing" },
+      { index: "work", title: "My work", children: [
+        { index: "work-1", title: "Option 1" },
+        { index: "work-2", title: "Option 2" }
+      ]},
+      { index: "messages", title: "Messages", disabled: true }
+    ]
+  }
+});
+```
+
+Selecting an item reports `{ type: "select", id: "menu", value: "work-1", path: ["work", "work-1"] }`;
+submenus report `submenu-open` / `submenu-close` with the same `value` and `path`.
+
 ## Preview
 
 ![Horizontal and vertical navigation menus with submenus](/components/nav_menu.webp)

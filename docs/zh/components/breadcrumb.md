@@ -24,6 +24,25 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+或用脚本：
+
+```js
+ui.open({
+  root: {
+    type: "breadcrumb",
+    id: "trail",
+    separator: ">",
+    items: [
+      { text: "Home", value: "home", clickable: true },
+      { text: "Settings", value: "settings", clickable: true },
+      { text: "Audio" }
+    ]
+  }
+});
+```
+
+点击链接项会上报 `{ type: "click", id: "trail", value: "home" }`。
+
 ## 图片
 
 ![面包屑导航](/components/breadcrumb.webp)

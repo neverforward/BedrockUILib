@@ -33,6 +33,25 @@ auto tree = bul::spec::build([](bul::spec::Builder& ui) {
 });
 ```
 
+Or use a script:
+
+```js
+ui.open({
+  root: {
+    type: "colorpicker",
+    id: "accent",
+    value: "#409EFF",
+    size: "small",
+    showAlpha: true,
+    colorFormat: "hex",
+    predefine: ["#409EFF", "#67C23A", "#E6A23C"]
+  }
+});
+```
+
+A committed colour reports `{ type: "change", id: "accent", value: "#59A9FFFF" }`;
+`ui.setValue` and `ui.getValue` use the same `#RRGGBB` / `#AARRGGBB` text.
+
 ## Preview
 
 ![The color picker panel with its hue strip and value field](/components/color_picker.webp)

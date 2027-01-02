@@ -36,13 +36,13 @@ The id is the one from the document (a control without an `id` gets `auto-N`).
 
 | Call | Parameters | Returns |
 | --- | --- | --- |
-| `ui.setText(id, text)` | id, string | `true` for a label, button, badge or input |
+| `ui.setText(id, text)` | id, string | `true` for a label, button, badge, input, link or slider |
 | `ui.getText(id)` | id | the current text, `""` when the id is unknown |
-| `ui.setValue(id, value)` | id, string | `true` for an input, select or radio group |
-| `ui.getValue(id)` | id | the value; a checkbox or switch answers `"true"` / `"false"` |
+| `ui.setValue(id, value)` | id, string | `true` for an input, select, radio group or color picker (`#RRGGBB` / `#AARRGGBB`); a slider takes a number string |
+| `ui.getValue(id)` | id | the value; a checkbox or switch answers `"true"` / `"false"`, a color picker `#RRGGBB` / `#AARRGGBB`, a slider a number string, a link its text and a navmenu its active index |
 | `ui.setChecked(id, checked)` | id, boolean | `true` for a checkbox or switch |
 | `ui.getChecked(id)` | id | whether it is on, `false` when unknown |
-| `ui.setEnabled(id, enabled)` | id, boolean | `true` for a button, input, checkbox, switch, select, radio group or field |
+| `ui.setEnabled(id, enabled)` | id, boolean | `true` for a button, input, checkbox, switch, slider, select, radio group, field, color picker or tooltip |
 | `ui.exists(id)` | id | whether the id is in the open window |
 | `ui.ids()` | - | every id in the open window, sorted |
 

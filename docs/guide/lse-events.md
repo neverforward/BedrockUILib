@@ -29,8 +29,10 @@ possibly none. Both are safe to call when no window is open.
 
 | `type` | Emitted by | `id` | `text` | `value` |
 | --- | --- | --- | --- | --- |
-| `click` | a `button`, or any node with `clickable: true` | the widget | - | - |
-| `change` | `input`, `select`, `radio` (string `value`); `checkbox`, `switch` (boolean `value`) | the widget | - | the new value |
+| `click` | a `button`, any node with `clickable: true`, a `link`, or a linked `breadcrumb` item | the widget (the breadcrumb for its items) | - | the link text / breadcrumb item `value` when applicable |
+| `change` | `input`, `select`, `radio`, `colorpicker` (string `value`); `checkbox`, `switch` (boolean `value`); `slider` (number `value`) | the widget | - | the new value |
+| `select` | a `navmenu` leaf item | the menu | - | the item index; `path` carries the index path |
+| `submenu-open` / `submenu-close` | a `navmenu` submenu | the menu | - | the submenu index; `path` carries the index path |
 | `submit` | Enter pressed in an `input` | the widget | the text | - |
 | `close` | the window went away: `ui.close()`, Esc, or the host closing the modal | the root, when it has an id | - | - |
 
@@ -41,6 +43,9 @@ identity to report; `ui.ids()` lists them all.
 { type: "click",  id: "ok" }
 { type: "change", id: "nick",  value: "Steve" }
 { type: "change", id: "remember", value: true }   // checkbox / switch
+{ type: "change", id: "volume", value: 55 }       // slider
+{ type: "change", id: "accent", value: "#59A9FFFF" } // colorpicker
+{ type: "select", id: "menu", value: "work-1", path: ["work", "work-1"] } // navmenu
 { type: "submit", id: "nick",  text: "Steve" }
 { type: "close",  id: "" }
 ```
